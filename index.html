@@ -71,6 +71,27 @@ section{padding:36px 0}
 .step{padding:24px 0;flex:1}
 .kind{display:inline-block;font-weight:600;font-size:14px;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:10px}
 .k-shop{background:#6a3fb5}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;background:#fff;border-top:1px solid #d8deea;padding-bottom:env(safe-area-inset-bottom)}
+#tabbar button{flex:1;background:none;border:0;color:#14213d;font-size:12px;padding:6px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;position:relative;border-radius:0;box-shadow:none}
+#tabbar span{font-size:22px;line-height:1}
+#tabbar button[aria-current=page]{color:var(--blue);font-weight:700;background:#eef2ff}
+#tabbar i{position:absolute;top:4px;left:56%;background:#d62828;color:#fff;font-style:normal;font-size:11px;border-radius:999px;padding:1px 6px}
+#tabbar i[hidden],#tray[hidden]{display:none}
+#tray{position:fixed;left:0;right:0;bottom:58px;z-index:14;background:var(--blue);display:flex;gap:8px;align-items:center;padding:8px 10px;box-shadow:0 -4px 12px rgba(0,0,0,.2)}
+.tchips{display:flex;gap:6px;overflow-x:auto;flex:1}
+.tchip{white-space:nowrap;background:#fff;color:#14213d;border-radius:999px;padding:6px 12px;font-size:15px;min-height:40px;border:0}
+#trayGo{white-space:nowrap;min-height:44px}
+body{padding-bottom:70px}body.hastray{padding-bottom:130px}
+main [data-tab],section[data-tab],footer[data-tab]{display:none}
+body[data-tab=visiter] [data-tab=visiter]:not([hidden]),body[data-tab=parcours] [data-tab=parcours]:not([hidden]),body[data-tab=manger] [data-tab=manger]:not([hidden]),body[data-tab=amir] [data-tab=amir]:not([hidden]),body[data-tab=plus] [data-tab=plus]:not([hidden]){display:block!important}
+body:not([data-tab=visiter]) .vonly{display:none}
+#callBox #call{position:static;display:flex;justify-content:flex-start}
+#toast{bottom:150px}#tripBar{display:none!important}
+.bluesec{background:var(--blue);color:#fff}
+.zone [data-pick],.resto [data-pick]{background:var(--yel);color:#14213d;font-weight:700;min-height:48px;flex-basis:100%;order:-1;border:0;font-size:17px}
+[data-pick][aria-pressed=true]{background:#2d7d46!important;color:#fff!important}
+.onboard{background:#fff8d6;border-radius:14px;padding:12px 14px 12px 34px;margin:0 0 16px;color:#14213d}.onboard li{margin:4px 0}
+.metrod summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--blue)}
 #tripBar{position:fixed;left:16px;bottom:76px;z-index:11;box-shadow:0 4px 14px rgba(0,0,0,.3)}#tripBar[hidden]{display:none}
 #toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);z-index:12;background:#14213d;color:#fff;padding:10px 16px;border-radius:12px;font-size:16px;max-width:90vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}
 .tdel{min-height:34px;padding:2px 10px;font-size:14px;margin-top:4px}
@@ -162,8 +183,8 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
   </div>
   <p id="locMsg" class="locmsg" hidden></p>
   <h1 id="hello">Bienvenue en Belgique, Alaa !</h1>
-  <p>Les valises restent avec Amir. Choisissez un ou deux quartiers, appuyez sur « Démarrer le guidage » et la voix vous emmène pas à pas : métro, marche, visites et pauses halal.</p>
-  <div class="row">
+  <p class="vonly">Les valises restent avec Amir. Choisissez un ou deux quartiers, appuyez sur « Démarrer le guidage » et la voix vous emmène pas à pas : métro, marche, visites et pauses halal.</p>
+  <div class="row vonly">
    <button class="yel" id="introBtn">Écouter la présentation des quartiers</button>
    <button class="ghost" id="stopBtn">Arrêter la voix</button>
   </div>
@@ -185,9 +206,6 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
   <p class="locmsg" id="cgLocMsg" hidden></p>
   <h3>Les lieux, dans l'ordre de la balade</h3>
   <div class="food" id="cgSights"></div>
-  <h3>Manger halal</h3>
-  <p class="lead">Adresses trouvées sur Google Maps (déc. 2026). « À confirmer » : demandez sur place.</p>
-  <div class="food" id="cgFood"></div>
  </div>
 </section>
 <section id="soon" hidden>
@@ -199,6 +217,14 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
    <input id="goDest" placeholder="ex. Tour Eiffel, Paris" autocomplete="off">
    <button class="yel" type="submit">Me guider depuis ma position</button>
   </form>
+ </div>
+</section>
+
+<section id="amirSec">
+ <div class="wrap">
+  <h2>Contacter Amir</h2>
+  <p class="lead">Un souci, une question, ou pour dire où vous êtes : appelez ou écrivez à Amir.</p>
+  <div id="callBox"></div>
  </div>
 </section>
 
@@ -227,17 +253,15 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 
 <section>
  <div class="wrap grid">
-  <div class="metro" aria-label="Plan de la ligne de métro">
+  <details class="metrod"><summary>Voir le plan du métro 1</summary><div class="metro" aria-label="Plan de la ligne de métro">
    <h3>Votre ligne : métro 1</h3>
    <small>Depuis Alma, direction <b>Gare de l'Ouest</b>. Tout est direct sauf l'Atomium.</small>
    <div id="line" style="margin-top:12px"></div>
-  </div>
+  </div></details>
   <div>
+   <ol class="onboard"><li><b>📍 Me localiser</b> en haut : l'app sait où vous êtes.</li><li>Touchez <b>＋ Ajouter</b> sur les lieux et restaurants qui vous plaisent.</li><li>Touchez <b>▶ Démarrer</b> en bas : la voix vous guide.</li></ol>
    <h2>Choisissez vos quartiers</h2>
    <p class="lead">Les quartiers 1 et 2 se font à pied l'un après l'autre : c'est le meilleur choix pour une première visite avec une petite fille. Comptez 2 à 4 heures par quartier.</p>
-   <div class="retrow" style="margin-bottom:12px"><label for="startSel"><b>Je suis à</b></label><select id="startSel"></select><button class="ghost" data-loc="trip" type="button">📍 Me localiser</button></div>
-   <p class="locmsg" id="tripLocMsg" hidden></p>
-   <div class="trip" id="trip" aria-live="polite"></div>
    <div class="zones" id="zones"></div>
   </div>
  </div>
@@ -269,6 +293,26 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 </section>
 
 </div>
+
+<section id="parcoursSec">
+ <div class="wrap">
+  <h2>Mon parcours</h2>
+  <div id="bxlPlan">
+   <div class="retrow" style="margin-bottom:12px"><label for="startSel"><b>Je suis à</b></label><select id="startSel"></select><button class="ghost" data-loc="trip" type="button">📍 Me localiser</button></div>
+   <p class="locmsg" id="tripLocMsg" hidden></p>
+   <div class="trip" id="trip" aria-live="polite"></div>
+  </div>
+  <p class="lead" id="planOther" hidden>Pour <b id="planCity"></b>, le parcours est déjà prêt : ouvrez l'onglet <b>Visiter</b> et touchez « Démarrer le guidage ».</p>
+ </div>
+</section>
+
+<section id="cityFoodSec" hidden>
+ <div class="wrap">
+  <h2>Manger halal</h2>
+  <p class="lead">Adresses trouvées sur Google Maps (déc. 2026). « À confirmer » : demandez sur place.</p>
+  <div class="food" id="cgFood"></div>
+ </div>
+</section>
 
 <section>
  <div class="wrap">
@@ -332,6 +376,21 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
  </div>
 </section>
 
+<section id="voiceSec" class="bluesec">
+ <div class="wrap">
+  <h2>Réglages de la voix</h2>
+  <div id="voiceBox"></div>
+ </div>
+</section>
+
+<nav id="tabbar" aria-label="Menu">
+ <button data-tab-go="visiter" type="button"><span>🗺️</span>Visiter</button>
+ <button data-tab-go="parcours" type="button"><span>🧭</span>Parcours<i id="bParc" hidden></i></button>
+ <button data-tab-go="manger" type="button"><span>🍽️</span>Manger</button>
+ <button data-tab-go="amir" type="button"><span>💬</span>Amir<i id="bAmir" hidden></i></button>
+ <button data-tab-go="plus" type="button"><span>☰</span>Plus</button>
+</nav>
+<div id="tray" hidden><div class="tchips" id="tchips"></div><button class="yel" id="trayGo" type="button">▶ Démarrer</button></div>
 <footer><div class="wrap"><details class="vers"><summary id="verFoot"></summary><ul id="verList"></ul></details>Le guidage vocal utilise la voix du téléphone : montez le volume et désactivez le mode silencieux. La page ne peut pas lire votre position : pour le GPS en direct, chaque étape a un bouton « Me guider depuis ma position » qui ouvre Google Maps. Horaires et ouvertures à vérifier sur place.<p><b>Sans réseau :</b> ouvrez l'app une fois avec du Wi-Fi le matin et laissez l'onglet ouvert. Quartiers, étapes, voix, photos, restaurants et derniers conseils d'Amir restent disponibles. Google Maps et les nouveaux conseils ont besoin du réseau.</p><p id="credits"></p></div></footer>
 
 <div id="offline" role="status" hidden>Pas de réseau : l'app continue de marcher (quartiers, étapes, voix, photos, restaurants). Seuls Google Maps et les nouveaux conseils d'Amir attendent le retour du réseau.</div>
@@ -588,8 +647,8 @@ function buildTrip(){const its=ordered();if(!its.length)return null;let steps=[]
  const last=its[its.length-1];steps.push(last.type==="zone"?last.z.steps.find(s=>s.k==="home"):homeStep(""));
  return{id:"trip",n:"",name:"Mon parcours : "+its.map(x=>x.short).join(" → "),steps}}
 const zById=id=>id==="trip"?buildTrip():String(id).startsWith("city:")?buildCity(id.slice(5)):ZONES.find(z=>z.id===id);
-function markPicks(){document.querySelectorAll('[data-pick]').forEach(b=>{const on=pick.includes(b.dataset.pick);b.setAttribute('aria-pressed',on);b.textContent=on?"Dans mon parcours ✓":"Ajouter à mon parcours"})}
-function drawTrip(){const its=ordered();markPicks();const tb=g('tripBar');if(tb){tb.hidden=!its.length;tb.textContent=`Mon parcours : ${its.length} étape${its.length>1?"s":""} · voir`}
+function markPicks(){document.querySelectorAll('[data-pick]').forEach(b=>{const on=pick.includes(b.dataset.pick);b.setAttribute('aria-pressed',on);b.textContent=on?"✓ Ajouté · toucher pour retirer":"＋ Ajouter au parcours"})}
+function drawTrip(){const its=ordered();markPicks();try{if(g('tray'))updTray()}catch(e){}
  if(!its.length){g('trip').innerHTML=`<h3>Mon parcours</h3><p>Touchez « Ajouter à mon parcours » sur les quartiers, les restaurants et les magasins qui vous plaisent. L'app calcule l'ordre le plus court et enchaîne les trajets.</p>`;return}
  let a=0,b=0;its.forEach(x=>{a+=x.h[0];b+=x.h[1]});const tr=Math.round((its.length-1)*0.3*2)/2;a+=tr;b+=tr;const fr=v=>String(v).replace('.',',');
  g('trip').innerHTML=`<h3>Mon parcours (${its.length} étape${its.length>1?'s':''})</h3>
@@ -832,7 +891,7 @@ g('cgSay').onclick=()=>{const C=CITY[cityId];speak(`${C.intro} Pour y aller : ${
 document.addEventListener('click',e=>{const b=e.target.closest('[data-csay]');if(!b)return;const x=CITY[cityId].sights[+b.dataset.csay];speak(`${x.n}. ${x.d} ${x.tip||''}`)});
 /* ---------- pays / ville ---------- */
 const CITIES={be:[["bxl","Bruxelles"],["nivelles","Nivelles"],["bruges","Bruges"],["gand","Gand"],["anvers","Anvers"]],fr:[["paris","Paris"],["lille","Lille"]],nl:[["amsterdam","Amsterdam"],["rotterdam","Rotterdam"]]},CN={be:"en Belgique",fr:"en France",nl:"aux Pays-Bas"};
-function setCity(cid){cityId=cid;const bx=cid==="bxl";g('bxl').hidden=!bx;g('cityG').hidden=bx;g('soon').hidden=bx;g('city').value=cid;
+function setCity(cid){cityId=cid;const bx=cid==="bxl";g('bxl').hidden=!bx;g('cityG').hidden=bx;g('soon').hidden=bx;g('bxlPlan').hidden=!bx;g('planOther').hidden=bx;g('planCity').textContent=bx?'':CITY[cid].name;g('cityFoodSec').hidden=bx;try{updTray()}catch(e){}g('city').value=cid;
  if(!bx)drawCity(cid);try{localStorage.setItem('bxl-city',cid)}catch(e){}}
 function setCountry(c,cid){g('country').value=c;g('city').innerHTML=CITIES[c].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
  g('hello').textContent=c==="be"?`Bienvenue en Belgique, ${CONFIG.name} !`:`Bienvenue ${CN[c]}, ${CONFIG.name} !`;
@@ -840,8 +899,23 @@ function setCountry(c,cid){g('country').value=c;g('city').innerHTML=CITIES[c].ma
 g('country').onchange=e=>{setCountry(e.target.value);const C=CITY[cityId];if(C)toast(`${C.name}. ${C.intro}`)};
 g('city').onchange=e=>{setCity(e.target.value);const C=CITY[cityId];toast(C?`${C.name}. ${C.intro}`:"Bruxelles. Choisissez vos quartiers.")};
 setCountry("be","bxl");
+/* ---------- onglets ---------- */
+let newTips=0;
+const secTab=(h,t)=>document.querySelectorAll('section').forEach(s=>{const x=s.querySelector('h2');if(x&&x.textContent.trim().startsWith(h))s.dataset.tab=t});
+[['Choisissez vos quartiers','visiter'],['Manger halal','manger'],['Magasins et cadeaux','manger'],['Bon à savoir','plus'],['Où rentrer','parcours'],['Mes visites','parcours'],['Applis utiles','plus'],["Partager l'app",'plus'],["Mettre l'app",'plus'],["Les conseils d",'amir']].forEach(([h,t])=>secTab(h,t));
+['cityG','soon'].forEach(id=>g(id).dataset.tab='visiter');g('parcoursSec').dataset.tab='parcours';g('amirSec').dataset.tab='amir';g('voiceSec').dataset.tab='plus';document.querySelector('footer').dataset.tab='plus';
+g('voiceBox').append(document.querySelector('.voicebar'));g('callBox').append(g('call'));
+function updBadges(){const p=g('bParc');p.hidden=!pick.length;p.textContent=pick.length;const a=g('bAmir');a.hidden=!newTips;a.textContent=newTips}
+function updTray(){const its=ordered(),t=document.body.dataset.tab,show=!!its.length&&(t==='visiter'||t==='manger')&&cityId==='bxl';
+ g('tray').hidden=!show;document.body.classList.toggle('hastray',show);
+ g('tchips').innerHTML=its.map(x=>`<button class="tchip" data-unpick="${x.id}" type="button" aria-label="Retirer ${esc(x.name)}">${esc(x.short)} ✕</button>`).join('');updBadges()}
+function setTab(t){document.body.dataset.tab=t;document.querySelectorAll('[data-tab-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.tabGo===t?'page':'false'));if(t==='amir')newTips=0;updTray();scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab-go]');if(b)setTab(b.dataset.tabGo)});
+g('trayGo').onclick=()=>openGuide('trip',0);
+setTab('visiter');
 /* ---------- version ---------- */
 const VERSIONS=[
+["7","25 décembre 2026","App plus simple : menu en bas (Visiter, Parcours, Manger, Amir, Plus), gros bouton ＋ Ajouter sur chaque lieu, bandeau « Mon parcours » toujours visible où chaque choix se retire d'une touche, et ▶ Démarrer."],
 ["6","25 décembre 2026","Le parcours reste visible (bouton en bas) et chaque étape peut être retirée. La voix ne parle plus quand on appuie sur un bouton, seulement pendant le guidage et sur « Écouter »."],
 ["5","25 décembre 2026","Numéro de version affiché en haut et en bas de l'app."],
 ["4","25 décembre 2026","Bouton « Me localiser » dans le parcours, les guides de ville et chaque étape."],
@@ -913,6 +987,7 @@ const tipText=x=>`${TK[x.kind]||TK.autre}. ${x.title||''}. ${x.when?'Heure : '+x
 async function tipFile(){const load=async first=>{const r=await fetch('tips.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
   const list=((await r.json()).tips||[]).map((x,i)=>({id:x.id||('f'+i),...x}));const fresh=first?[]:list.filter(x=>!tips.some(y=>y.id===x.id)).map(x=>x.id);
   tips=list;drawTips(fresh);keepTips();tipLead("Quand Amir ajoute un conseil, il apparaît ici dès que le téléphone a Internet, et la voix vous le lit.");
+  if(fresh.length){newTips+=fresh.length;try{updBadges()}catch(e){}toast("Nouveau message d'Amir : onglet Amir.")}
   if(fresh.length)speak("Nouveau message d'Amir. "+tipText(tips.find(t=>t.id===fresh[0])))};
  try{await load(true)}catch(e){return false}
  g('tipAdd').hidden=true;document.body.classList.add('notip');drawTips();setInterval(()=>load(false).catch(()=>{}),120000);
@@ -925,6 +1000,7 @@ async function tipFile(){const load=async first=>{const r=await fetch('tips.json
  db.collection("tips").onSnapshot(sn=>{const list=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));
   const fresh=firstSnap?[]:list.filter(x=>!tips.some(y=>y.id===x.id)).map(x=>x.id);
   tips=list;drawTips(fresh);if(!sn.metadata||!sn.metadata.fromCache)keepTips();
+  if(fresh.length){newTips+=fresh.length;try{updBadges()}catch(e){}}
   if(fresh.length){const x=tips.find(t=>t.id===fresh[0]);speak("Nouveau message d'Amir. "+tipText(x))}
   if(!sn.metadata||!sn.metadata.fromCache)firstSnap=false;
  },()=>tipLead("Impossible de charger les messages d'Amir pour le moment."));
