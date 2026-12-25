@@ -759,7 +759,7 @@ g('infos').innerHTML=INFOS.map(([t,p])=>`<div class="info"><h3>${t}</h3><p>${p}<
 
 /* ---------- contact ---------- */
 if(CONFIG.phone||CONFIG.whatsapp){const wa=(CONFIG.whatsapp||CONFIG.phone).replace(/[^0-9]/g,'');
- g('call').innerHTML=(CONFIG.phone?`<a class="btn" href="tel:${CONFIG.phone}">Appeler Amir · 0493 65 73 90</a>`:'')+`<a class="btn yel" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`;
+ g('call').innerHTML=(CONFIG.phone?`<a class="btn" href="tel:${CONFIG.phone}">Appeler Amir · +32 493 65 73 90</a>`:'')+`<a class="btn yel" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`;
  g('call').classList.add('on');}
 
 /* ---------- retour ---------- */
@@ -984,6 +984,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["13","25 décembre 2026","Le numéro d'Amir est affiché avec l'indicatif belge : +32 493 65 73 90, pour appeler depuis la France ou les Pays-Bas."],
 ["12","25 décembre 2026","Le bouton « Voir plutôt le guide de… » sous le message de localisation était blanc sur blanc : il est maintenant lisible."],
 ["11","25 décembre 2026","L'app ne suppose plus qu'Alaa est à Alma, à la gare ou à Nivelles. Par défaut, le départ est « Je ne sais pas encore » : la première étape le guide depuis l'endroit où il est, avec Google Maps. Les textes qui parlaient d'Alma sont corrigés."],
 ["10","25 décembre 2026","Carte dans l'app en haut de l'onglet Visiter, pour chaque ville : lieux à visiter numérotés, restaurants halal, magasins et votre position. Toucher un rond permet de l'ajouter au parcours ou d'y aller. Guidage au choix : la voix de l'app ou Google Maps (bouton 🧭)."],
