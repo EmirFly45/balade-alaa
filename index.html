@@ -71,6 +71,8 @@ section{padding:36px 0}
 .step{padding:24px 0;flex:1}
 .kind{display:inline-block;font-weight:600;font-size:14px;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:10px}
 .k-shop{background:#6a3fb5}
+.isteps{margin:6px 0 0;padding-left:20px}.isteps li{margin:4px 0}
+.vhelp{flex-basis:100%;font-size:14px;color:#dfe6ff}.vhelp summary{cursor:pointer;text-decoration:underline}.vhelp p{margin:6px 0}
 .share{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}.share img{background:#fff;border-radius:12px;width:220px;height:220px}.slink{font-weight:600;word-break:break-all;margin:0 0 10px}
 #locBtn{margin-left:auto}.locmsg{background:#fff;color:#14213d;border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:16px}.locmsg a{color:var(--blue);font-weight:600}
 .seen{color:var(--ok);font-weight:600;font-size:14px}.seen:empty{display:none}
@@ -163,6 +165,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
    <label for="voiceSel">Voix</label><select id="voiceSel"></select>
    <label for="rate">Vitesse</label><input id="rate" type="range" min="0.7" max="1.3" step="0.1" value="0.95">
    <span id="voiceMsg"></span>
+   <details class="vhelp"><summary>La voix est robotique ?</summary><p><b>iPhone :</b> Réglages, Accessibilité, Contenu énoncé, Voix, Français. Téléchargez une voix marquée « améliorée » ou « premium » (par exemple Amélie ou Thomas), puis rouvrez l'app.</p><p><b>Android :</b> Paramètres, Accessibilité, Synthèse vocale. Choisissez « Services Google » et téléchargez la voix française en haute qualité.</p><p>L'app choisit ensuite toute seule la meilleure voix, marquée « recommandée ».</p></details>
   </div>
  </div>
 </header>
@@ -306,6 +309,18 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
     <p class="meta" id="shareMsg" aria-live="polite"></p>
    </div>
   </div>
+ </div>
+</section>
+<section id="installSec">
+ <div class="wrap">
+  <h2>Mettre l'app sur l'écran du téléphone</h2>
+  <p class="lead" id="instLead">Comme une vraie application : une icône sur l'écran d'accueil, et l'app marche même sans réseau. À faire une seule fois, avec Internet.</p>
+  <div class="acts"><button class="yel" id="instBtn" type="button" hidden>Installer l'app</button><button class="ghost" id="instSay" type="button">Écouter les étapes</button></div>
+  <div class="infos">
+   <div class="info"><h3>iPhone</h3><ol class="isteps"><li>Ouvrez le lien dans <b>Safari</b>.</li><li>Touchez le bouton <b>Partager</b> : le carré avec une flèche vers le haut, en bas de l'écran.</li><li>Faites défiler et touchez <b>« Sur l'écran d'accueil »</b>.</li><li>Touchez <b>Ajouter</b>, en haut à droite.</li></ol></div>
+   <div class="info"><h3>Android</h3><ol class="isteps"><li>Ouvrez le lien dans <b>Chrome</b>.</li><li>Touchez le menu <b>⋮</b>, en haut à droite.</li><li>Touchez <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.</li><li>Confirmez avec <b>Installer</b> ou <b>Ajouter</b>.</li></ol></div>
+  </div>
+  <p class="meta">Ensuite, ouvrez l'app avec l'icône jaune et bleue « Balade ».</p>
  </div>
 </section>
 
@@ -479,11 +494,23 @@ const INFOS=[
 /* ---------- voix ---------- */
 const synth=window.speechSynthesis;let voices=[];
 const vSel=document.getElementById('voiceSel'),rate=document.getElementById('rate'),vMsg=document.getElementById('voiceMsg');
-function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^fr/i.test(v.lang));
- const keep=vSel.value;vSel.innerHTML=voices.map((v,i)=>`<option value="${i}">${v.name.replace(/[<>&]/g,'')} (${v.lang})</option>`).join('')||'<option>Voix par défaut</option>';
- if(keep&&vSel.options[keep])vSel.value=keep;}
+const vScore=v=>{const n=v.name;let s=0;
+ if(/natural|neural|online/i.test(n))s+=50;if(/premium|enhanced|amélior|ameliore|siri/i.test(n))s+=40;if(/google/i.test(n))s+=30;
+ if(/denise|henri|vivienne|remy|rémy|eloise|charline|gerard|gérard|amélie|amelie|thomas|audrey|aurélie|marie/i.test(n))s+=10;
+ if(/compact|espeak/i.test(n))s-=30;if(/fr-BE/i.test(v.lang))s+=6;else if(/fr-FR/i.test(v.lang))s+=5;else if(/fr-CH/i.test(v.lang))s+=2;
+ if(v.localService===false)s+=3;return s};
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));
+ let saved="";try{saved=localStorage.getItem('bxl-voice')||""}catch(e){}
+ vSel.innerHTML=voices.map((v,i)=>`<option value="${i}">${v.name.replace(/[<>&]/g,'').replace(/^Microsoft |^Google /,'')}${i===0?' (recommandée)':''}</option>`).join('')||'<option>Voix par défaut</option>';
+ const k=voices.findIndex(v=>v.name===saved);vSel.value=String(k>=0?k:0);}
+vSel.onchange=()=>{const v=voices[+vSel.value];try{if(v)localStorage.setItem('bxl-voice',v.name)}catch(e){}speak("Bonjour Alaa, voici ma voix.")};
+try{const r=localStorage.getItem('bxl-rate');if(r)rate.value=r}catch(e){}
+rate.onchange=()=>{try{localStorage.setItem('bxl-rate',rate.value)}catch(e){}speak("Voici la nouvelle vitesse.")};
 if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else vMsg.textContent="La voix n'est pas disponible sur cet appareil : lisez le texte à l'écran.";
-function speak(t){if(!synth)return;synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";const v=voices[+vSel.value];if(v)u.voice=v;u.rate=+rate.value;synth.speak(u)}
+const sayClean=t=>String(t).replace(/[·•→✓📍]/g,', ').replace(/\b(\d+) min\b/g,'$1 minutes').replace(/\bmin\.?(?=\s)/g,'minutes').replace(/\s*\(\s*/g,', ').replace(/\s*\)\s*/g,', ').replace(/(,\s*){2,}/g,', ').replace(/\s+/g,' ').replace(/\s+,/g,',').replace(/,\s*([.!?;:])/g,'$1').replace(/,\s*$/,'').trim();
+function chunks(t){const out=[];sayClean(t).split(/(?<=[.!?;:])\s+/).forEach(p=>{while(p.length>180){let c=p.lastIndexOf(', ',180);if(c<60)c=180;out.push(p.slice(0,c+1));p=p.slice(c+1).trim()}if(p)out.push(p)});return out}
+function speak(t){if(!synth)return;synth.cancel();const v=voices[+vSel.value];
+ chunks(t).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang=v?v.lang:"fr-FR";if(v)u.voice=v;u.rate=+rate.value;u.pitch=1;synth.speak(u)})}
 const stop=()=>synth&&synth.cancel();
 document.getElementById('stopBtn').onclick=stop;
 document.getElementById('introBtn').onclick=()=>speak(`Bienvenue en Belgique, ${CONFIG.name} ! Vous êtes`+" à Bruxelles, à la station Alma, sur la ligne de métro 1. Voici cinq quartiers à choisir. "+ZONES.map(z=>z.intro).join(" ")+" Mon conseil pour une première visite : les quartiers 1 et 2 ensemble. Choisissez un quartier puis appuyez sur Démarrer le guidage.");
@@ -799,7 +826,13 @@ function setCountry(c,cid){g('country').value=c;g('city').innerHTML=CITIES[c].ma
  setCity(cid&&CITIES[c].some(x=>x[0]===cid)?cid:CITIES[c][0][0]);}
 g('country').onchange=e=>{setCountry(e.target.value);const C=CITY[cityId];if(C)speak(`${C.name}. ${C.intro}`)};
 g('city').onchange=e=>{setCity(e.target.value);const C=CITY[cityId];speak(C?`${C.name}. ${C.intro}`:"Bruxelles. Choisissez vos quartiers.")};
-{let c0="bxl";try{c0=localStorage.getItem('bxl-city')||"bxl"}catch(e){}const cc=c0==="bxl"?"be":(CITY[c0]||{cc:"be"}).cc;setCountry(cc,c0)}
+setCountry("be","bxl");
+/* ---------- installer ---------- */
+let instEvt=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone){g('instLead').textContent="C'est fait : l'app est déjà sur l'écran de ce téléphone. Vous pouvez montrer ces étapes à quelqu'un d'autre."}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;g('instBtn').hidden=false});
+g('instBtn').onclick=async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;g('instBtn').hidden=true};
+g('instSay').onclick=()=>speak(isIOS?"Sur iPhone : ouvrez le lien dans Safari. Touchez le bouton Partager, le carré avec une flèche vers le haut, en bas de l'écran. Faites défiler et touchez Sur l'écran d'accueil. Puis touchez Ajouter, en haut à droite.":"Sur Android : ouvrez le lien dans Chrome. Touchez le menu avec les trois points, en haut à droite. Touchez Installer l'application, ou Ajouter à l'écran d'accueil. Puis confirmez.");
 /* ---------- partager ---------- */
 const SHARE_URL="https://emirfly45.github.io/balade-alaa/";
 g('shareUrl').textContent=SHARE_URL;
