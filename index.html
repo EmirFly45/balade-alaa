@@ -614,7 +614,7 @@ const SHOPS=[
 {n:"Docks Bruxsel",c:"Centre commercial moderne",a:"Boulevard Lambermont 1, Bruxelles",ll:[50.8795,4.3729],note:"Plus au nord, en tram. Boutiques, cinéma et restaurants."}];
 let pick=[];try{pick=JSON.parse(localStorage.getItem('bxl-pick')||'[]').filter(id=>ORDER.includes(id)||/^[fs]\d+$/.test(id))}catch(e){}
 const PT={cinq:[50.8418,4.3915],atom:[50.8949,4.3415],sablon:[50.8410,4.3560],centre:[50.8467,4.3525],stecat:[50.8510,4.3480]};
-const STARTS=[["alma","Station Alma",[50.8497,4.4518],ALMA],["midi","Gare du Midi",[50.8357,4.3363],"Gare de Bruxelles-Midi"],["central","Gare Centrale",[50.8455,4.3571],"Gare Centrale, Bruxelles"],["nord","Gare du Nord",[50.8604,4.3610],"Gare de Bruxelles-Nord"],["schuman","Schuman / Merode",[50.8425,4.3807],"Station de métro Schuman, Bruxelles"],["parc","Parc / Palais royal",[50.8445,4.3640],"Station de métro Parc, Bruxelles"],["bourse","Bourse / De Brouckère",[50.8490,4.3510],"Bourse de Bruxelles"],["stecat","Sainte-Catherine",[50.8510,4.3480],"Place Sainte-Catherine, Bruxelles"],["heysel","Heysel / Atomium",[50.8949,4.3415],"Atomium, Bruxelles"],["nivelles","Chez Amir à Nivelles",[50.8455,4.3571],"Gare de Nivelles"]];
+const STARTS=[["alma","Station Alma",[50.8497,4.4518],ALMA],["midi","Gare du Midi",[50.8357,4.3363],"Gare de Bruxelles-Midi"],["central","Gare Centrale",[50.8455,4.3571],"Gare Centrale, Bruxelles"],["nord","Gare du Nord",[50.8604,4.3610],"Gare de Bruxelles-Nord"],["schuman","Schuman / Merode",[50.8425,4.3807],"Station de métro Schuman, Bruxelles"],["parc","Parc / Palais royal",[50.8445,4.3640],"Station de métro Parc, Bruxelles"],["bourse","Bourse / De Brouckère",[50.8490,4.3510],"Bourse de Bruxelles"],["stecat","Sainte-Catherine",[50.8510,4.3480],"Place Sainte-Catherine, Bruxelles"],["heysel","Heysel / Atomium",[50.8949,4.3415],"Atomium, Bruxelles"],["nivelles","Gare de Nivelles (chez Amir)",[50.5998,4.3350],"Gare de Nivelles"]];
 let start="alma";try{start=localStorage.getItem('bxl-start')||"alma"}catch(e){}
 try{const q=JSON.parse(localStorage.getItem("bxl-gps")||"null");if(q)STARTS.push(["gps","Ma position (localisée)",q,q.join(",")])}catch(e){}
 const st0=()=>STARTS.find(s=>s[0]===start)||STARTS[0];
@@ -627,8 +627,9 @@ function item(id){if(/^c-/.test(id)){const[,c,i]=id.split("-"),C=CITY[c],x=C&&C.
  const fd=id[0]==="f",i=+id.slice(1),o=fd?FOOD[i]:SHOPS[i];if(!o)return null;const ad=o.n+", "+o.a+(/Bruxelles|Woluwe|Saint-Josse|Ixelles/.test(o.a)?"":", Bruxelles");
  return{id,type:fd?"food":"shop",o,pt:fd?FLL[i]:o.ll,beg:ad,end:ad,name:o.n,short:o.n,h:fd?[0.75,1]:[0.5,1],sub:(fd?"Repas halal · ":"Magasin · ")+o.a}}
 const picked=()=>pick.map(item).filter(Boolean);
+const BXC=[50.8455,4.3571],isFar=()=>km(st0()[2],BXC)>12,s0=()=>isFar()?[BXC,"Gare Centrale, Bruxelles"]:[st0()[2],st0()[3]];
 function ordered(){const its=picked();if(its.length<2)return its;
- let best=its,bc=1e9;const perm=(a,p=[])=>{if(!a.length){let c=0,cur=st0()[2];p.forEach(x=>{c+=km(cur,x.pt);cur=x.pt});const e=endPt();if(e)c+=km(cur,e);if(c<bc-1e-6){bc=c;best=p}return}a.forEach((x,i)=>perm(a.filter((_,j)=>j!==i),[...p,x]))};
+ let best=its,bc=1e9;const perm=(a,p=[])=>{if(!a.length){let c=0,cur=s0()[0];p.forEach(x=>{c+=km(cur,x.pt);cur=x.pt});const e=endPt();if(e)c+=km(cur,e);if(c<bc-1e-6){bc=c;best=p}return}a.forEach((x,i)=>perm(a.filter((_,j)=>j!==i),[...p,x]))};
  perm(its);return best;}
 function leg(from,fpt,it){const d=km(fpt,it.pt),walk=d<1.3,min=Math.max(3,Math.round(d*14));
  return{k:walk?"walk":"metro",t:"Vers : "+it.short,s:walk?`Prochaine étape : ${it.name}, à environ ${min} minutes à pied. Appuyez sur « Me guider depuis ma position » pour le chemin exact.`:`Prochaine étape : ${it.name}. C'est trop loin à pied : appuyez sur « Me guider depuis ma position », Google Maps vous donne le meilleur trajet en métro, tram ou bus.`,tip:it.type==="food"?"Le 1er janvier, appelez avant d'y aller.":it.type==="shop"?"Magasins fermés le 1er janvier, ouverts le 2.":"",map:dir(from,it.beg,walk?"walking":"transit")}}
@@ -636,7 +637,8 @@ function stopStep(it){const o=it.o;
  if(it.type==="food")return{k:"food",t:o.n,s:`${o.n}, ${o.c}. Adresse : ${o.a}. ${o.h==="ok"?"Affiché halal.":"Halal à confirmer sur place."} ${o.note}`,tip:o.p?"Téléphone : "+o.p:"",map:find(it.beg)};
  return{k:"shop",t:o.n,s:`${o.n} : ${o.c}. ${o.note}`,tip:"Le 1er janvier, presque tout est fermé. Le 2 janvier, c'est ouvert.",map:find(it.beg)}}
 function buildTrip(){const its=ordered();if(!its.length)return null;let steps=[],prev=null;
- its.forEach((it,i)=>{const from=prev?prev.end:st0()[3],fpt=prev?prev.pt:st0()[2];
+ if(isFar())steps.push({k:"metro",t:"Train vers Bruxelles",s:`Vous partez de ${st0()[1]}. Prenez d'abord le train jusqu'à la gare de Bruxelles-Central. Depuis Nivelles, comptez 30 à 40 minutes. Appuyez sur « Me guider depuis ma position » : Google Maps vous donne l'heure du prochain train.`,tip:"Billet SNCB dans l'appli ou au distributeur, avant de monter. La carte sans contact du métro ne marche pas dans le train.",map:dir(st0()[3],"Gare de Bruxelles-Central","transit")});
+ its.forEach((it,i)=>{const from=prev?prev.end:s0()[1],fpt=prev?prev.pt:s0()[0];
   if(it.type==="zone"){const body=it.z.steps.filter(s=>s.k!=="home"),cut=it.id==="atom"?2:1;
    const tag=s=>s.k==="visit"||s.k==="food"?{...s,vid:it.id}:s;
    if(i===0&&start==="alma")steps.push(...body.map(tag));
@@ -650,9 +652,9 @@ const zById=id=>id==="trip"?buildTrip():String(id).startsWith("city:")?buildCity
 function markPicks(){document.querySelectorAll('[data-pick]').forEach(b=>{const on=pick.includes(b.dataset.pick);b.setAttribute('aria-pressed',on);b.textContent=on?"✓ Ajouté · toucher pour retirer":"＋ Ajouter au parcours"})}
 function drawTrip(){const its=ordered();markPicks();try{if(g('tray'))updTray()}catch(e){}
  if(!its.length){g('trip').innerHTML=`<h3>Mon parcours</h3><p>Touchez « Ajouter à mon parcours » sur les quartiers, les restaurants et les magasins qui vous plaisent. L'app calcule l'ordre le plus court et enchaîne les trajets.</p>`;return}
- let a=0,b=0;its.forEach(x=>{a+=x.h[0];b+=x.h[1]});const tr=Math.round((its.length-1)*0.3*2)/2;a+=tr;b+=tr;const fr=v=>String(v).replace('.',',');
+ let a=0,b=0;its.forEach(x=>{a+=x.h[0];b+=x.h[1]});const tr=Math.round((its.length-1)*0.3*2)/2;a+=tr;b+=tr;if(isFar()){a+=1;b+=1.5}const fr=v=>String(v).replace('.',',');
  g('trip').innerHTML=`<h3>Mon parcours (${its.length} étape${its.length>1?'s':''})</h3>
- <p class="tmeta">Ordre calculé depuis : <b>${esc(st0()[1])}</b>. C'est le chemin le plus court pour tout voir sans revenir en arrière, en finissant près de votre retour.</p>
+ <p class="tmeta">Ordre calculé depuis : <b>${esc(st0()[1])}</b>.${isFar()?" D'abord le train jusqu'à Bruxelles-Central, puis les visites.":""} C'est le chemin le plus court pour tout voir sans revenir en arrière, en finissant près de votre retour.</p>
  <ol class="tlist">${its.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(x.sub)}</span><button class="ghost tdel" data-unpick="${x.id}" type="button">Retirer du parcours</button></li>`).join('')}</ol>
  <p class="tmeta">Durée totale estimée : <b>${fr(a)} à ${fr(b)} h</b>, trajets compris, puis retour vers : ${esc(curRet().label)}.</p>
  ${b>6?`<p class="twarn">C'est beaucoup pour une journée avec une petite fille : la nuit tombe vers 16 h 45. Gardez une partie pour le 2 janvier.</p>`:''}
@@ -911,10 +913,12 @@ function updTray(){const its=ordered(),t=document.body.dataset.tab,show=!!its.le
  g('tchips').innerHTML=its.map(x=>`<button class="tchip" data-unpick="${x.id}" type="button" aria-label="Retirer ${esc(x.name)}">${esc(x.short)} ✕</button>`).join('');updBadges()}
 function setTab(t){document.body.dataset.tab=t;document.querySelectorAll('[data-tab-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.tabGo===t?'page':'false'));if(t==='amir')newTips=0;updTray();scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tab-go]');if(b)setTab(b.dataset.tabGo)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(!b)return;const c=b.dataset.city;setCountry(c==='bxl'?'be':CITY[c].cc,c);setTab('visiter')});
 g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');
 /* ---------- version ---------- */
 const VERSIONS=[
+["8","25 décembre 2026","Se localiser ne change plus de ville tout seul. Depuis Nivelles (ou ailleurs), le parcours de Bruxelles commence par le train jusqu'à Bruxelles-Central. « Gare de Nivelles (chez Amir) » est dans « Je suis à »."],
 ["7","25 décembre 2026","App plus simple : menu en bas (Visiter, Parcours, Manger, Amir, Plus), gros bouton ＋ Ajouter sur chaque lieu, bandeau « Mon parcours » toujours visible où chaque choix se retire d'une touche, et ▶ Démarrer."],
 ["6","25 décembre 2026","Le parcours reste visible (bouton en bas) et chaque étape peut être retirée. La voix ne parle plus quand on appuie sur un bouton, seulement pendant le guidage et sur « Écouter »."],
 ["5","25 décembre 2026","Numéro de version affiché en haut et en bas de l'app."],
@@ -945,19 +949,20 @@ const locMsg=h=>{const m=g(locOut);if(!m)return;m.hidden=!h;m.innerHTML=h||''};
 const walkMin=d=>Math.max(2,Math.round(d*1.3*13));
 function located(ll){
  const near=Object.keys(CTR).map(c=>[c,km(ll,CTR[c])]).sort((a,b)=>a[1]-b[1])[0];
- if(near[1]<25&&near[0]!==cityId){const cc=near[0]==="bxl"?"be":CITY[near[0]].cc;setCountry(cc,near[0])}
+ const other=near[1]<25&&near[0]!==cityId?near[0]:null,otherBtn=other?`<br><button class="ghost" data-city="${other}" type="button">Voir plutôt le guide de ${other==="bxl"?"Bruxelles":CITY[other].name}</button>`:"";
  const where=near[1]<25?(near[0]==="bxl"?"Bruxelles":CITY[near[0]].name):null;let txt,say;
  if(cityId==="bxl"){const i=STARTS.findIndex(s=>s[0]==="gps"),e=["gps","Ma position (localisée)",ll,ll.join(",")];if(i<0)STARTS.push(e);else STARTS[i]=e;
   try{localStorage.setItem("bxl-gps",JSON.stringify(ll));localStorage.setItem("bxl-start","gps")}catch(x){}start="gps";
   g('startSel').innerHTML=STARTS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');g('startSel').value="gps";drawTrip();
   const f=FOOD.map((o,j)=>({o,j,d:km(ll,FLL[j])})).sort((a,b)=>a.d-b.d)[0];
-  txt=`Vous êtes localisé${where?" à "+where:""}. Le parcours part maintenant de votre position.<br>Halal le plus proche : <b>${esc(f.o.n)}</b>, ${esc(f.o.a)}, à environ ${walkMin(f.d)} min à pied. <a href="${dir(ll.join(','),f.o.n+', '+f.o.a+', Bruxelles','walking')}" target="_blank" rel="noopener">Y aller</a>`;
-  say=`Vous êtes localisé. Le parcours part maintenant de votre position. Le restaurant halal le plus proche est ${f.o.n}, à environ ${walkMin(f.d)} minutes à pied.`}
+  if(km(ll,BXC)>12){txt=`Vous êtes localisé${where?" à "+where:""}. Votre parcours de Bruxelles part de votre position : <b>d'abord le train jusqu'à Bruxelles-Central</b>, puis les visites dans le meilleur ordre. Ouvrez l'onglet <b>Parcours</b> pour le voir.${otherBtn}`;say=txt}
+  else{txt=`Vous êtes localisé${where?" à "+where:""}. Le parcours part maintenant de votre position.<br>Halal le plus proche : <b>${esc(f.o.n)}</b>, ${esc(f.o.a)}, à environ ${walkMin(f.d)} min à pied. <a href="${dir(ll.join(','),f.o.n+', '+f.o.a+', Bruxelles','walking')}" target="_blank" rel="noopener">Y aller</a>`;
+  say=`Vous êtes localisé. Le parcours part maintenant de votre position. Le restaurant halal le plus proche est ${f.o.n}, à environ ${walkMin(f.d)} minutes à pied.`;txt+=otherBtn}}
  else{const C=CITY[cityId];
   if(near[1]<25&&near[0]===cityId){
    txt=`Vous êtes à ${C.name}. Appuyez sur « Démarrer le guidage » : chaque étape vous guide depuis votre position.`;say=txt}
   else{txt=`Vous êtes encore loin de ${C.name}. <a href="${dir(ll.join(','),C.station,'transit')}" target="_blank" rel="noopener">Trajet jusqu'à ${C.name}</a>`;say=`Vous êtes encore loin de ${C.name}. Appuyez sur Trajet jusqu'à ${C.name}.`}}
- locMsg(txt);void(say)}
+ if(cityId!=="bxl")txt+=otherBtn;locMsg(txt);void(say)}
 function getPos(out,ok){locOut=out;if(!navigator.geolocation){locMsg("Ce téléphone ne permet pas la localisation. Choisissez votre point de départ dans la liste.");return}
  locMsg("Recherche de votre position…");
  navigator.geolocation.getCurrentPosition(p=>{const ll=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];lastLL=ll;lastAt=Date.now();ok(ll)},
