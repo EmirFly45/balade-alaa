@@ -121,7 +121,7 @@ body:not([data-tab=visiter]) .vonly{display:none}
 .resto{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .resto b{font-size:18px}
 .resto .meta{font-size:14px;color:var(--mute)}
-.ok{color:var(--ok);font-weight:600;font-size:14px}.conf{color:var(--warn);font-weight:600;font-size:14px}
+.ok{color:var(--ok);font-weight:600;font-size:14px}.conf{color:var(--warn);font-weight:600;font-size:14px}.nonb{color:#6b7280;font-weight:600;font-size:14px}.resto.nonh{border-left:4px solid #c7ccd6}.nonhead{margin:22px 0 8px;font-size:19px}
 .resto .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .resto .acts .btn,.resto .acts button{min-height:40px;padding:6px 12px;font-size:15px}
 /* info */
@@ -173,7 +173,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<style>#tripMap{height:300px;border-radius:14px;margin:12px 0;background:#dde3ee;z-index:1}.mk{background:#1d3a8a;color:#fff;border:2px solid #fff;border-radius:50%;width:30px!important;height:30px!important;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.4)}.mk.s{background:#2d7d46}.mk.f{background:#e07a00;font-size:14px}.mk.m{background:#6a3fb5;font-size:14px}#placeMap{height:340px;border-radius:14px;margin:8px 0;background:#dde3ee;z-index:1}.popbtn{margin-top:6px;min-height:40px;font-size:15px}.mk.r{background:#d62828}.maplegend{font-size:14px;color:var(--mute);margin:0 0 8px}</style>
+<style>#tripMap{height:300px;border-radius:14px;margin:12px 0;background:#dde3ee;z-index:1}.mk{background:#1d3a8a;color:#fff;border:2px solid #fff;border-radius:50%;width:30px!important;height:30px!important;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.4)}.mk.s{background:#2d7d46}.mk.f{background:#e07a00;font-size:14px}.mk.m{background:#6a3fb5;font-size:14px}.mk.g{background:#8a93a3;font-size:14px}#placeMap{height:340px;border-radius:14px;margin:8px 0;background:#dde3ee;z-index:1}.popbtn{margin-top:6px;min-height:40px;font-size:15px}.mk.r{background:#d62828}.maplegend{font-size:14px;color:var(--mute);margin:0 0 8px}</style>
 </head>
 <body>
 <header>
@@ -204,7 +204,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
  <div class="wrap">
   <h2>Carte</h2>
   <div id="placeMap" role="img" aria-label="Carte des lieux"></div>
-  <p class="maplegend"><b style="color:#1d3a8a">●</b> à visiter · <b style="color:#e07a00">●</b> 🍽 halal · <b style="color:#6a3fb5">●</b> 🛍 magasins · <b style="color:#1a73e8">●</b> vous. Touchez un rond pour l'ajouter au parcours ou y aller.</p>
+  <p class="maplegend"><b style="color:#1d3a8a">●</b> à visiter · <b style="color:#e07a00">●</b> 🍽 halal · <b style="color:#8a93a3">●</b> 🍽 autres · <b style="color:#6a3fb5">●</b> 🛍 magasins · <b style="color:#1a73e8">●</b> vous. Touchez un rond pour l'ajouter au parcours ou y aller.</p>
  </div>
 </section>
 
@@ -280,8 +280,8 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 
 <section class="band">
  <div class="wrap">
-  <h2>Manger halal</h2>
-  <p class="lead">Adresses trouvées sur Google Maps (déc. 2026). « Affiché halal » = le restaurant se présente comme halal. « À confirmer » = cuisine orientale, demandez sur place. Le 1er janvier, appelez avant : les horaires des jours fériés changent.</p>
+  <h2>Manger</h2>
+  <p class="lead">Les restaurants <b>halal sont en premier</b>, les autres sont en dessous. Adresses trouvées sur Google Maps (déc. 2026). « Affiché halal » = le restaurant se présente comme halal. « À confirmer » = cuisine orientale, demandez sur place. Le 1er janvier, appelez avant : les horaires des jours fériés changent.</p>
   <div class="chips" id="chips"></div>
   <div class="food" id="food"></div>
  </div>
@@ -557,7 +557,17 @@ const FOOD=[
 {n:"Al Jannah",z:"sablon",t:"resto",c:"Libanais",a:"Rue Blaes 59",p:"+3225140844",r:"4,3 (1 500 avis)",h:"conf",note:"Dans les Marolles, à 8 min du Sablon. Ouvert tous les jours."},
 {n:"Shezan",z:"cinq",t:"resto",c:"Pakistanais et indien",a:"Chaussée de Wavre 120, Ixelles",p:"+32484592221",r:"4,7 (1 370 avis)",h:"conf",note:"À 15 min à pied du Parc Léopold."},
 {n:"BOMA Steak House Halal",z:"atom",t:"resto",c:"Grillades, viandes",a:"Quai des Péniches 70",p:"+32494540000",r:"3,9 (2 140 avis)",h:"ok",note:"Le soir seulement (dès 18 h). Arrêt Yser, sur le trajet de l'Atomium."},
-{n:"Le Roi des Grillades",z:"autre",t:"resto",c:"Syrien et libanais, grillades",a:"Place Houwaert 5, Saint-Josse",p:"+32495190281",r:"4,8 (920 avis)",h:"ok",note:"Ouvert 7j/7 de 11 h 30 à minuit. 10 min à pied de Madou (métro 2 ou 6)."}
+{n:"Le Roi des Grillades",z:"autre",t:"resto",c:"Syrien et libanais, grillades",a:"Place Houwaert 5, Saint-Josse",p:"+32495190281",r:"4,8 (920 avis)",h:"ok",note:"Ouvert 7j/7 de 11 h 30 à minuit. 10 min à pied de Madou (métro 2 ou 6)."},
+{n:"The Lobster House",z:"centre",t:"resto",c:"Poissons et fruits de mer",a:"Rue des Bouchers 34",p:"+3225022016",r:"4,8 (14 600 avis)",h:"non",note:"Grand classique de la rue des Bouchers, à 2 min de la Grand-Place."},
+{n:"Santorini Grand-Place",z:"centre",t:"resto",c:"Restaurant grec",a:"Rue du Marché aux Fromages 11",p:"+32485521338",r:"4,8 (7 700 avis)",h:"non",note:"Cuisine grecque, juste derrière la Grand-Place."},
+{n:"Bouillon Bruxelles",z:"centre",t:"resto",c:"Cuisine belge et française, petits prix",a:"Rue des Dominicains 7",p:"+3225122084",r:"4,2 (4 600 avis)",h:"non",note:"Grande salle animée, plats simples et pas chers."},
+{n:"Frites Atelier",z:"stecat",t:"resto",c:"Frites belges",a:"Rue Sainte-Catherine 32",p:"",r:"4,5 (7 300 avis)",h:"non",note:"Les frites belges, avec de nombreuses sauces."},
+{n:"Mer du Nord",z:"stecat",t:"resto",c:"Poissons, à manger debout",a:"Rue Sainte-Catherine 45",p:"+3225131192",r:"4,6 (5 300 avis)",h:"non",note:"Comptoir à poissons très connu du quartier, en plein air."},
+{n:"Nona Pizza",z:"stecat",t:"resto",c:"Pizzas napolitaines",a:"Rue Sainte-Catherine 17",p:"",r:"4,2 (6 100 avis)",h:"non",note:"Pizzas au feu de bois."},
+{n:"C'est bon C'est belge",z:"sablon",t:"resto",c:"Cuisine belge",a:"Rue de Rollebeek 3",p:"+3225122999",r:"4,5 (2 700 avis)",h:"non",note:"Petit restaurant de plats belges traditionnels."},
+{n:"Les Petits Oignons",z:"sablon",t:"resto",c:"Cuisine belge et française",a:"Rue de la Régence 25",p:"+3225117615",r:"4,3 (3 900 avis)",h:"non",note:"Restaurant de famille avec une cour."},
+{n:"Kafenio",z:"cinq",t:"resto",c:"Restaurant grec",a:"Rue Stevin 134",p:"+3222315555",r:"4,6 (2 700 avis)",h:"non",note:"Cuisine méditerranéenne, près de Schuman."},
+{n:"Atomium Restaurant",z:"atom",t:"resto",c:"Cuisine belge, vue panoramique",a:"Place de l'Atomium 2",p:"+3224795850",r:"4,4 (15 000 avis)",h:"non",note:"Dans la boule du haut de l'Atomium, réservation conseillée."}
 ];
 
 const INFOS=[
@@ -614,7 +624,7 @@ const CON={
 "sablon>centre":["walk","À pied vers la Gare Centrale","Depuis le Sablon, revenez vers la place Royale et descendez le Mont des Arts jusqu'à la Gare Centrale. Environ 10 minutes.","La suite du parcours commence à la Gare Centrale."],
 "sablon>stecat":["metro","Vers Sainte-Catherine","Descendez à pied vers la Gare Centrale, environ 10 minutes. Prenez le métro 1 direction Gare de l'Ouest, 2 arrêts jusqu'à Sainte-Catherine.",""],
 "centre>stecat":["walk","À pied vers Sainte-Catherine","Depuis le Manneken-Pis, remontez vers la Bourse, puis continuez tout droit jusqu'à la place Sainte-Catherine. Environ 12 minutes.","Le boulevard devant la Bourse est piéton."]};
-const FLL=[[50.8460,4.3528],[50.8479,4.3523],[50.8476,4.3484],[50.8482,4.3524],[50.8457,4.3527],[50.8506,4.3523],[50.8485,4.3489],[50.8484,4.3506],[50.8543,4.3569],[50.8486,4.3648],[50.8400,4.3494],[50.8365,4.3674],[50.8645,4.3524],[50.8531,4.3733]];
+const FLL=[[50.8460,4.3528],[50.8479,4.3523],[50.8476,4.3484],[50.8482,4.3524],[50.8457,4.3527],[50.8506,4.3523],[50.8485,4.3489],[50.8484,4.3506],[50.8543,4.3569],[50.8486,4.3648],[50.8400,4.3494],[50.8365,4.3674],[50.8645,4.3524],[50.8531,4.3733],[50.84789,4.35465],[50.84578,4.35301],[50.84816,4.35444],[50.84998,4.34768],[50.85029,4.34766],[50.84996,4.34827],[50.84203,4.35247],[50.83938,4.3551],[50.84478,4.38178],[50.89498,4.34154]];
 const SHOPS=[
 {n:"Rue Neuve",c:"La grande rue commerçante piétonne",a:"Rue Neuve, Bruxelles",ll:[50.8525,4.3560],note:"Grandes enseignes de mode. Primark au numéro 13, INNO au numéro 111. Métro De Brouckère ou Rogier."},
 {n:"City2",c:"Centre commercial couvert",a:"Rue Neuve 123, Bruxelles",ll:[50.8544,4.3583],note:"Au bout de la rue Neuve, métro Rogier. Pratique s'il pleut."},
@@ -698,7 +708,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.start)openGuide(b.dataset.start,0);
  if(b.dataset.step)show(+b.dataset.step);
  if(b.dataset.zf){fz=b.dataset.zf;drawFood()}
- if(b.dataset.food){const f=FOOD[+b.dataset.food];speak(`${f.n}. ${f.c}. Adresse : ${f.a}. ${f.h==='ok'?'Affiché halal.':'Halal à confirmer sur place.'} ${f.note}`)}
+ if(b.dataset.food){const f=FOOD[+b.dataset.food];speak(`${f.n}. ${f.c}. Adresse : ${f.a}. ${f.h==='ok'?'Affiché halal.':f.h==='non'?'Attention : pas halal, ou halal non indiqué.':'Halal à confirmer sur place.'} ${f.note}`)}
 });
 
 /* ---------- guidage ---------- */
@@ -730,12 +740,12 @@ addEventListener('keydown',e=>{if(!G.z)return;if(e.key==='ArrowRight')g('gNext')
 
 /* ---------- halal ---------- */
 let fz="all";
-const ZF=[["all","Tous"],...ZONES.map(z=>[z.id,`${z.n}. ${z.name.split(',')[0].split(' et ')[0]}`]),["autre","Autres"],["fast","Fast-food seulement"]];
+const ZF=[["all","Tous"],["halal","Halal seulement"],...ZONES.map(z=>[z.id,`${z.n}. ${z.name.split(',')[0].split(' et ')[0]}`]),["autre","Autres"],["fast","Fast-food seulement"]];
 function drawFood(){
  g('chips').innerHTML=ZF.map(([k,l])=>`<button class="chip" data-zf="${k}" aria-pressed="${fz===k}">${l}</button>`).join('');
- const list=FOOD.map((f,i)=>({...f,i})).filter(f=>fz==="all"||(fz==="fast"?f.t==="fast":f.z===fz));
- g('food').innerHTML=list.map(f=>`<div class="resto"><b>${f.n}</b><span class="meta">${f.c} · ${f.t==='fast'?'Fast-food':'Restaurant'} · ★ ${f.r}</span>
- <span class="${f.h==='ok'?'ok':'conf'}">${f.h==='ok'?'Affiché halal':'Halal à confirmer'}</span>
+ const rk={ok:0,conf:1,non:2};const list=FOOD.map((f,i)=>({...f,i})).filter(f=>fz==="all"||(fz==="fast"?f.t==="fast":fz==="halal"?f.h!=="non":f.z===fz)).sort((a,b)=>rk[a.h]-rk[b.h]);const firstNon=list.findIndex(f=>f.h==="non");
+ g('food').innerHTML=list.map((f,k)=>(k===firstNon?`<h3 class="nonhead">Autres restaurants (pas halal ou non indiqué)</h3>`:'')+`<div class="resto${f.h==='non'?' nonh':''}"><b>${f.n}</b><span class="meta">${f.c} · ${f.t==='fast'?'Fast-food':'Restaurant'} · ★ ${f.r}</span>
+ <span class="${f.h==='ok'?'ok':f.h==='non'?'nonb':'conf'}">${f.h==='ok'?'✅ Affiché halal':f.h==='non'?'Pas halal ou non indiqué':'Halal à confirmer'}</span>
  <span>${f.a}</span><span class="meta">${f.note}${f.p?` · Tél. ${f.p}`:''}</span>
  <div class="acts"><a class="btn ghost" href="${find(f.n+', '+f.a+', Bruxelles')}" target="_blank" rel="noopener">Itinéraire</a>${f.p?`<a class="btn ghost" href="tel:${f.p}">Appeler</a>`:''}<button class="ghost" data-food="${f.i}">Écouter</button><button class="ghost" data-pick="f${f.i}" aria-pressed="false">Ajouter à mon parcours</button></div><span class="seen" data-seen="f${f.i}"></span></div>`).join('');if(typeof markPicks==='function'){markPicks();if(typeof drawSeen==='function'&&window.__seenReady)drawSeen()}}
 drawFood();
@@ -941,7 +951,7 @@ function drawPlaces(){const el=g('placeMap');if(!el)return;if(cmap){try{cmap.rem
  const go=(ll,n)=>`<br><a href="${here(ll.join(','),'walking')}" target="_blank" rel="noopener">Y aller (Google Maps)</a>`;
  if(cityId==='bxl'){
   ZONES.forEach((z,i)=>{const id=z.id,it=item(id);if(it)add(it.pt,i+1,'',`<b>${esc(it.name)}</b>`+btn(id)+go(it.pt))});
-  FOOD.forEach((o,i)=>add(FLL[i],'🍽','f',`<b>${esc(o.n)}</b><br>${esc(o.a)}`+btn('f'+i)+go(FLL[i])));
+  FOOD.forEach((o,i)=>add(FLL[i],'🍽',o.h==='non'?'g':'f',`<b>${esc(o.n)}</b><br>${o.h==='non'?'<i>Pas halal ou non indiqué</i><br>':'<b style="color:#2d7d46">Halal</b><br>'}${esc(o.a)}`+btn('f'+i)+go(FLL[i])));
   SHOPS.forEach((o,i)=>add(o.ll,'🛍','m',`<b>${esc(o.n)}</b><br>${esc(o.c)}`+btn('s'+i)+go(o.ll)));
  }else{const C=CITY[cityId],P=CLL[cityId];if(!P)return;
   add(P.st,'G','s',`<b>${esc(C.station)}</b><br>Arrivée en train`);
@@ -970,7 +980,7 @@ function fixMap(){if(tmap)setTimeout(()=>{tmap.invalidateSize();try{const b=[];t
 /* ---------- onglets ---------- */
 let newTips=0;
 const secTab=(h,t)=>document.querySelectorAll('section').forEach(s=>{const x=s.querySelector('h2');if(x&&x.textContent.trim().startsWith(h))s.dataset.tab=t});
-[['Choisissez vos quartiers','visiter'],['Manger halal','manger'],['Magasins et cadeaux','manger'],['Bon à savoir','plus'],['Où rentrer','parcours'],['Mes visites','parcours'],['Applis utiles','plus'],["Partager l'app",'plus'],["Mettre l'app",'plus'],["Les conseils d",'amir']].forEach(([h,t])=>secTab(h,t));
+[['Choisissez vos quartiers','visiter'],['Manger','manger'],['Magasins et cadeaux','manger'],['Bon à savoir','plus'],['Où rentrer','parcours'],['Mes visites','parcours'],['Applis utiles','plus'],["Partager l'app",'plus'],["Mettre l'app",'plus'],["Les conseils d",'amir']].forEach(([h,t])=>secTab(h,t));
 ['cityG','soon','mapSec'].forEach(id=>g(id).dataset.tab='visiter');g('parcoursSec').dataset.tab='parcours';g('amirSec').dataset.tab='amir';g('voiceSec').dataset.tab='plus';document.querySelector('footer').dataset.tab='plus';
 g('voiceBox').append(document.querySelector('.voicebar'));g('callBox').append(g('call'));
 function updBadges(){const p=g('bParc');p.hidden=!pick.length;p.textContent=pick.length;const a=g('bAmir');a.hidden=!newTips;a.textContent=newTips}
@@ -984,6 +994,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["14","25 décembre 2026","Onglet Manger : tous les restaurants, les halal toujours en premier avec un badge, les autres en dessous marqués « Pas halal ou non indiqué ». Nouveau filtre « Halal seulement ». Sur la carte, les restaurants non halal sont en gris."],
 ["13","25 décembre 2026","Le numéro d'Amir est affiché avec l'indicatif belge : +32 493 65 73 90, pour appeler depuis la France ou les Pays-Bas."],
 ["12","25 décembre 2026","Le bouton « Voir plutôt le guide de… » sous le message de localisation était blanc sur blanc : il est maintenant lisible."],
 ["11","25 décembre 2026","L'app ne suppose plus qu'Alaa est à Alma, à la gare ou à Nivelles. Par défaut, le départ est « Je ne sais pas encore » : la première étape le guide depuis l'endroit où il est, avec Google Maps. Les textes qui parlaient d'Alma sont corrigés."],
