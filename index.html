@@ -71,6 +71,7 @@ section{padding:36px 0}
 .step{padding:24px 0;flex:1}
 .kind{display:inline-block;font-weight:600;font-size:14px;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:10px}
 .k-shop{background:#6a3fb5}
+.share{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}.share img{background:#fff;border-radius:12px;width:220px;height:220px}.slink{font-weight:600;word-break:break-all;margin:0 0 10px}
 #locBtn{margin-left:auto}.locmsg{background:#fff;color:#14213d;border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:16px}.locmsg a{color:var(--blue);font-weight:600}
 .seen{color:var(--ok);font-weight:600;font-size:14px}.seen:empty{display:none}
 .seenlist{margin:0;padding-left:20px}.seenlist li{margin:6px 0}.seenlist button{min-height:36px;padding:4px 10px;font-size:14px;margin-left:6px}
@@ -290,6 +291,20 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
    <div class="info"><h3>Google Maps ou Citymapper</h3><p>Le trajet complet, avec tous les transports, depuis votre position. C'est ce qu'ouvre le bouton « Me guider depuis ma position ».</p></div>
    <div class="info"><h3>SNCF Connect</h3><p>Pour la France : trains, dont le TGV et l'Eurostar depuis Bruxelles-Midi.</p></div>
    <div class="info"><h3>NS et 9292</h3><p>Pour les Pays-Bas : NS pour les trains, 9292 pour tous les transports (train, tram, bus, métro).</p></div>
+  </div>
+ </div>
+</section>
+<section id="shareSec" class="band">
+ <div class="wrap">
+  <h2>Partager l'app</h2>
+  <p class="lead">Faites scanner ce QR code avec l'appareil photo d'un autre téléphone, ou envoyez le lien.</p>
+  <div class="share">
+   <img src="qr.png" alt="QR code qui ouvre l'app" width="220" height="220">
+   <div>
+    <p class="slink" id="shareUrl"></p>
+    <div class="acts"><button class="yel" id="shareBtn" type="button">Partager</button><button class="ghost" id="copyBtn" type="button">Copier le lien</button><a class="btn ghost" id="waShare" target="_blank" rel="noopener">Envoyer par WhatsApp</a></div>
+    <p class="meta" id="shareMsg" aria-live="polite"></p>
+   </div>
   </div>
  </div>
 </section>
@@ -785,6 +800,13 @@ function setCountry(c,cid){g('country').value=c;g('city').innerHTML=CITIES[c].ma
 g('country').onchange=e=>{setCountry(e.target.value);const C=CITY[cityId];if(C)speak(`${C.name}. ${C.intro}`)};
 g('city').onchange=e=>{setCity(e.target.value);const C=CITY[cityId];speak(C?`${C.name}. ${C.intro}`:"Bruxelles. Choisissez vos quartiers.")};
 {let c0="bxl";try{c0=localStorage.getItem('bxl-city')||"bxl"}catch(e){}const cc=c0==="bxl"?"be":(CITY[c0]||{cc:"be"}).cc;setCountry(cc,c0)}
+/* ---------- partager ---------- */
+const SHARE_URL="https://emirfly45.github.io/balade-alaa/";
+g('shareUrl').textContent=SHARE_URL;
+g('waShare').href="https://wa.me/?text="+encodeURIComponent("Voici l'app pour ta balade, avec le guidage vocal et les restaurants halal : "+SHARE_URL);
+const copyLink=async()=>{try{await navigator.clipboard.writeText(SHARE_URL)}catch(e){const t=document.createElement('textarea');t.value=SHARE_URL;document.body.append(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}g('shareMsg').textContent="Lien copié. Collez-le dans un message."};
+g('copyBtn').onclick=copyLink;
+g('shareBtn').onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Balade d'Alaa",text:"L'app pour la balade",url:SHARE_URL})}catch(e){}}else copyLink()};
 /* ---------- géolocalisation ---------- */
 const CTR={bxl:[50.8467,4.3525],nivelles:[50.5974,4.3238],bruges:[51.2089,3.2242],gand:[51.0543,3.7174],anvers:[51.2194,4.4025],paris:[48.8566,2.3522],lille:[50.6365,3.0635],amsterdam:[52.3731,4.8926],rotterdam:[51.9225,4.4792]};
 const locMsg=h=>{const m=g('locMsg');m.hidden=!h;m.innerHTML=h||''};
