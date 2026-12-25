@@ -71,6 +71,10 @@ section{padding:36px 0}
 .step{padding:24px 0;flex:1}
 .kind{display:inline-block;font-weight:600;font-size:14px;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:10px}
 .k-shop{background:#6a3fb5}
+#tripBar{position:fixed;left:16px;bottom:76px;z-index:11;box-shadow:0 4px 14px rgba(0,0,0,.3)}#tripBar[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);z-index:12;background:#14213d;color:#fff;padding:10px 16px;border-radius:12px;font-size:16px;max-width:90vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}
+.tdel{min-height:34px;padding:2px 10px;font-size:14px;margin-top:4px}
+#trip{scroll-margin-top:12px}
 .ver{font-size:13px;background:rgba(255,255,255,.15);border-radius:999px;padding:3px 10px;color:#fff}.vers{margin-bottom:12px}.vers summary{cursor:pointer;font-weight:600}.vers ul{margin:6px 0;padding-left:20px}
 .isteps{margin:6px 0 0;padding-left:20px}.isteps li{margin:4px 0}
 .vhelp{flex-basis:100%;font-size:14px;color:#dfe6ff}.vhelp summary{cursor:pointer;text-decoration:underline}.vhelp p{margin:6px 0}
@@ -331,6 +335,8 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 <footer><div class="wrap"><details class="vers"><summary id="verFoot"></summary><ul id="verList"></ul></details>Le guidage vocal utilise la voix du téléphone : montez le volume et désactivez le mode silencieux. La page ne peut pas lire votre position : pour le GPS en direct, chaque étape a un bouton « Me guider depuis ma position » qui ouvre Google Maps. Horaires et ouvertures à vérifier sur place.<p><b>Sans réseau :</b> ouvrez l'app une fois avec du Wi-Fi le matin et laissez l'onglet ouvert. Quartiers, étapes, voix, photos, restaurants et derniers conseils d'Amir restent disponibles. Google Maps et les nouveaux conseils ont besoin du réseau.</p><p id="credits"></p></div></footer>
 
 <div id="offline" role="status" hidden>Pas de réseau : l'app continue de marcher (quartiers, étapes, voix, photos, restaurants). Seuls Google Maps et les nouveaux conseils d'Amir attendent le retour du réseau.</div>
+<a id="tripBar" class="btn yel" href="#trip" hidden></a>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="call"></div>
 
 <div id="guide" role="dialog" aria-modal="true" aria-labelledby="gTitle">
@@ -507,12 +513,13 @@ function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^fr/i
  let saved="";try{saved=localStorage.getItem('bxl-voice')||""}catch(e){}
  vSel.innerHTML=voices.map((v,i)=>`<option value="${i}">${v.name.replace(/[<>&]/g,'').replace(/^Microsoft |^Google /,'')}${i===0?' (recommandée)':''}</option>`).join('')||'<option>Voix par défaut</option>';
  const k=voices.findIndex(v=>v.name===saved);vSel.value=String(k>=0?k:0);}
-vSel.onchange=()=>{const v=voices[+vSel.value];try{if(v)localStorage.setItem('bxl-voice',v.name)}catch(e){}speak("Bonjour Alaa, voici ma voix.")};
+vSel.onchange=()=>{const v=voices[+vSel.value];try{if(v)localStorage.setItem('bxl-voice',v.name)}catch(e){}toast("Bonjour Alaa, voici ma voix.")};
 try{const r=localStorage.getItem('bxl-rate');if(r)rate.value=r}catch(e){}
-rate.onchange=()=>{try{localStorage.setItem('bxl-rate',rate.value)}catch(e){}speak("Voici la nouvelle vitesse.")};
+rate.onchange=()=>{try{localStorage.setItem('bxl-rate',rate.value)}catch(e){}toast("Voici la nouvelle vitesse.")};
 if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else vMsg.textContent="La voix n'est pas disponible sur cet appareil : lisez le texte à l'écran.";
 const sayClean=t=>String(t).replace(/[·•→✓📍]/g,', ').replace(/\b(\d+) min\b/g,'$1 minutes').replace(/\bmin\.?(?=\s)/g,'minutes').replace(/\s*\(\s*/g,', ').replace(/\s*\)\s*/g,', ').replace(/(,\s*){2,}/g,', ').replace(/\s+/g,' ').replace(/\s+,/g,',').replace(/,\s*([.!?;:])/g,'$1').replace(/,\s*$/,'').trim();
 function chunks(t){const out=[];sayClean(t).split(/(?<=[.!?;:])\s+/).forEach(p=>{while(p.length>180){let c=p.lastIndexOf(', ',180);if(c<60)c=180;out.push(p.slice(0,c+1));p=p.slice(c+1).trim()}if(p)out.push(p)});return out}
+let toastT=0;function toast(t){const el=document.getElementById('toast');if(!el)return;el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),3500)}
 function speak(t){if(!synth)return;synth.cancel();const v=voices[+vSel.value];
  chunks(t).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang=v?v.lang:"fr-FR";if(v)u.voice=v;u.rate=+rate.value;u.pitch=1;synth.speak(u)})}
 const stop=()=>synth&&synth.cancel();
@@ -582,12 +589,12 @@ function buildTrip(){const its=ordered();if(!its.length)return null;let steps=[]
  return{id:"trip",n:"",name:"Mon parcours : "+its.map(x=>x.short).join(" → "),steps}}
 const zById=id=>id==="trip"?buildTrip():String(id).startsWith("city:")?buildCity(id.slice(5)):ZONES.find(z=>z.id===id);
 function markPicks(){document.querySelectorAll('[data-pick]').forEach(b=>{const on=pick.includes(b.dataset.pick);b.setAttribute('aria-pressed',on);b.textContent=on?"Dans mon parcours ✓":"Ajouter à mon parcours"})}
-function drawTrip(){const its=ordered();markPicks();
+function drawTrip(){const its=ordered();markPicks();const tb=g('tripBar');if(tb){tb.hidden=!its.length;tb.textContent=`Mon parcours : ${its.length} étape${its.length>1?"s":""} · voir`}
  if(!its.length){g('trip').innerHTML=`<h3>Mon parcours</h3><p>Touchez « Ajouter à mon parcours » sur les quartiers, les restaurants et les magasins qui vous plaisent. L'app calcule l'ordre le plus court et enchaîne les trajets.</p>`;return}
  let a=0,b=0;its.forEach(x=>{a+=x.h[0];b+=x.h[1]});const tr=Math.round((its.length-1)*0.3*2)/2;a+=tr;b+=tr;const fr=v=>String(v).replace('.',',');
  g('trip').innerHTML=`<h3>Mon parcours (${its.length} étape${its.length>1?'s':''})</h3>
  <p class="tmeta">Ordre calculé depuis : <b>${esc(st0()[1])}</b>. C'est le chemin le plus court pour tout voir sans revenir en arrière, en finissant près de votre retour.</p>
- <ol class="tlist">${its.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(x.sub)}</span></li>`).join('')}</ol>
+ <ol class="tlist">${its.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(x.sub)}</span><button class="ghost tdel" data-unpick="${x.id}" type="button">Retirer du parcours</button></li>`).join('')}</ol>
  <p class="tmeta">Durée totale estimée : <b>${fr(a)} à ${fr(b)} h</b>, trajets compris, puis retour vers : ${esc(curRet().label)}.</p>
  ${b>6?`<p class="twarn">C'est beaucoup pour une journée avec une petite fille : la nuit tombe vers 16 h 45. Gardez une partie pour le 2 janvier.</p>`:''}
  <div class="acts"><button class="yel" data-start="trip">Démarrer mon parcours</button><button class="ghost" id="tripSay" type="button">Écouter le parcours</button><button class="ghost" id="tripClr" type="button">Tout enlever</button></div>`;
@@ -606,7 +613,8 @@ document.getElementById('zones').innerHTML=ZONES.map(z=>`<article class="zone" i
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.say)speak(zById(b.dataset.say).intro);
-  if(b.dataset.pick){const id=b.dataset.pick,on=pick.includes(id);if(!on&&pick.length>=MAXP){speak('Maximum '+MAXP+' étapes. Enlevez-en une avant d\'en ajouter.');return}pick=on?pick.filter(x=>x!==id):[...pick,id];savePick();const z=item(id);speak(on?z.name+' retiré du parcours.':z.name+' ajouté. '+(ordered().length>1?'Le parcours est remis dans le meilleur ordre.':''));if(!on)g('trip').scrollIntoView({behavior:'smooth',block:'nearest'})}
+ if(b.dataset.unpick){const id=b.dataset.unpick,it=item(id);pick=pick.filter(x=>x!==id);savePick();toast((it?it.name:'Étape')+' retiré du parcours.')}
+  if(b.dataset.pick){const id=b.dataset.pick,on=pick.includes(id);if(!on&&pick.length>=MAXP){toast('Maximum '+MAXP+' étapes. Enlevez-en une avant d\'en ajouter.');return}pick=on?pick.filter(x=>x!==id):[...pick,id];savePick();const z=item(id);toast(on?z.name+' retiré du parcours.':z.name+' ajouté. '+(ordered().length>1?'Le parcours est remis dans le meilleur ordre.':''));if(!on)g('trip').scrollIntoView({behavior:'smooth',block:'nearest'})}
  if(b.dataset.go){const el=document.getElementById('z-'+b.dataset.go);document.querySelectorAll('.zone').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');el.scrollIntoView({behavior:'smooth',block:'center'});speak(zById(b.dataset.go).intro)}
  if(b.dataset.start)openGuide(b.dataset.start,0);
  if(b.dataset.step)show(+b.dataset.step);
@@ -664,7 +672,7 @@ function drawSeen(){document.querySelectorAll('[data-seen]').forEach(el=>{const 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.shop){const s=SHOPS[+b.dataset.shop];speak(`${s.n}. ${s.c}. Adresse : ${s.a}. ${s.note} Le 1er janvier, presque tous les magasins sont fermés.`)}
  if(b.dataset.unsee){delete seen[b.dataset.unsee];try{localStorage.setItem('bxl-seen',JSON.stringify(seen))}catch(x){}drawSeen()}
- if(b.dataset.seenadd){seeIt(b.dataset.seenadd);speak('Noté comme déjà vu.')}});
+ if(b.dataset.seenadd){seeIt(b.dataset.seenadd);toast('Noté comme déjà vu.')}});
 window.__seenReady=1;markPicks();drawSeen();
 
 g('credits').innerHTML='Photos : Wikimedia Commons · '+Object.values(PH).map(([t,a,l,file])=>`<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}" target="_blank" rel="noopener">${t}</a> par ${a} (${l})`).join(' · ');
@@ -677,14 +685,14 @@ if(CONFIG.phone||CONFIG.whatsapp){const wa=(CONFIG.whatsapp||CONFIG.phone).repla
 
 /* ---------- retour ---------- */
 g('startSel').innerHTML=STARTS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');g('startSel').value=st0()[0];
-g('startSel').onchange=e=>{start=e.target.value;try{localStorage.setItem('bxl-start',start)}catch(x){}drawTrip();if(ordered().length>1)speak('Départ : '+st0()[1]+'. Parcours recalculé.')};
+g('startSel').onchange=e=>{start=e.target.value;try{localStorage.setItem('bxl-start',start)}catch(x){}drawTrip();if(ordered().length>1)toast('Départ : '+st0()[1]+'. Parcours recalculé.')};
 drawRet();drawTrip();
-g('retSel').onchange=e=>{retSel=e.target.value;try{localStorage.setItem('bxl-ret-sel',retSel)}catch(x){}drawRet();drawTrip();speak(`Retour réglé vers : ${curRet().label}.`)};
+g('retSel').onchange=e=>{retSel=e.target.value;try{localStorage.setItem('bxl-ret-sel',retSel)}catch(x){}drawRet();drawTrip();toast(`Retour réglé vers : ${curRet().label}.`)};
 g('retDel').onclick=()=>{myRet=myRet.filter(r=>r.id!==retSel);retSel=BASE_RET[0].id;saveRet();drawRet()};
 function saveRet(){try{localStorage.setItem('bxl-ret',JSON.stringify(myRet));localStorage.setItem('bxl-ret-sel',retSel)}catch(e){}}
 g('retForm').addEventListener('submit',e=>{e.preventDefault();const n=g('retName').value.trim(),a=g('retAddr').value.trim();
  if(!a){g('retAddr').focus();return}
- const r={id:'r'+Date.now(),label:n||a,addr:a};myRet.push(r);retSel=r.id;saveRet();drawRet();g('retName').value='';g('retAddr').value='';snap();speak(`Adresse ajoutée. Retour réglé vers : ${r.label}.`)});
+ const r={id:'r'+Date.now(),label:n||a,addr:a};myRet.push(r);retSel=r.id;saveRet();drawRet();g('retName').value='';g('retAddr').value='';snap();toast(`Adresse ajoutée. Retour réglé vers : ${r.label}.`)});
 
 /* ---------- autres villes ---------- */
 const CITY={
@@ -829,11 +837,12 @@ function setCity(cid){cityId=cid;const bx=cid==="bxl";g('bxl').hidden=!bx;g('cit
 function setCountry(c,cid){g('country').value=c;g('city').innerHTML=CITIES[c].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
  g('hello').textContent=c==="be"?`Bienvenue en Belgique, ${CONFIG.name} !`:`Bienvenue ${CN[c]}, ${CONFIG.name} !`;
  setCity(cid&&CITIES[c].some(x=>x[0]===cid)?cid:CITIES[c][0][0]);}
-g('country').onchange=e=>{setCountry(e.target.value);const C=CITY[cityId];if(C)speak(`${C.name}. ${C.intro}`)};
-g('city').onchange=e=>{setCity(e.target.value);const C=CITY[cityId];speak(C?`${C.name}. ${C.intro}`:"Bruxelles. Choisissez vos quartiers.")};
+g('country').onchange=e=>{setCountry(e.target.value);const C=CITY[cityId];if(C)toast(`${C.name}. ${C.intro}`)};
+g('city').onchange=e=>{setCity(e.target.value);const C=CITY[cityId];toast(C?`${C.name}. ${C.intro}`:"Bruxelles. Choisissez vos quartiers.")};
 setCountry("be","bxl");
 /* ---------- version ---------- */
 const VERSIONS=[
+["6","25 décembre 2026","Le parcours reste visible (bouton en bas) et chaque étape peut être retirée. La voix ne parle plus quand on appuie sur un bouton, seulement pendant le guidage et sur « Écouter »."],
 ["5","25 décembre 2026","Numéro de version affiché en haut et en bas de l'app."],
 ["4","25 décembre 2026","Bouton « Me localiser » dans le parcours, les guides de ville et chaque étape."],
 ["3","25 décembre 2026","Meilleure voix choisie automatiquement, Bruxelles par défaut, étapes pour mettre l'app sur l'écran du téléphone."],
@@ -874,17 +883,17 @@ function located(ll){
   if(near[1]<25&&near[0]===cityId){
    txt=`Vous êtes à ${C.name}. Appuyez sur « Démarrer le guidage » : chaque étape vous guide depuis votre position.`;say=txt}
   else{txt=`Vous êtes encore loin de ${C.name}. <a href="${dir(ll.join(','),C.station,'transit')}" target="_blank" rel="noopener">Trajet jusqu'à ${C.name}</a>`;say=`Vous êtes encore loin de ${C.name}. Appuyez sur Trajet jusqu'à ${C.name}.`}}
- locMsg(txt);speak(say)}
+ locMsg(txt);void(say)}
 function getPos(out,ok){locOut=out;if(!navigator.geolocation){locMsg("Ce téléphone ne permet pas la localisation. Choisissez votre point de départ dans la liste.");return}
  locMsg("Recherche de votre position…");
  navigator.geolocation.getCurrentPosition(p=>{const ll=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];lastLL=ll;lastAt=Date.now();ok(ll)},
-  e=>{const t=e.code===1?"Localisation refusée. Autorisez-la dans les réglages du téléphone (Safari ou Chrome, Localisation), puis réessayez. Sinon, choisissez votre point de départ dans la liste.":"Position introuvable pour le moment. Réessayez dehors, ou choisissez votre point de départ dans la liste.";locMsg(t);speak(t)},
+  e=>{const t=e.code===1?"Localisation refusée. Autorisez-la dans les réglages du téléphone (Safari ou Chrome, Localisation), puis réessayez. Sinon, choisissez votre point de départ dans la liste.":"Position introuvable pour le moment. Réessayez dehors, ou choisissez votre point de départ dans la liste.";locMsg(t);void(t)},
   {enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
 g('locBtn').onclick=()=>getPos('locMsg',located);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-loc]');if(!b)return;const k=b.dataset.loc;
  if(k==='trip')getPos('tripLocMsg',located);
  if(k==='city')getPos('cgLocMsg',located);
- if(k==='guide')getPos('gLocMsg',ll=>{const a=g('gGo');a.href=dir(ll.join(','),a.dataset.dest,a.dataset.mode);const t="Position trouvée. Touchez « Me guider depuis ma position » : le trajet part de l'endroit où vous êtes.";locMsg(t);speak(t)});});
+ if(k==='guide')getPos('gLocMsg',ll=>{const a=g('gGo');a.href=dir(ll.join(','),a.dataset.dest,a.dataset.mode);const t="Position trouvée. Touchez « Me guider depuis ma position » : le trajet part de l'endroit où vous êtes.";locMsg(t);void(t)});});
 g('goForm').addEventListener('submit',e=>{e.preventDefault();const d=g('goDest').value.trim();if(!d)return;
  const a=document.createElement('a');a.href=here(d);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()});
 
@@ -928,8 +937,8 @@ g('tipForm').addEventListener('submit',async e=>{e.preventDefault();g('tipErr').
  catch(err){g('tipErr').textContent="Envoi refusé : seul Amir peut ajouter des conseils."}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.tsay)speak(tipText(tips[+b.dataset.tsay]));
- if(b.dataset.tret){const x=tips[+b.dataset.tret];const r={id:'r'+Date.now(),label:x.title||x.addr,addr:x.addr};myRet.push(r);retSel=r.id;saveRet();drawRet();speak(`Retour réglé vers : ${r.label}.`)}
- if(b.dataset.tdel){try{await db.doc("tips/"+tips[+b.dataset.tdel].id).delete()}catch(err){speak("Seul Amir peut supprimer ce conseil.")}}
+ if(b.dataset.tret){const x=tips[+b.dataset.tret];const r={id:'r'+Date.now(),label:x.title||x.addr,addr:x.addr};myRet.push(r);retSel=r.id;saveRet();drawRet();toast(`Retour réglé vers : ${r.label}.`)}
+ if(b.dataset.tdel){try{await db.doc("tips/"+tips[+b.dataset.tdel].id).delete()}catch(err){toast("Seul Amir peut supprimer ce conseil.")}}
 });
 
 function snap(){window.claude?.hot?.snapshot?.(()=>({z:G.z,i:G.i,p:pick,d:{retName:g('retName').value,retAddr:g('retAddr').value,goDest:g('goDest').value,tipTitle:g('tipTitle').value,tipAddr:g('tipAddr').value,tipWhen:g('tipWhen').value,tipMsg:g('tipMsg').value}}))}
