@@ -173,7 +173,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<style>#tripMap{height:300px;border-radius:14px;margin:12px 0;background:#dde3ee;z-index:1}.mk{background:#1d3a8a;color:#fff;border:2px solid #fff;border-radius:50%;width:30px!important;height:30px!important;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.4)}.mk.s{background:#2d7d46}.mk.r{background:#d62828}.maplegend{font-size:14px;color:var(--mute);margin:0 0 8px}</style>
+<style>#tripMap{height:300px;border-radius:14px;margin:12px 0;background:#dde3ee;z-index:1}.mk{background:#1d3a8a;color:#fff;border:2px solid #fff;border-radius:50%;width:30px!important;height:30px!important;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.4)}.mk.s{background:#2d7d46}.mk.f{background:#e07a00;font-size:14px}.mk.m{background:#6a3fb5;font-size:14px}#placeMap{height:340px;border-radius:14px;margin:8px 0;background:#dde3ee;z-index:1}.popbtn{margin-top:6px;min-height:40px;font-size:15px}.mk.r{background:#d62828}.maplegend{font-size:14px;color:var(--mute);margin:0 0 8px}</style>
 </head>
 <body>
 <header>
@@ -199,6 +199,14 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
   </div>
  </div>
 </header>
+
+<section id="mapSec" data-tab="visiter">
+ <div class="wrap">
+  <h2>Carte</h2>
+  <div id="placeMap" role="img" aria-label="Carte des lieux"></div>
+  <p class="maplegend"><b style="color:#1d3a8a">●</b> à visiter · <b style="color:#e07a00">●</b> 🍽 halal · <b style="color:#6a3fb5">●</b> 🛍 magasins · <b style="color:#1a73e8">●</b> vous. Touchez un rond pour l'ajouter au parcours ou y aller.</p>
+ </div>
+</section>
 
 <section id="cityG" hidden>
  <div class="wrap">
@@ -393,7 +401,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
  <button data-tab-go="amir" type="button"><span>💬</span>Amir<i id="bAmir" hidden></i></button>
  <button data-tab-go="plus" type="button"><span>☰</span>Plus</button>
 </nav>
-<div id="tray" hidden><div class="tchips" id="tchips"></div><button class="yel" id="trayGo" type="button">▶ Démarrer</button></div>
+<div id="tray" hidden><div class="tchips" id="tchips"></div><button class="yel" id="trayGo" type="button">▶ Démarrer</button><a class="btn ghost" id="trayG" target="_blank" rel="noopener" aria-label="Guidage Google Maps" style="background:#fff;min-height:44px;padding:8px 10px">🧭</a></div>
 <footer><div class="wrap"><details class="vers"><summary id="verFoot"></summary><ul id="verList"></ul></details>Le guidage vocal utilise la voix du téléphone : montez le volume et désactivez le mode silencieux. La page ne peut pas lire votre position : pour le GPS en direct, chaque étape a un bouton « Me guider depuis ma position » qui ouvre Google Maps. Horaires et ouvertures à vérifier sur place.<p><b>Sans réseau :</b> ouvrez l'app une fois avec du Wi-Fi le matin et laissez l'onglet ouvert. Quartiers, étapes, voix, photos, restaurants et derniers conseils d'Amir restent disponibles. Google Maps et les nouveaux conseils ont besoin du réseau.</p><p id="credits"></p></div></footer>
 
 <div id="offline" role="status" hidden>Pas de réseau : l'app continue de marcher (quartiers, étapes, voix, photos, restaurants). Seuls Google Maps et les nouveaux conseils d'Amir attendent le retour du réseau.</div>
@@ -662,13 +670,13 @@ function drawTrip(){const its=ordered();markPicks();try{if(g('tray'))updTray()}c
  <h3>Carte du parcours</h3>
  <div id="tripMap" role="img" aria-label="Carte du parcours"></div>
  <p class="maplegend"><b style="color:#2d7d46">●</b> départ · <b style="color:#1d3a8a">●</b> étapes dans l'ordre · <b style="color:#d62828">●</b> retour. Les traits montrent l'ordre, pas le chemin exact.</p>
- <a class="btn ghost" id="tripGmaps" target="_blank" rel="noopener">Voir tout le parcours dans Google Maps</a>
+ <p class="tmeta"><b>Deux façons d'être guidé, au choix :</b></p><div class="acts"><button class="yel" data-start="trip" type="button">🔊 Guidage de l'app (voix)</button><a class="btn ghost" id="tripGmaps" target="_blank" rel="noopener">🧭 Guidage Google Maps</a></div><p class="tmeta">Google Maps ouvre tout le parcours d'un coup, avec les étapes dans l'ordre. Choisissez « à pied » ou « transports » en haut de Google Maps.</p>
  <p class="tmeta">Durée totale estimée : <b>${fr(a)} à ${fr(b)} h</b>, trajets compris, puis retour vers : ${esc(curRet().label)}.</p>
  ${b>6?`<p class="twarn">C'est beaucoup pour une journée avec une petite fille : la nuit tombe vers 16 h 45. Gardez une partie pour le 2 janvier.</p>`:''}
- <div class="acts"><button class="yel" data-start="trip">Démarrer mon parcours</button><button class="ghost" id="tripSay" type="button">Écouter le parcours</button><button class="ghost" id="tripClr" type="button">Tout enlever</button></div>`;
- g('tripSay').onclick=()=>speak(`Votre parcours, dans le meilleur ordre : ${its.map((x,i)=>(i?'puis ':'d\'abord ')+x.name).join(', ')}. Durée totale environ ${fr(a)} à ${fr(b)} heures. Ensuite, retour vers ${curRet().label}. Appuyez sur Démarrer mon parcours.`);
+ <div class="acts"><button class="ghost" id="tripSay" type="button">Écouter le parcours</button><button class="ghost" id="tripClr" type="button">Tout enlever</button></div>`;
+ g('tripSay').onclick=()=>speak(`Votre parcours, dans le meilleur ordre : ${its.map((x,i)=>(i?'puis ':'d\'abord ')+x.name).join(', ')}. Durée totale environ ${fr(a)} à ${fr(b)} heures. Ensuite, retour vers ${curRet().label}. Appuyez sur Guidage de l'app ou sur Guidage Google Maps.`);
  g('tripClr').onclick=()=>{pick=[];savePick()};drawMap(its);}
-function savePick(){try{localStorage.setItem('bxl-pick',JSON.stringify(pick))}catch(e){}drawTrip();snap()}
+function savePick(){try{localStorage.setItem('bxl-pick',JSON.stringify(pick))}catch(e){}drawTrip();snap();try{if(cmap)cmap.closePopup()}catch(e){}try{drawPlaces()}catch(e){}}
 document.getElementById('line').innerHTML=LINE.map(([s,z],i)=>{const big=z||i===0;const zz=z&&z!=="start"&&zById(z);
  return `<div class="st${big?' big':''}${i===LINE.length-1?' end':''}"><i></i><span>${s}${i===0?' · départ':''}</span>${zz?`<button class="ghost" data-go="${zz.id}">${zz.n}. ${zz.name.split(',')[0].split(' et ')[0]}</button>`:''}</div>`+(s==="Arts-Loi"?`<div class="chg"><span class="badge b6">6</span>changement vers Heysel · Atomium</div>`:'');}).join('');
 
@@ -901,7 +909,7 @@ g('cgSay').onclick=()=>{const C=CITY[cityId];speak(`${C.intro} Pour y aller : ${
 document.addEventListener('click',e=>{const b=e.target.closest('[data-csay]');if(!b)return;const x=CITY[cityId].sights[+b.dataset.csay];speak(`${x.n}. ${x.d} ${x.tip||''}`)});
 /* ---------- pays / ville ---------- */
 const CITIES={be:[["bxl","Bruxelles"],["nivelles","Nivelles"],["bruges","Bruges"],["gand","Gand"],["anvers","Anvers"]],fr:[["paris","Paris"],["lille","Lille"]],nl:[["amsterdam","Amsterdam"],["rotterdam","Rotterdam"]]},CN={be:"en Belgique",fr:"en France",nl:"aux Pays-Bas"};
-function setCity(cid){cityId=cid;const bx=cid==="bxl";g('bxl').hidden=!bx;g('cityG').hidden=bx;g('soon').hidden=bx;g('bxlPlan').hidden=!bx;g('planOther').hidden=bx;g('planCity').textContent=bx?'':CITY[cid].name;g('cityFoodSec').hidden=bx;try{updTray()}catch(e){}g('city').value=cid;
+function setCity(cid){cityId=cid;const bx=cid==="bxl";g('bxl').hidden=!bx;g('cityG').hidden=bx;g('soon').hidden=bx;g('bxlPlan').hidden=!bx;g('planOther').hidden=bx;g('planCity').textContent=bx?'':CITY[cid].name;g('cityFoodSec').hidden=bx;try{updTray()}catch(e){}try{drawPlaces()}catch(e){}g('city').value=cid;
  if(!bx)drawCity(cid);try{localStorage.setItem('bxl-city',cid)}catch(e){}}
 function setCountry(c,cid){g('country').value=c;g('city').innerHTML=CITIES[c].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
  g('hello').textContent=c==="be"?`Bienvenue en Belgique, ${CONFIG.name} !`:`Bienvenue ${CN[c]}, ${CONFIG.name} !`;
@@ -910,11 +918,40 @@ g('country').onchange=e=>{setCountry(e.target.value);const C=CITY[cityId];if(C)t
 g('city').onchange=e=>{setCity(e.target.value);const C=CITY[cityId];toast(C?`${C.name}. ${C.intro}`:"Bruxelles. Choisissez vos quartiers.")};
 setCountry("be","bxl");
 
+const CLL={
+nivelles:{st:[50.5985,4.3283],s:[[50.59752,4.32486],[50.59723,4.32431],[50.59424,4.32158]],f:[[50.59726,4.32248],[50.59877,4.32485],[50.59889,4.32759],[50.59692,4.32381]]},
+bruges:{st:[51.1972,3.2165],s:[[51.19953,3.22398],[51.20871,3.2244],[51.20842,3.22679]],f:[[51.20754,3.22596],[51.21123,3.2246],[51.20494,3.21403],[51.20976,3.2249]]},
+gand:{st:[51.0359,3.7106],s:[[51.05481,3.72077],[51.05718,3.72077],[51.05333,3.72606]],f:[[51.05211,3.72264],[51.06053,3.7251],[51.05829,3.72443],[51.03719,3.71002]]},
+anvers:{st:[51.2172,4.4211],s:[[51.21602,4.42105],[51.21847,4.40521],[51.22117,4.40035],[51.22277,4.39742]],f:[[51.21977,4.40088],[51.19747,4.42366],[51.1772,4.35636],[51.20651,4.43051]]},
+paris:{st:[48.87957,2.35721],s:[[48.85324,2.3484],[48.86099,2.33584],[48.87378,2.29504],[48.85826,2.2945]],f:[[48.85989,2.34809],[48.8616,2.34846],[48.86162,2.34901],[48.86227,2.34926]]},
+lille:{st:[50.63638,3.07053],s:[[50.63689,3.06474],[50.63705,3.06402],[50.64162,3.06185],[50.63794,3.04611]],f:[[50.63718,3.06804],[50.63419,3.06593],[50.62004,3.05155],[50.6208,3.05217]]},
+amsterdam:{st:[52.3789,4.90058],s:[[52.37312,4.89235],[52.37542,4.8811],[52.37494,4.88432],[52.35984,4.88504]],f:[[52.37388,4.88381],[52.36664,4.88999],[52.36488,4.89776],[52.37587,4.90091]]},
+rotterdam:{st:[51.92506,4.46923],s:[[51.91977,4.48626],[51.92039,4.49013],[51.90961,4.48546]],f:[[51.92012,4.47944],[51.91994,4.46704],[51.91305,4.45873]]}};
+var cmap=null;
+function drawPlaces(){const el=g('placeMap');if(!el)return;if(cmap){try{cmap.remove()}catch(x){}cmap=null}
+ if(typeof L==='undefined'){el.innerHTML='<p class="tmeta" style="padding:12px">La carte a besoin d\'Internet. Elle s\'affichera dès que le réseau revient.</p>';return}
+ if(el._leaflet_id){el._leaflet_id=null;el.innerHTML='';el.className=''}
+ cmap=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(cmap);
+ const ic=(t,c)=>L.divIcon({className:'',html:`<div class="mk ${c}">${t}</div>`,iconSize:[30,30],iconAnchor:[15,15]});const pts=[];
+ const add=(ll,t,c,html)=>{if(!ll)return;L.marker(ll,{icon:ic(t,c)}).addTo(cmap).bindPopup(html);pts.push(ll)};
+ const btn=id=>{const on=pick.includes(id);return `<br><button class="${on?'ghost':'yel'} popbtn" data-pick="${id}" type="button">${on?'✓ Ajouté · retirer':'＋ Ajouter au parcours'}</button>`};
+ const go=(ll,n)=>`<br><a href="${here(ll.join(','),'walking')}" target="_blank" rel="noopener">Y aller (Google Maps)</a>`;
+ if(cityId==='bxl'){
+  ZONES.forEach((z,i)=>{const id=z.id,it=item(id);if(it)add(it.pt,i+1,'',`<b>${esc(it.name)}</b>`+btn(id)+go(it.pt))});
+  FOOD.forEach((o,i)=>add(FLL[i],'🍽','f',`<b>${esc(o.n)}</b><br>${esc(o.a)}`+btn('f'+i)+go(FLL[i])));
+  SHOPS.forEach((o,i)=>add(o.ll,'🛍','m',`<b>${esc(o.n)}</b><br>${esc(o.c)}`+btn('s'+i)+go(o.ll)));
+ }else{const C=CITY[cityId],P=CLL[cityId];if(!P)return;
+  add(P.st,'G','s',`<b>${esc(C.station)}</b><br>Arrivée en train`);
+  C.sights.forEach((x,i)=>add(P.s[i],i+1,'',`<b>${i+1}. ${esc(x.n)}</b><br>${esc(x.d||'')}`+go(P.s[i])));
+  C.food.forEach((o,i)=>add(P.f[i],'🍽','f',`<b>${esc(o.n)}</b><br>${esc(o.a)}`+go(P.f[i])));}
+ if(lastLL&&Date.now()-lastAt<600000){L.circleMarker(lastLL,{radius:9,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1}).addTo(cmap).bindPopup('Vous êtes ici');}
+ cmap.fitBounds(L.latLngBounds(pts).pad(0.1));}
+function fixPlaces(){if(cmap)setTimeout(()=>{cmap.invalidateSize()},60)}
 /* ---------- carte du parcours ---------- */
-let tmap=null;
+var tmap=null;
 function drawMap(its){const el=g('tripMap');const s=st0(),e=endPt(),far=isFar();
  const way=its.map(x=>x.pt.join(','));const dest=e?e.join(','):(curRet().addr||curRet().label);
- const gl=g('tripGmaps');if(gl)gl.href=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(s[3])}&destination=${encodeURIComponent(dest)}&waypoints=${encodeURIComponent((far?['50.8455,4.3571']:[]).concat(way).join('|'))}`;
+ const gu=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(s[3])}&destination=${encodeURIComponent(dest)}&waypoints=${encodeURIComponent((far?['50.8455,4.3571']:[]).concat(way).join('|'))}`;const gl=g('tripGmaps');if(gl)gl.href=gu;const tg=g('trayG');if(tg)tg.href=gu;
  if(tmap){try{tmap.remove()}catch(x){}tmap=null}
  if(!el)return;if(typeof L==='undefined'){el.outerHTML='<p class="tmeta" id="tripMap">La carte a besoin d\'Internet. Le bouton Google Maps ci-dessous marche dès que le réseau revient.</p>';return}
  tmap=L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:false});
@@ -931,19 +968,20 @@ function fixMap(){if(tmap)setTimeout(()=>{tmap.invalidateSize();try{const b=[];t
 let newTips=0;
 const secTab=(h,t)=>document.querySelectorAll('section').forEach(s=>{const x=s.querySelector('h2');if(x&&x.textContent.trim().startsWith(h))s.dataset.tab=t});
 [['Choisissez vos quartiers','visiter'],['Manger halal','manger'],['Magasins et cadeaux','manger'],['Bon à savoir','plus'],['Où rentrer','parcours'],['Mes visites','parcours'],['Applis utiles','plus'],["Partager l'app",'plus'],["Mettre l'app",'plus'],["Les conseils d",'amir']].forEach(([h,t])=>secTab(h,t));
-['cityG','soon'].forEach(id=>g(id).dataset.tab='visiter');g('parcoursSec').dataset.tab='parcours';g('amirSec').dataset.tab='amir';g('voiceSec').dataset.tab='plus';document.querySelector('footer').dataset.tab='plus';
+['cityG','soon','mapSec'].forEach(id=>g(id).dataset.tab='visiter');g('parcoursSec').dataset.tab='parcours';g('amirSec').dataset.tab='amir';g('voiceSec').dataset.tab='plus';document.querySelector('footer').dataset.tab='plus';
 g('voiceBox').append(document.querySelector('.voicebar'));g('callBox').append(g('call'));
 function updBadges(){const p=g('bParc');p.hidden=!pick.length;p.textContent=pick.length;const a=g('bAmir');a.hidden=!newTips;a.textContent=newTips}
 function updTray(){const its=ordered(),t=document.body.dataset.tab,show=!!its.length&&(t==='visiter'||t==='manger')&&cityId==='bxl';
  g('tray').hidden=!show;document.body.classList.toggle('hastray',show);
  g('tchips').innerHTML=its.map(x=>`<button class="tchip" data-unpick="${x.id}" type="button" aria-label="Retirer ${esc(x.name)}">${esc(x.short)} ✕</button>`).join('');updBadges()}
-function setTab(t){document.body.dataset.tab=t;document.querySelectorAll('[data-tab-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.tabGo===t?'page':'false'));if(t==='amir')newTips=0;updTray();scrollTo(0,0);if(t==='parcours')fixMap()}
+function setTab(t){document.body.dataset.tab=t;document.querySelectorAll('[data-tab-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.tabGo===t?'page':'false'));if(t==='amir')newTips=0;updTray();scrollTo(0,0);if(t==='parcours')fixMap();if(t==='visiter')fixPlaces()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tab-go]');if(b)setTab(b.dataset.tabGo)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(!b)return;const c=b.dataset.city;setCountry(c==='bxl'?'be':CITY[c].cc,c);setTab('visiter')});
 g('trayGo').onclick=()=>openGuide('trip',0);
-setTab('visiter');
+setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["10","25 décembre 2026","Carte dans l'app en haut de l'onglet Visiter, pour chaque ville : lieux à visiter numérotés, restaurants halal, magasins et votre position. Toucher un rond permet de l'ajouter au parcours ou d'y aller. Guidage au choix : la voix de l'app ou Google Maps (bouton 🧭)."],
 ["9","25 décembre 2026","Carte du parcours dans l'onglet Parcours (départ, étapes numérotées, retour) et bouton pour ouvrir tout le trajet dans Google Maps. Dans les autres villes, un bouton montre toute la visite sur la carte."],
 ["8","25 décembre 2026","Se localiser ne change plus de ville tout seul. Depuis Nivelles (ou ailleurs), le parcours de Bruxelles commence par le train jusqu'à Bruxelles-Central. « Gare de Nivelles (chez Amir) » est dans « Je suis à »."],
 ["7","25 décembre 2026","App plus simple : menu en bas (Visiter, Parcours, Manger, Amir, Plus), gros bouton ＋ Ajouter sur chaque lieu, bandeau « Mon parcours » toujours visible où chaque choix se retire d'une touche, et ▶ Démarrer."],
@@ -989,7 +1027,7 @@ function located(ll){
   if(near[1]<25&&near[0]===cityId){
    txt=`Vous êtes à ${C.name}. Appuyez sur « Démarrer le guidage » : chaque étape vous guide depuis votre position.`;say=txt}
   else{txt=`Vous êtes encore loin de ${C.name}. <a href="${dir(ll.join(','),C.station,'transit')}" target="_blank" rel="noopener">Trajet jusqu'à ${C.name}</a>`;say=`Vous êtes encore loin de ${C.name}. Appuyez sur Trajet jusqu'à ${C.name}.`}}
- if(cityId!=="bxl")txt+=otherBtn;locMsg(txt);void(say)}
+ if(cityId!=="bxl")txt+=otherBtn;locMsg(txt);void(say);try{drawPlaces()}catch(e){}}
 function getPos(out,ok){locOut=out;if(!navigator.geolocation){locMsg("Ce téléphone ne permet pas la localisation. Choisissez votre point de départ dans la liste.");return}
  locMsg("Recherche de votre position…");
  navigator.geolocation.getCurrentPosition(p=>{const ll=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];lastLL=ll;lastAt=Date.now();ok(ll)},
