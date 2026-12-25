@@ -71,6 +71,7 @@ section{padding:36px 0}
 .step{padding:24px 0;flex:1}
 .kind{display:inline-block;font-weight:600;font-size:14px;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:10px}
 .k-shop{background:#6a3fb5}
+.ver{font-size:13px;background:rgba(255,255,255,.15);border-radius:999px;padding:3px 10px;color:#fff}.vers{margin-bottom:12px}.vers summary{cursor:pointer;font-weight:600}.vers ul{margin:6px 0;padding-left:20px}
 .isteps{margin:6px 0 0;padding-left:20px}.isteps li{margin:4px 0}
 .vhelp{flex-basis:100%;font-size:14px;color:#dfe6ff}.vhelp summary{cursor:pointer;text-decoration:underline}.vhelp p{margin:6px 0}
 .share{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}.share img{background:#fff;border-radius:12px;width:220px;height:220px}.slink{font-weight:600;word-break:break-all;margin:0 0 10px}
@@ -153,6 +154,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
    <label for="country">Pays</label><select id="country"><option value="be">Belgique</option><option value="fr">France</option><option value="nl">Pays-Bas</option></select>
    <label for="city">Ville</label><select id="city"></select>
    <button class="yel" id="locBtn" type="button">📍 Me localiser</button>
+   <span class="ver" id="verTop"></span>
   </div>
   <p id="locMsg" class="locmsg" hidden></p>
   <h1 id="hello">Bienvenue en Belgique, Alaa !</h1>
@@ -326,7 +328,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
  </div>
 </section>
 
-<footer><div class="wrap">Le guidage vocal utilise la voix du téléphone : montez le volume et désactivez le mode silencieux. La page ne peut pas lire votre position : pour le GPS en direct, chaque étape a un bouton « Me guider depuis ma position » qui ouvre Google Maps. Horaires et ouvertures à vérifier sur place.<p><b>Sans réseau :</b> ouvrez l'app une fois avec du Wi-Fi le matin et laissez l'onglet ouvert. Quartiers, étapes, voix, photos, restaurants et derniers conseils d'Amir restent disponibles. Google Maps et les nouveaux conseils ont besoin du réseau.</p><p id="credits"></p></div></footer>
+<footer><div class="wrap"><details class="vers"><summary id="verFoot"></summary><ul id="verList"></ul></details>Le guidage vocal utilise la voix du téléphone : montez le volume et désactivez le mode silencieux. La page ne peut pas lire votre position : pour le GPS en direct, chaque étape a un bouton « Me guider depuis ma position » qui ouvre Google Maps. Horaires et ouvertures à vérifier sur place.<p><b>Sans réseau :</b> ouvrez l'app une fois avec du Wi-Fi le matin et laissez l'onglet ouvert. Quartiers, étapes, voix, photos, restaurants et derniers conseils d'Amir restent disponibles. Google Maps et les nouveaux conseils ont besoin du réseau.</p><p id="credits"></p></div></footer>
 
 <div id="offline" role="status" hidden>Pas de réseau : l'app continue de marcher (quartiers, étapes, voix, photos, restaurants). Seuls Google Maps et les nouveaux conseils d'Amir attendent le retour du réseau.</div>
 <div id="call"></div>
@@ -830,6 +832,16 @@ function setCountry(c,cid){g('country').value=c;g('city').innerHTML=CITIES[c].ma
 g('country').onchange=e=>{setCountry(e.target.value);const C=CITY[cityId];if(C)speak(`${C.name}. ${C.intro}`)};
 g('city').onchange=e=>{setCity(e.target.value);const C=CITY[cityId];speak(C?`${C.name}. ${C.intro}`:"Bruxelles. Choisissez vos quartiers.")};
 setCountry("be","bxl");
+/* ---------- version ---------- */
+const VERSIONS=[
+["5","25 décembre 2026","Numéro de version affiché en haut et en bas de l'app."],
+["4","25 décembre 2026","Bouton « Me localiser » dans le parcours, les guides de ville et chaque étape."],
+["3","25 décembre 2026","Meilleure voix choisie automatiquement, Bruxelles par défaut, étapes pour mettre l'app sur l'écran du téléphone."],
+["2","25 décembre 2026","Zone « Partager l'app » avec QR code."],
+["1","25 décembre 2026","Première version sur GitHub : 9 villes, géolocalisation, hors ligne."]];
+g('verTop').textContent="Version "+VERSIONS[0][0];
+g('verFoot').textContent=`Version ${VERSIONS[0][0]} du ${VERSIONS[0][1]} · voir les changements`;
+g('verList').innerHTML=VERSIONS.map(v=>`<li><b>Version ${v[0]}</b> (${v[1]}) : ${v[2]}</li>`).join('');
 /* ---------- installer ---------- */
 let instEvt=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(standalone){g('instLead').textContent="C'est fait : l'app est déjà sur l'écran de ce téléphone. Vous pouvez montrer ces étapes à quelqu'un d'autre."}
