@@ -167,6 +167,7 @@ body:not([data-tab=visiter]) .vonly{display:none}
 #call.on{display:flex}
 footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#gList li.ghead{list-style:none;font-weight:800;color:var(--blue);margin:14px 0 4px;font-size:16px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone_180.png">
@@ -659,19 +660,21 @@ function firstLeg(it){return{k:"metro",t:"Aller à : "+it.short,s:`Première ét
 function stopStep(it){const o=it.o;
  if(it.type==="food")return{k:"food",t:o.n,s:`${o.n}, ${o.c}. Adresse : ${o.a}. ${o.h==="ok"?"Affiché halal.":"Halal à confirmer sur place."} ${o.note}`,tip:o.p?"Téléphone : "+o.p:"",map:find(it.beg)};
  return{k:"shop",t:o.n,s:`${o.n} : ${o.c}. ${o.note}`,tip:"Le 1er janvier, presque tout est fermé. Le 2 janvier, c'est ouvert.",map:find(it.beg)}}
-function buildTrip(list){const its=list||ordered();if(!its.length)return null;let steps=[],prev=null;
+function buildTrip(list){const its=list||ordered();if(!its.length)return null;let steps=[],prev=null;const hasFood=its.some(x=>x.type==="food");
  if(isFar())steps.push({k:"metro",t:"Train vers Bruxelles",s:`Vous partez de ${st0()[1]}. Prenez d'abord le train jusqu'à la gare de Bruxelles-Central. Depuis Nivelles, comptez 30 à 40 minutes. Appuyez sur « Me guider depuis ma position » : Google Maps vous donne l'heure du prochain train.`,tip:"Billet SNCB dans l'appli ou au distributeur, avant de monter. La carte sans contact du métro ne marche pas dans le train.",map:dir(st0()[3],"Gare de Bruxelles-Central","transit")});
- its.forEach((it,i)=>{const from=prev?prev.end:s0()[1],fpt=prev?prev.pt:s0()[0];
-  if(it.type==="zone"){const body=it.z.steps.filter(s=>s.k!=="home"),cut=it.id==="atom"?2:1;
+ its.forEach((it,i)=>{const from=prev?prev.end:s0()[1],fpt=prev?prev.pt:s0()[0],n0=steps.length;
+  if(it.type==="zone"){const body=it.z.steps.filter(s=>s.k!=="home"&&!(hasFood&&s.k==="food")),cut=it.id==="atom"?2:1;
    const tag=s=>s.k==="visit"||s.k==="food"?{...s,vid:it.id}:s;
    if(i===0&&start==="alma")steps.push(...body.map(tag));
    else if(i===0&&start==="here")steps.push(firstLeg(it),...body.slice(cut).map(tag));
    else{const c=prev&&prev.type==="zone"?CON[prev.id+">"+it.id]:null;
     steps.push(c?{k:c[0],t:c[1],s:c[2],tip:c[3],map:dir(from,it.beg,c[0]==="walk"?"walking":"transit")}:leg(from,fpt,it),...body.slice(cut).map(tag))}}
   else steps.push(i===0&&start==="here"?firstLeg(it):leg(from,fpt,it),{...stopStep(it),vid:it.id});
+  for(let j=n0;j<steps.length;j++)steps[j]={...steps[j],g:i,gn:it.short};
   prev=it});
  const last=its[its.length-1];steps.push(last.type==="zone"?last.z.steps.find(s=>s.k==="home"):homeStep(""));
- return{id:"trip",n:"",name:"Mon parcours : "+its.map(x=>x.short).join(" → "),steps}}
+ steps=steps.map(x=>x.g==null?{...x,g:x.k==="home"?its.length:-1,gn:x.k==="home"?"Retour":"Avant de commencer"}:x);
+ return{id:"trip",n:"",name:"Mon parcours : "+its.map(x=>x.short).join(" → "),steps,nG:its.length}}
 const zById=id=>{if(id==="trip")return buildTrip();if(String(id).startsWith("city:"))return buildCity(id.slice(5));const z=ZONES.find(z=>z.id===id);if(!z)return null;const t=buildTrip([item(id)]);return{...z,steps:t.steps}};
 function markPicks(){document.querySelectorAll('[data-pick]').forEach(b=>{const on=pick.includes(b.dataset.pick);b.setAttribute('aria-pressed',on);b.textContent=on?"✓ Ajouté · toucher pour retirer":"＋ Ajouter au parcours"})}
 function drawTrip(){const its=ordered();markPicks();try{if(g('tray'))updTray()}catch(e){}
@@ -717,7 +720,7 @@ const KIND={metro:"Métro et transports",metro6:"Métro 6",walk:"À pied",visit:
 function openGuide(id,i){G.z=id;g('guide').classList.add('on');document.body.style.overflow='hidden';show(i)}
 function show(i){const z=zById(G.z),st=z.steps;G.i=Math.max(0,Math.min(i,st.length-1));let s=st[G.i];if(s.k==='home')s={k:'home',...retStep(s)};
  const u=new URL(s.map),dest=u.searchParams.get('destination')||u.searchParams.get('query'),mode=u.searchParams.get('travelmode')||'walking';
- g('gZone').textContent=`${z.n?z.n+". ":""}${z.name} · étape ${G.i+1}/${st.length}`;
+ const sg=st[G.i];if(z.nG>1&&sg.g!=null){const grp=st.filter(x=>x.g===sg.g),pi=grp.indexOf(sg)+1;g('gZone').textContent=sg.g>=0&&sg.g<z.nG?`Choix ${sg.g+1} sur ${z.nG} : ${sg.gn} · point ${pi}/${grp.length}`:`${sg.gn} · point ${pi}/${grp.length}`}else g('gZone').textContent=`${z.n?z.n+". ":""}${z.name} · étape ${G.i+1}/${st.length}`;
  g('gProg').style.width=((G.i+1)/st.length*100)+'%';
  const k=g('gKind');k.textContent=KIND[s.k];k.className='kind k-'+s.k;
  const pk=SIMG[s.t];g('gFig').hidden=!pk;if(pk){g('gImg').src='img/'+pk+'.jpg';g('gImg').alt=PH[pk][0];g('gCap').textContent=PH[pk][0]}
@@ -725,7 +728,7 @@ function show(i){const z=zById(G.z),st=z.steps;G.i=Math.max(0,Math.min(i,st.leng
  g('gTip').textContent=s.tip||'';g('gTip').style.display=s.tip?'':'none';
  const fresh=lastLL&&Date.now()-lastAt<600000;
  g('gMap').innerHTML=`<span class="gmaps"><a class="btn" id="gGo" data-dest="${esc(dest)}" data-mode="${mode}" href="${fresh?dir(lastLL.join(','),dest,mode):here(dest,mode)}" target="_blank" rel="noopener">Me guider depuis ma position</a><button class="ghost" data-loc="guide" type="button">📍 Me localiser</button><a class="btn ghost" href="${s.map}" target="_blank" rel="noopener">Voir l'étape sur la carte</a></span><p class="locmsg" id="gLocMsg" hidden></p>`;
- g('gList').innerHTML=st.map((x,j)=>`<li class="${j===G.i?'cur':''}"><button data-step="${j}">${x.k==='home'?esc(retStep(x).t):x.t}</button></li>`).join('');
+ g('gList').innerHTML=st.map((x,j)=>(z.nG>1&&x.g!=null&&(j===0||st[j-1].g!==x.g)?`<li class="ghead">${x.g>=0&&x.g<z.nG?`Choix ${x.g+1} : `:''}${esc(x.gn)}</li>`:'')+`<li class="${j===G.i?'cur':''}"><button data-step="${j}">${x.k==='home'?esc(retStep(x).t):x.t}</button></li>`).join('');
  g('gPrev').disabled=G.i===0;g('gNext').textContent=G.i===st.length-1?'Terminer':'Étape suivante';
  speak(`Étape ${G.i+1}. ${s.t}. ${s.s} ${s.tip||''}`);
  try{localStorage.setItem('bxl-guide',JSON.stringify(G))}catch(e){}
@@ -994,6 +997,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["15","25 décembre 2026","Guidage plus clair : il affiche « Choix 1 sur 3 » selon les choix d'Alaa, la liste des étapes est rangée par choix, et les pauses repas des quartiers ne sont plus ajoutées quand un restaurant est déjà choisi."],
 ["14","25 décembre 2026","Onglet Manger : tous les restaurants, les halal toujours en premier avec un badge, les autres en dessous marqués « Pas halal ou non indiqué ». Nouveau filtre « Halal seulement ». Sur la carte, les restaurants non halal sont en gris."],
 ["13","25 décembre 2026","Le numéro d'Amir est affiché avec l'indicatif belge : +32 493 65 73 90, pour appeler depuis la France ou les Pays-Bas."],
 ["12","25 décembre 2026","Le bouton « Voir plutôt le guide de… » sous le message de localisation était blanc sur blanc : il est maintenant lisible."],
