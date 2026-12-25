@@ -171,6 +171,9 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone_180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>#tripMap{height:300px;border-radius:14px;margin:12px 0;background:#dde3ee;z-index:1}.mk{background:#1d3a8a;color:#fff;border:2px solid #fff;border-radius:50%;width:30px!important;height:30px!important;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.4)}.mk.s{background:#2d7d46}.mk.r{background:#d62828}.maplegend{font-size:14px;color:var(--mute);margin:0 0 8px}</style>
 </head>
 <body>
 <header>
@@ -656,11 +659,15 @@ function drawTrip(){const its=ordered();markPicks();try{if(g('tray'))updTray()}c
  g('trip').innerHTML=`<h3>Mon parcours (${its.length} étape${its.length>1?'s':''})</h3>
  <p class="tmeta">Ordre calculé depuis : <b>${esc(st0()[1])}</b>.${isFar()?" D'abord le train jusqu'à Bruxelles-Central, puis les visites.":""} C'est le chemin le plus court pour tout voir sans revenir en arrière, en finissant près de votre retour.</p>
  <ol class="tlist">${its.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(x.sub)}</span><button class="ghost tdel" data-unpick="${x.id}" type="button">Retirer du parcours</button></li>`).join('')}</ol>
+ <h3>Carte du parcours</h3>
+ <div id="tripMap" role="img" aria-label="Carte du parcours"></div>
+ <p class="maplegend"><b style="color:#2d7d46">●</b> départ · <b style="color:#1d3a8a">●</b> étapes dans l'ordre · <b style="color:#d62828">●</b> retour. Les traits montrent l'ordre, pas le chemin exact.</p>
+ <a class="btn ghost" id="tripGmaps" target="_blank" rel="noopener">Voir tout le parcours dans Google Maps</a>
  <p class="tmeta">Durée totale estimée : <b>${fr(a)} à ${fr(b)} h</b>, trajets compris, puis retour vers : ${esc(curRet().label)}.</p>
  ${b>6?`<p class="twarn">C'est beaucoup pour une journée avec une petite fille : la nuit tombe vers 16 h 45. Gardez une partie pour le 2 janvier.</p>`:''}
  <div class="acts"><button class="yel" data-start="trip">Démarrer mon parcours</button><button class="ghost" id="tripSay" type="button">Écouter le parcours</button><button class="ghost" id="tripClr" type="button">Tout enlever</button></div>`;
  g('tripSay').onclick=()=>speak(`Votre parcours, dans le meilleur ordre : ${its.map((x,i)=>(i?'puis ':'d\'abord ')+x.name).join(', ')}. Durée totale environ ${fr(a)} à ${fr(b)} heures. Ensuite, retour vers ${curRet().label}. Appuyez sur Démarrer mon parcours.`);
- g('tripClr').onclick=()=>{pick=[];savePick()};}
+ g('tripClr').onclick=()=>{pick=[];savePick()};drawMap(its);}
 function savePick(){try{localStorage.setItem('bxl-pick',JSON.stringify(pick))}catch(e){}drawTrip();snap()}
 document.getElementById('line').innerHTML=LINE.map(([s,z],i)=>{const big=z||i===0;const zz=z&&z!=="start"&&zById(z);
  return `<div class="st${big?' big':''}${i===LINE.length-1?' end':''}"><i></i><span>${s}${i===0?' · départ':''}</span>${zz?`<button class="ghost" data-go="${zz.id}">${zz.n}. ${zz.name.split(',')[0].split(' et ')[0]}</button>`:''}</div>`+(s==="Arts-Loi"?`<div class="chg"><span class="badge b6">6</span>changement vers Heysel · Atomium</div>`:'');}).join('');
@@ -883,6 +890,7 @@ function cityRet(s,r){const C=CITY[s.city],home=r.id==="home";
 let cityId="bxl";
 function drawCity(cid){const C=CITY[cid];g('cgT').textContent="Visiter "+C.name;g('cgIntro').textContent=C.intro;g('cgGo').textContent=C.go;
  g('cgTrain').href=here(C.station,"transit");g('cgTrain').textContent="Trajet jusqu'à "+C.name+" depuis ma position";
+ {const sg=C.sights.slice(0,9),u=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(C.station)}&destination=${encodeURIComponent(sg[sg.length-1].a)}&waypoints=${encodeURIComponent(sg.slice(0,-1).map(x=>x.a).join('|'))}&travelmode=walking`;let a=g('cgMap');if(!a){a=document.createElement('a');a.id='cgMap';a.className='btn yel';a.target='_blank';a.rel='noopener';g('cgSights').before(a)}a.href=u;a.textContent='🗺️ Voir la carte de toute la visite ('+C.name+')'}
  g('cgSights').innerHTML=C.sights.map((x,i)=>`<div class="resto"><b>${i+1}. ${x.n}</b><span>${x.d}</span>${x.tip?`<span class="meta">${x.tip}</span>`:''}<span class="meta">${x.a}</span>
  <div class="acts"><a class="btn ghost" href="${here(x.a,"transit")}" target="_blank" rel="noopener">Itinéraire</a><button class="ghost" data-csay="${i}">Écouter</button></div><span class="seen" data-seen="c-${cid}-${i}"></span></div>`).join('');
  g('cgFood').innerHTML=C.food.map(f=>`<div class="resto"><b>${f.n}</b><span class="meta">${f.c} · ★ ${f.r}</span><span class="${f.h==='ok'?'ok':'conf'}">${f.h==='ok'?'Affiché halal':'Halal à confirmer'}</span><span>${f.a}</span>
@@ -901,6 +909,24 @@ function setCountry(c,cid){g('country').value=c;g('city').innerHTML=CITIES[c].ma
 g('country').onchange=e=>{setCountry(e.target.value);const C=CITY[cityId];if(C)toast(`${C.name}. ${C.intro}`)};
 g('city').onchange=e=>{setCity(e.target.value);const C=CITY[cityId];toast(C?`${C.name}. ${C.intro}`:"Bruxelles. Choisissez vos quartiers.")};
 setCountry("be","bxl");
+
+/* ---------- carte du parcours ---------- */
+let tmap=null;
+function drawMap(its){const el=g('tripMap');const s=st0(),e=endPt(),far=isFar();
+ const way=its.map(x=>x.pt.join(','));const dest=e?e.join(','):(curRet().addr||curRet().label);
+ const gl=g('tripGmaps');if(gl)gl.href=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(s[3])}&destination=${encodeURIComponent(dest)}&waypoints=${encodeURIComponent((far?['50.8455,4.3571']:[]).concat(way).join('|'))}`;
+ if(tmap){try{tmap.remove()}catch(x){}tmap=null}
+ if(!el)return;if(typeof L==='undefined'){el.outerHTML='<p class="tmeta" id="tripMap">La carte a besoin d\'Internet. Le bouton Google Maps ci-dessous marche dès que le réseau revient.</p>';return}
+ tmap=L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:false});
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(tmap);
+ const ic=(t,c)=>L.divIcon({className:'',html:`<div class="mk ${c}">${t}</div>`,iconSize:[30,30],iconAnchor:[15,15]});
+ const pts=[];const add=(ll,t,c,name)=>{L.marker(ll,{icon:ic(t,c)}).addTo(tmap).bindPopup(name);pts.push(ll)};
+ if(!far)add(s[2],'D','s','Départ : '+s[1]);else add([50.8455,4.3571],'G','s','Arrivée du train : Bruxelles-Central');
+ its.forEach((x,i)=>add(x.pt,i+1,'',(i+1)+'. '+x.name));
+ if(e&&km(e,[50.8455,4.3571])<12)add(e,'R','r','Retour : '+curRet().label);
+ L.polyline(pts,{color:'#1d3a8a',weight:4,opacity:.7,dashArray:'6 8'}).addTo(tmap);
+ tmap.fitBounds(L.latLngBounds(pts).pad(0.15));}
+function fixMap(){if(tmap)setTimeout(()=>{tmap.invalidateSize();try{const b=[];tmap.eachLayer(l=>{if(l.getLatLng)b.push(l.getLatLng())});if(b.length)tmap.fitBounds(L.latLngBounds(b).pad(0.15))}catch(x){}},60)}
 /* ---------- onglets ---------- */
 let newTips=0;
 const secTab=(h,t)=>document.querySelectorAll('section').forEach(s=>{const x=s.querySelector('h2');if(x&&x.textContent.trim().startsWith(h))s.dataset.tab=t});
@@ -911,13 +937,14 @@ function updBadges(){const p=g('bParc');p.hidden=!pick.length;p.textContent=pick
 function updTray(){const its=ordered(),t=document.body.dataset.tab,show=!!its.length&&(t==='visiter'||t==='manger')&&cityId==='bxl';
  g('tray').hidden=!show;document.body.classList.toggle('hastray',show);
  g('tchips').innerHTML=its.map(x=>`<button class="tchip" data-unpick="${x.id}" type="button" aria-label="Retirer ${esc(x.name)}">${esc(x.short)} ✕</button>`).join('');updBadges()}
-function setTab(t){document.body.dataset.tab=t;document.querySelectorAll('[data-tab-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.tabGo===t?'page':'false'));if(t==='amir')newTips=0;updTray();scrollTo(0,0)}
+function setTab(t){document.body.dataset.tab=t;document.querySelectorAll('[data-tab-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.tabGo===t?'page':'false'));if(t==='amir')newTips=0;updTray();scrollTo(0,0);if(t==='parcours')fixMap()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tab-go]');if(b)setTab(b.dataset.tabGo)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(!b)return;const c=b.dataset.city;setCountry(c==='bxl'?'be':CITY[c].cc,c);setTab('visiter')});
 g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');
 /* ---------- version ---------- */
 const VERSIONS=[
+["9","25 décembre 2026","Carte du parcours dans l'onglet Parcours (départ, étapes numérotées, retour) et bouton pour ouvrir tout le trajet dans Google Maps. Dans les autres villes, un bouton montre toute la visite sur la carte."],
 ["8","25 décembre 2026","Se localiser ne change plus de ville tout seul. Depuis Nivelles (ou ailleurs), le parcours de Bruxelles commence par le train jusqu'à Bruxelles-Central. « Gare de Nivelles (chez Amir) » est dans « Je suis à »."],
 ["7","25 décembre 2026","App plus simple : menu en bas (Visiter, Parcours, Manger, Amir, Plus), gros bouton ＋ Ajouter sur chaque lieu, bandeau « Mon parcours » toujours visible où chaque choix se retire d'une touche, et ▶ Démarrer."],
 ["6","25 décembre 2026","Le parcours reste visible (bouton en bas) et chaque étape peut être retirée. La voix ne parle plus quand on appuie sur un bouton, seulement pendant le guidage et sur « Écouter »."],
