@@ -100,7 +100,7 @@ body:not([data-tab=visiter]) .vonly{display:none}
 .isteps{margin:6px 0 0;padding-left:20px}.isteps li{margin:4px 0}
 .vhelp{flex-basis:100%;font-size:14px;color:#dfe6ff}.vhelp summary{cursor:pointer;text-decoration:underline}.vhelp p{margin:6px 0}
 .share{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}.share img{background:#fff;border-radius:12px;width:220px;height:220px}.slink{font-weight:600;word-break:break-all;margin:0 0 10px}
-#locBtn{margin-left:auto}.locmsg{background:#fff;color:#14213d;border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:16px}.locmsg a{color:var(--blue);font-weight:600}
+#locBtn{margin-left:auto}.locmsg{background:#fff;color:#14213d;border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:16px}.locmsg a{color:var(--blue);font-weight:600}.locmsg .ghost,header .locmsg .ghost{color:var(--blue);border-color:var(--blue);background:#fff;font-weight:700;margin-top:8px}
 .seen{color:var(--ok);font-weight:600;font-size:14px}.seen:empty{display:none}
 .seenlist{margin:0;padding-left:20px}.seenlist li{margin:6px 0}.seenlist button{min-height:36px;padding:4px 10px;font-size:14px;margin-left:6px}
 .k-metro{background:var(--m1)}.k-metro6{background:var(--m6)}.k-walk{background:#2d7d46}.k-visit{background:var(--blue)}.k-food{background:#b54700}.k-home{background:#555}
@@ -984,6 +984,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["12","25 décembre 2026","Le bouton « Voir plutôt le guide de… » sous le message de localisation était blanc sur blanc : il est maintenant lisible."],
 ["11","25 décembre 2026","L'app ne suppose plus qu'Alaa est à Alma, à la gare ou à Nivelles. Par défaut, le départ est « Je ne sais pas encore » : la première étape le guide depuis l'endroit où il est, avec Google Maps. Les textes qui parlaient d'Alma sont corrigés."],
 ["10","25 décembre 2026","Carte dans l'app en haut de l'onglet Visiter, pour chaque ville : lieux à visiter numérotés, restaurants halal, magasins et votre position. Toucher un rond permet de l'ajouter au parcours ou d'y aller. Guidage au choix : la voix de l'app ou Google Maps (bouton 🧭)."],
 ["9","25 décembre 2026","Carte du parcours dans l'onglet Parcours (départ, étapes numérotées, retour) et bouton pour ouvrir tout le trajet dans Google Maps. Dans les autres villes, un bouton montre toute la visite sur la carte."],
