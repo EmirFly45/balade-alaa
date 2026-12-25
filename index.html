@@ -175,7 +175,8 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
   <h2 id="cgT"></h2>
   <p class="lead" id="cgIntro"></p>
   <p class="tmeta" id="cgGo"></p>
-  <div class="acts"><button class="yel" id="cgStart" type="button">Démarrer le guidage</button><button class="ghost" id="cgSay" type="button">Écouter</button><a class="btn ghost" id="cgTrain" target="_blank" rel="noopener"></a></div>
+  <div class="acts"><button class="yel" id="cgStart" type="button">Démarrer le guidage</button><button class="ghost" data-loc="city" type="button">📍 Me localiser</button><button class="ghost" id="cgSay" type="button">Écouter</button><a class="btn ghost" id="cgTrain" target="_blank" rel="noopener"></a></div>
+  <p class="locmsg" id="cgLocMsg" hidden></p>
   <h3>Les lieux, dans l'ordre de la balade</h3>
   <div class="food" id="cgSights"></div>
   <h3>Manger halal</h3>
@@ -228,7 +229,8 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
   <div>
    <h2>Choisissez vos quartiers</h2>
    <p class="lead">Les quartiers 1 et 2 se font à pied l'un après l'autre : c'est le meilleur choix pour une première visite avec une petite fille. Comptez 2 à 4 heures par quartier.</p>
-   <div class="retrow" style="margin-bottom:12px"><label for="startSel"><b>Je suis à</b></label><select id="startSel"></select></div>
+   <div class="retrow" style="margin-bottom:12px"><label for="startSel"><b>Je suis à</b></label><select id="startSel"></select><button class="ghost" data-loc="trip" type="button">📍 Me localiser</button></div>
+   <p class="locmsg" id="tripLocMsg" hidden></p>
    <div class="trip" id="trip" aria-live="polite"></div>
    <div class="zones" id="zones"></div>
   </div>
@@ -622,7 +624,8 @@ function show(i){const z=zById(G.z),st=z.steps;G.i=Math.max(0,Math.min(i,st.leng
  const pk=SIMG[s.t];g('gFig').hidden=!pk;if(pk){g('gImg').src='img/'+pk+'.jpg';g('gImg').alt=PH[pk][0];g('gCap').textContent=PH[pk][0]}
  g('gTitle').textContent=s.t;g('gSay').textContent=s.s;
  g('gTip').textContent=s.tip||'';g('gTip').style.display=s.tip?'':'none';
- g('gMap').innerHTML=`<span class="gmaps"><a class="btn" href="${here(dest,mode)}" target="_blank" rel="noopener">Me guider depuis ma position</a><a class="btn ghost" href="${s.map}" target="_blank" rel="noopener">Voir l'étape sur la carte</a></span>`;
+ const fresh=lastLL&&Date.now()-lastAt<600000;
+ g('gMap').innerHTML=`<span class="gmaps"><a class="btn" id="gGo" data-dest="${esc(dest)}" data-mode="${mode}" href="${fresh?dir(lastLL.join(','),dest,mode):here(dest,mode)}" target="_blank" rel="noopener">Me guider depuis ma position</a><button class="ghost" data-loc="guide" type="button">📍 Me localiser</button><a class="btn ghost" href="${s.map}" target="_blank" rel="noopener">Voir l'étape sur la carte</a></span><p class="locmsg" id="gLocMsg" hidden></p>`;
  g('gList').innerHTML=st.map((x,j)=>`<li class="${j===G.i?'cur':''}"><button data-step="${j}">${x.k==='home'?esc(retStep(x).t):x.t}</button></li>`).join('');
  g('gPrev').disabled=G.i===0;g('gNext').textContent=G.i===st.length-1?'Terminer':'Étape suivante';
  speak(`Étape ${G.i+1}. ${s.t}. ${s.s} ${s.tip||''}`);
@@ -842,7 +845,8 @@ g('copyBtn').onclick=copyLink;
 g('shareBtn').onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Balade d'Alaa",text:"L'app pour la balade",url:SHARE_URL})}catch(e){}}else copyLink()};
 /* ---------- géolocalisation ---------- */
 const CTR={bxl:[50.8467,4.3525],nivelles:[50.5974,4.3238],bruges:[51.2089,3.2242],gand:[51.0543,3.7174],anvers:[51.2194,4.4025],paris:[48.8566,2.3522],lille:[50.6365,3.0635],amsterdam:[52.3731,4.8926],rotterdam:[51.9225,4.4792]};
-const locMsg=h=>{const m=g('locMsg');m.hidden=!h;m.innerHTML=h||''};
+let locOut='locMsg',lastLL=null,lastAt=0;
+const locMsg=h=>{const m=g(locOut);if(!m)return;m.hidden=!h;m.innerHTML=h||''};
 const walkMin=d=>Math.max(2,Math.round(d*1.3*13));
 function located(ll){
  const near=Object.keys(CTR).map(c=>[c,km(ll,CTR[c])]).sort((a,b)=>a[1]-b[1])[0];
@@ -859,11 +863,16 @@ function located(ll){
    txt=`Vous êtes à ${C.name}. Appuyez sur « Démarrer le guidage » : chaque étape vous guide depuis votre position.`;say=txt}
   else{txt=`Vous êtes encore loin de ${C.name}. <a href="${dir(ll.join(','),C.station,'transit')}" target="_blank" rel="noopener">Trajet jusqu'à ${C.name}</a>`;say=`Vous êtes encore loin de ${C.name}. Appuyez sur Trajet jusqu'à ${C.name}.`}}
  locMsg(txt);speak(say)}
-g('locBtn').onclick=()=>{if(!navigator.geolocation){locMsg("Ce téléphone ne permet pas la localisation. Choisissez votre point de départ dans la liste.");return}
+function getPos(out,ok){locOut=out;if(!navigator.geolocation){locMsg("Ce téléphone ne permet pas la localisation. Choisissez votre point de départ dans la liste.");return}
  locMsg("Recherche de votre position…");
- navigator.geolocation.getCurrentPosition(p=>located([+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)]),
+ navigator.geolocation.getCurrentPosition(p=>{const ll=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];lastLL=ll;lastAt=Date.now();ok(ll)},
   e=>{const t=e.code===1?"Localisation refusée. Autorisez-la dans les réglages du téléphone (Safari ou Chrome, Localisation), puis réessayez. Sinon, choisissez votre point de départ dans la liste.":"Position introuvable pour le moment. Réessayez dehors, ou choisissez votre point de départ dans la liste.";locMsg(t);speak(t)},
-  {enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
+  {enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+g('locBtn').onclick=()=>getPos('locMsg',located);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-loc]');if(!b)return;const k=b.dataset.loc;
+ if(k==='trip')getPos('tripLocMsg',located);
+ if(k==='city')getPos('cgLocMsg',located);
+ if(k==='guide')getPos('gLocMsg',ll=>{const a=g('gGo');a.href=dir(ll.join(','),a.dataset.dest,a.dataset.mode);const t="Position trouvée. Touchez « Me guider depuis ma position » : le trajet part de l'endroit où vous êtes.";locMsg(t);speak(t)});});
 g('goForm').addEventListener('submit',e=>{e.preventDefault();const d=g('goDest').value.trim();if(!d)return;
  const a=document.createElement('a');a.href=here(d);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()});
 
