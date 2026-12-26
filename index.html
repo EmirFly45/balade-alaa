@@ -168,13 +168,15 @@ body:not([data-tab=visiter]) .vonly{display:none}
 footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #gList li.ghead{list-style:none;font-weight:800;color:var(--blue);margin:14px 0 4px;font-size:16px}
+.airacts button{width:100%;text-align:left}
+.gogrid{display:grid;gap:6px;margin:10px 0}.gogrid label{margin-top:6px}.sbox{position:relative}.sbrow{display:flex;gap:6px}.sbin{flex:1;min-width:0;font-size:17px;padding:10px;border-radius:10px;border:2px solid #c7ccd6;box-sizing:border-box;width:100%}.sbhere{white-space:nowrap}.sugg{list-style:none;margin:4px 0 0;padding:0;background:#fff;border:2px solid #c7ccd6;border-radius:10px;position:absolute;left:0;right:0;z-index:50;max-height:320px;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.15)}.sugg li button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eef0f4;padding:10px 12px;border-radius:0;color:#111;min-height:0}.sugg li button span{display:block;font-size:13px;color:#555;font-weight:400}.sugg .none{padding:10px 12px;font-size:14px;color:#555}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone_180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<style>#tripMap{height:300px;border-radius:14px;margin:12px 0;background:#dde3ee;z-index:1}.mk{background:#1d3a8a;color:#fff;border:2px solid #fff;border-radius:50%;width:30px!important;height:30px!important;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.4)}.mk.s{background:#2d7d46}.mk.f{background:#e07a00;font-size:14px}.mk.m{background:#6a3fb5;font-size:14px}.mk.g{background:#8a93a3;font-size:14px}#placeMap{height:340px;border-radius:14px;margin:8px 0;background:#dde3ee;z-index:1}.popbtn{margin-top:6px;min-height:40px;font-size:15px}.mk.r{background:#d62828}.maplegend{font-size:14px;color:var(--mute);margin:0 0 8px}</style>
+<style>#tripMap{height:300px;border-radius:14px;margin:12px 0;background:#dde3ee;z-index:1}.mk{background:#1d3a8a;color:#fff;border:2px solid #fff;border-radius:50%;width:30px!important;height:30px!important;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.4)}.mk.s{background:#2d7d46}.mk.f{background:#e07a00;font-size:14px}.mk.m{background:#6a3fb5;font-size:14px}.mk.g{background:#8a93a3;font-size:14px}.mk.t{background:#0f766e;font-size:14px}#placeMap{height:340px;border-radius:14px;margin:8px 0;background:#dde3ee;z-index:1}.popbtn{margin-top:6px;min-height:40px;font-size:15px}.mk.r{background:#d62828}.maplegend{font-size:14px;color:var(--mute);margin:0 0 8px}</style>
 </head>
 <body>
 <header>
@@ -201,6 +203,15 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
  </div>
 </header>
 
+<section id="airSec" data-tab="visiter">
+ <div class="wrap">
+  <h2>✈️ Arrivée à l'aéroport</h2>
+  <p class="lead">Vous atterrissez en Belgique ? L'app vous guide pas à pas jusqu'à la gare de Bruxelles-Midi. Choisissez votre aéroport :</p>
+  <div class="acts airacts"><button class="yel" data-air="zav" type="button">Brussels Airport (Zaventem) → Gare du Midi</button><button class="ghost" data-air="crl" type="button">Aéroport de Charleroi → Gare du Midi</button></div>
+  <p class="meta">En arrivant, touchez « 📍 Envoyer ma position à Amir » : il saura où vous êtes.</p>
+  <div class="acts"><button class="ghost" data-sendpos type="button">📍 Envoyer ma position à Amir</button></div>
+ </div>
+</section>
 <section id="mapSec" data-tab="visiter">
  <div class="wrap">
   <h2>Carte</h2>
@@ -278,6 +289,14 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
   </div>
  </div>
 </section>
+<section id="tourSec" data-tab="visiter">
+ <div class="wrap">
+  <h2>À voir à Bruxelles</h2>
+  <p class="lead">Monuments, musées, sorties pour les enfants, parcs, gaufres et chocolat. Touchez « Y aller » : l'app vous guide depuis l'endroit où vous êtes. Adresses et notes Google Maps (déc. 2026).</p>
+  <div class="chips" id="tchipsT"></div>
+  <div class="food" id="tour"></div>
+ </div>
+</section>
 
 <section class="band">
  <div class="wrap">
@@ -306,11 +325,24 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 
 </div>
 
+<section id="goSec" data-tab="parcours">
+ <div class="wrap">
+  <h2>🧭 Aller d'un endroit à un autre</h2>
+  <p class="lead">Tapez un lieu ou une adresse : l'app vous propose les adresses, comme Google Maps. Exemple : « gare du midi ».</p>
+  <div class="gogrid">
+   <label><b>Je pars de</b></label><div class="sbox" id="goFrom"><div class="sbrow"><input type="search" class="sbin" placeholder="Ma position, ou tapez un lieu" autocomplete="off" enterkeyhint="search" aria-label="Ma position, ou tapez un lieu"><button class="ghost sbhere" type="button">📍 Ma position</button></div><ul class="sugg" hidden></ul></div>
+   <label><b>Je vais à</b></label><div class="sbox" id="goTo"><div class="sbrow"><input type="search" class="sbin" placeholder="Où voulez-vous aller ?" autocomplete="off" enterkeyhint="search" aria-label="Où voulez-vous aller ?"></div><ul class="sugg" hidden></ul></div>
+  </div>
+  <div class="acts"><button class="yel" id="goBtn" type="button">▶ Me guider</button><button class="ghost" id="goSwap" type="button">⇅ Inverser</button><a class="btn ghost" id="goG" target="_blank" rel="noopener">🧭 Google Maps</a></div>
+  <div class="acts"><button class="ghost" data-sendpos type="button">📍 Envoyer ma position à Amir</button></div>
+ </div>
+</section>
 <section id="parcoursSec">
  <div class="wrap">
   <h2>Mon parcours</h2>
   <div id="bxlPlan">
    <div class="retrow" style="margin-bottom:12px"><label for="startSel"><b>Je suis à</b></label><select id="startSel"></select><button class="ghost" data-loc="trip" type="button">📍 Me localiser</button></div>
+   <div style="margin:-4px 0 12px"><div class="sbox" id="tripFrom"><div class="sbrow"><input type="search" class="sbin" placeholder="Ou cherchez où vous êtes (ex. : gare du Midi)" autocomplete="off" enterkeyhint="search" aria-label="Ou cherchez où vous êtes (ex. : gare du Midi)"></div><ul class="sugg" hidden></ul></div></div>
    <p class="locmsg" id="tripLocMsg" hidden></p>
    <div class="trip" id="trip" aria-live="polite"></div>
   </div>
@@ -634,10 +666,10 @@ const SHOPS=[
 {n:"Neuhaus",c:"Chocolatier, inventeur de la praline",a:"Galerie de la Reine 25, Bruxelles",ll:[50.8474,4.3547],note:"Dans les Galeries royales Saint-Hubert."},
 {n:"Pierre Marcolini",c:"Grand chocolatier belge",a:"Place du Grand Sablon 39, Bruxelles",ll:[50.8410,4.3543],note:"Au Sablon. Chocolats haut de gamme."},
 {n:"Docks Bruxsel",c:"Centre commercial moderne",a:"Boulevard Lambermont 1, Bruxelles",ll:[50.8795,4.3729],note:"Plus au nord, en tram. Boutiques, cinéma et restaurants."}];
-let pick=[];try{pick=JSON.parse(localStorage.getItem('bxl-pick')||'[]').filter(id=>ORDER.includes(id)||/^[fs]\d+$/.test(id))}catch(e){}
+let pick=[];try{pick=JSON.parse(localStorage.getItem('bxl-pick')||'[]').filter(id=>ORDER.includes(id)||/^[fst]\d+$/.test(id))}catch(e){}
 const PT={cinq:[50.8418,4.3915],atom:[50.8949,4.3415],sablon:[50.8410,4.3560],centre:[50.8467,4.3525],stecat:[50.8510,4.3480]};
 const STARTS=[["here","Je ne sais pas encore (ma position du moment)",[50.8455,4.3571],null],["alma","Station Alma",[50.8497,4.4518],ALMA],["midi","Gare du Midi",[50.8357,4.3363],"Gare de Bruxelles-Midi"],["central","Gare Centrale",[50.8455,4.3571],"Gare Centrale, Bruxelles"],["nord","Gare du Nord",[50.8604,4.3610],"Gare de Bruxelles-Nord"],["schuman","Schuman / Merode",[50.8425,4.3807],"Station de métro Schuman, Bruxelles"],["parc","Parc / Palais royal",[50.8445,4.3640],"Station de métro Parc, Bruxelles"],["bourse","Bourse / De Brouckère",[50.8490,4.3510],"Bourse de Bruxelles"],["stecat","Sainte-Catherine",[50.8510,4.3480],"Place Sainte-Catherine, Bruxelles"],["heysel","Heysel / Atomium",[50.8949,4.3415],"Atomium, Bruxelles"],["nivelles","Gare de Nivelles (chez Amir)",[50.5998,4.3350],"Gare de Nivelles"]];
-let start="here";try{start=localStorage.getItem('bxl-start2')||"here"}catch(e){}
+let start="here";try{start=localStorage.getItem('bxl-start2')||"here";const c=JSON.parse(localStorage.getItem('bxl-startc')||'null');if(c&&c[0]==='custom')STARTS.push(c)}catch(e){}
 try{const q=JSON.parse(localStorage.getItem("bxl-gps")||"null");if(q)STARTS.push(["gps","Ma position (localisée)",q,q.join(",")])}catch(e){}
 const st0=()=>STARTS.find(s=>s[0]===start)||STARTS[0];
 const km=(a,b)=>{const x=(b[1]-a[1])*Math.cos((a[0]+b[0])*Math.PI/360)*111,y=(b[0]-a[0])*111;return Math.hypot(x,y)};
@@ -647,6 +679,7 @@ const MAXP=8;
 const hrs=z=>{const n=z.dur.match(/\d+/g).map(Number);return[n[0],n[n.length-1]]};
 function item(id){if(/^c-/.test(id)){const[,c,i]=id.split("-"),C=CITY[c],x=C&&C.sights[+i];return x?{id,name:x.n+" ("+C.name+")"}:null}
  if(ORDER.includes(id)){const z=ZONES.find(x=>x.id===id);return{id,type:"zone",z,pt:PT[id],beg:BEG[id],end:END[id],name:z.name,short:z.name.split(',')[0].split(' et ')[0],h:hrs(z),sub:`Quartier · arrêt ${z.stop} · ${z.dur}`}}
+ if(id[0]==="t"&&/^t\d+$/.test(id)){const o=TOUR[+id.slice(1)];if(!o)return null;const ad=o.n+", "+o.a;return{id,type:"tour",o,pt:o.ll,beg:ad,end:ad,name:o.n,short:o.n,h:TC[o.c].h,sub:TC[o.c].l+" · "+o.a}}
  const fd=id[0]==="f",i=+id.slice(1),o=fd?FOOD[i]:SHOPS[i];if(!o)return null;const ad=o.n+", "+o.a+(/Bruxelles|Woluwe|Saint-Josse|Ixelles/.test(o.a)?"":", Bruxelles");
  return{id,type:fd?"food":"shop",o,pt:fd?FLL[i]:o.ll,beg:ad,end:ad,name:o.n,short:o.n,h:fd?[0.75,1]:[0.5,1],sub:(fd?"Repas halal · ":"Magasin · ")+o.a}}
 const picked=()=>pick.map(item).filter(Boolean);
@@ -657,7 +690,7 @@ function ordered(){const its=picked();if(its.length<2)return its;
 function leg(from,fpt,it){const d=km(fpt,it.pt),walk=d<1.3,min=Math.max(3,Math.round(d*14));
  return{k:walk?"walk":"metro",t:"Vers : "+it.short,s:walk?`Prochaine étape : ${it.name}, à environ ${min} minutes à pied. Appuyez sur « Me guider depuis ma position » pour le chemin exact.`:`Prochaine étape : ${it.name}. C'est trop loin à pied : appuyez sur « Me guider depuis ma position », Google Maps vous donne le meilleur trajet en métro, tram ou bus.`,tip:it.type==="food"?"Le 1er janvier, appelez avant d'y aller.":it.type==="shop"?"Magasins fermés le 1er janvier, ouverts le 2.":"",map:dir(from,it.beg,walk?"walking":"transit")}}
 function firstLeg(it){return{k:"metro",t:"Aller à : "+it.short,s:`Première étape : ${it.name}. Appuyez sur « Me guider depuis ma position » : Google Maps calcule le meilleur trajet depuis l'endroit où vous êtes, à pied, en métro, en tram ou en bus.`,tip:"Métro, tram et bus : passez votre carte bancaire sans contact ou votre téléphone sur le lecteur, une fois par adulte.",map:here(it.beg,"transit")}}
-function stopStep(it){const o=it.o;
+function stopStep(it){const o=it.o;if(it.type==="tour")return{k:TC[o.c].k,t:o.n,s:`${o.n}. ${o.note}`,tip:TC[o.c].tip,map:find(it.beg)};
  if(it.type==="food")return{k:"food",t:o.n,s:`${o.n}, ${o.c}. Adresse : ${o.a}. ${o.h==="ok"?"Affiché halal.":"Halal à confirmer sur place."} ${o.note}`,tip:o.p?"Téléphone : "+o.p:"",map:find(it.beg)};
  return{k:"shop",t:o.n,s:`${o.n} : ${o.c}. ${o.note}`,tip:"Le 1er janvier, presque tout est fermé. Le 2 janvier, c'est ouvert.",map:find(it.beg)}}
 function buildTrip(list){const its=list||ordered();if(!its.length)return null;let steps=[],prev=null;const hasFood=its.some(x=>x.type==="food");
@@ -675,7 +708,7 @@ function buildTrip(list){const its=list||ordered();if(!its.length)return null;le
  const last=its[its.length-1];steps.push(last.type==="zone"?last.z.steps.find(s=>s.k==="home"):homeStep(""));
  steps=steps.map(x=>x.g==null?{...x,g:x.k==="home"?its.length:-1,gn:x.k==="home"?"Retour":"Avant de commencer"}:x);
  return{id:"trip",n:"",name:"Mon parcours : "+its.map(x=>x.short).join(" → "),steps,nG:its.length}}
-const zById=id=>{if(id==="trip")return buildTrip();if(String(id).startsWith("city:"))return buildCity(id.slice(5));const z=ZONES.find(z=>z.id===id);if(!z)return null;const t=buildTrip([item(id)]);return{...z,steps:t.steps}};
+const zById=id=>{if(String(id).startsWith("air:"))return AIR[id.slice(4)];if(String(id).startsWith("go:"))return buildGo(String(id).slice(3));if(id==="trip")return buildTrip();if(String(id).startsWith("city:"))return buildCity(id.slice(5));const z=ZONES.find(z=>z.id===id);if(!z)return null;const t=buildTrip([item(id)]);return{...z,steps:t.steps}};
 function markPicks(){document.querySelectorAll('[data-pick]').forEach(b=>{const on=pick.includes(b.dataset.pick);b.setAttribute('aria-pressed',on);b.textContent=on?"✓ Ajouté · toucher pour retirer":"＋ Ajouter au parcours"})}
 function drawTrip(){const its=ordered();markPicks();try{if(g('tray'))updTray()}catch(e){}
  if(!its.length){g('trip').innerHTML=`<h3>Mon parcours</h3><p>Touchez « Ajouter à mon parcours » sur les quartiers, les restaurants et les magasins qui vous plaisent. L'app calcule l'ordre le plus court et enchaîne les trajets.</p>`;return}
@@ -716,7 +749,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
 /* ---------- guidage ---------- */
 let G={z:null,i:0};const g=id=>document.getElementById(id);
-const KIND={metro:"Métro et transports",metro6:"Métro 6",walk:"À pied",visit:"Visite",food:"Repas halal",shop:"Shopping",home:"Retour"};
+const KIND={metro:"Métro et transports",metro6:"Métro 6",walk:"À pied",visit:"Visite",food:"Repas halal",shop:"Shopping",home:"Retour",sweet:"Douceurs"};
 function openGuide(id,i){G.z=id;g('guide').classList.add('on');document.body.style.overflow='hidden';show(i)}
 function show(i){const z=zById(G.z),st=z.steps;G.i=Math.max(0,Math.min(i,st.length-1));let s=st[G.i];if(s.k==='home')s={k:'home',...retStep(s)};
  const u=new URL(s.map),dest=u.searchParams.get('destination')||u.searchParams.get('query'),mode=u.searchParams.get('travelmode')||'walking';
@@ -727,7 +760,7 @@ function show(i){const z=zById(G.z),st=z.steps;G.i=Math.max(0,Math.min(i,st.leng
  g('gTitle').textContent=s.t;g('gSay').textContent=s.s;
  g('gTip').textContent=s.tip||'';g('gTip').style.display=s.tip?'':'none';
  const fresh=lastLL&&Date.now()-lastAt<600000;
- g('gMap').innerHTML=`<span class="gmaps"><a class="btn" id="gGo" data-dest="${esc(dest)}" data-mode="${mode}" href="${fresh?dir(lastLL.join(','),dest,mode):here(dest,mode)}" target="_blank" rel="noopener">Me guider depuis ma position</a><button class="ghost" data-loc="guide" type="button">📍 Me localiser</button><a class="btn ghost" href="${s.map}" target="_blank" rel="noopener">Voir l'étape sur la carte</a></span><p class="locmsg" id="gLocMsg" hidden></p>`;
+ g('gMap').innerHTML=`<span class="gmaps"><a class="btn" id="gGo" data-dest="${esc(dest)}" data-mode="${mode}" href="${fresh?dir(lastLL.join(','),dest,mode):here(dest,mode)}" target="_blank" rel="noopener">Me guider depuis ma position</a><button class="ghost" data-loc="guide" type="button">📍 Me localiser</button><button class="ghost" data-sendpos type="button">📤 Ma position à Amir</button><a class="btn ghost" href="${s.map}" target="_blank" rel="noopener">Voir l'étape sur la carte</a></span><p class="locmsg" id="gLocMsg" hidden></p>`;
  g('gList').innerHTML=st.map((x,j)=>(z.nG>1&&x.g!=null&&(j===0||st[j-1].g!==x.g)?`<li class="ghead">${x.g>=0&&x.g<z.nG?`Choix ${x.g+1} : `:''}${esc(x.gn)}</li>`:'')+`<li class="${j===G.i?'cur':''}"><button data-step="${j}">${x.k==='home'?esc(retStep(x).t):x.t}</button></li>`).join('');
  g('gPrev').disabled=G.i===0;g('gNext').textContent=G.i===st.length-1?'Terminer':'Étape suivante';
  speak(`Étape ${G.i+1}. ${s.t}. ${s.s} ${s.tip||''}`);
@@ -770,9 +803,140 @@ window.__seenReady=1;markPicks();drawSeen();
 g('credits').innerHTML='Photos : Wikimedia Commons · '+Object.values(PH).map(([t,a,l,file])=>`<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}" target="_blank" rel="noopener">${t}</a> par ${a} (${l})`).join(' · ');
 g('infos').innerHTML=INFOS.map(([t,p])=>`<div class="info"><h3>${t}</h3><p>${p}</p></div>`).join('');
 
+const MIDI="Gare de Bruxelles-Midi";
+const ARRIVE={k:"visit",t:"Arrivée à la gare du Midi",s:"Vous êtes à la gare de Bruxelles-Midi. Bravo ! Touchez « 📍 Envoyer ma position à Amir » pour lui dire que vous êtes bien arrivés. Pour aller chez Amir à Nivelles, prenez un train vers Nivelles ou Charleroi : environ 30 à 40 minutes.",tip:"Toilettes, cafés et distributeurs de billets SNCB sont dans le grand hall de la gare.",map:find(MIDI)};
+const AIR={
+ zav:{n:"",name:"Brussels Airport → Gare du Midi",steps:[
+  {k:"walk",t:"Aller à la gare de l'aéroport",s:"Après les bagages, suivez les panneaux « Train ». La gare est juste sous l'aéroport, au niveau -1.",tip:"Avec la poussette ou les valises, prenez les ascenseurs.",map:here("Gare de Brussels Airport-Zaventem","walking")},
+  {k:"metro",t:"Acheter le billet de train",s:"Achetez un billet pour Bruxelles-Midi dans l'appli SNCB ou aux distributeurs jaunes, avant de descendre sur les quais. Le prix comprend un supplément aéroport.",tip:"Les enfants de moins de 12 ans voyagent gratuitement avec un adulte. La carte sans contact du métro ne marche pas dans ce train.",map:here("Gare de Brussels Airport-Zaventem","walking")},
+  {k:"metro",t:"Train vers Bruxelles-Midi",s:"Prenez un train qui s'arrête à Bruxelles-Midi (en néerlandais : Brussel-Zuid). Il y en a plusieurs par heure. Le trajet dure environ 20 à 25 minutes. Le train passe d'abord par Bruxelles-Nord et Bruxelles-Central : restez dedans jusqu'à Bruxelles-Midi.",tip:"Sur le quai, l'écran doit indiquer Bruxelles-Midi ou Brussel-Zuid.",map:dir("Gare de Brussels Airport-Zaventem",MIDI,"transit")},
+  ARRIVE]},
+ crl:{n:"",name:"Aéroport de Charleroi → Gare du Midi",steps:[
+  {k:"walk",t:"Aller au bus Flibco",s:"Après les bagages, sortez du terminal. Le bus Flibco vers Bruxelles-Midi part devant l'aéroport : suivez les panneaux « Bus » et « Brussels ».",tip:"Le billet est moins cher s'il est acheté avant, sur le site flibco.com.",map:here("Brussels South Charleroi Airport","walking")},
+  {k:"metro",t:"Bus Flibco vers Bruxelles-Midi",s:"Le bus roule environ une heure, selon la circulation. Il s'arrête rue de France, juste à côté de la gare du Midi.",tip:"Gardez le billet sur le téléphone : le chauffeur le contrôle à la montée.",map:dir("Brussels South Charleroi Airport",MIDI,"transit")},
+  ARRIVE]}};
+function sendPos(){const wa=(CONFIG.whatsapp||CONFIG.phone||'').replace(/[^0-9]/g,'');
+ const go=ll=>{const t=`Salam Amir, c'est Alaa. Je suis ici : https://maps.google.com/?q=${ll[0]},${ll[1]}`;location.href=`https://wa.me/${wa}?text=${encodeURIComponent(t)}`};
+ if(lastLL&&Date.now()-lastAt<120000)return go(lastLL);
+ if(!navigator.geolocation){toast("Ce téléphone ne donne pas la position. Appelez Amir.");return}
+ toast("Je cherche votre position…");
+ navigator.geolocation.getCurrentPosition(p=>{lastLL=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];lastAt=Date.now();go(lastLL)},
+  ()=>toast("Position introuvable : autorisez la localisation dans le téléphone, ou appelez Amir."),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sendpos],[data-air]');if(!b)return;if(b.dataset.air){openGuide('air:'+b.dataset.air,0)}else sendPos()});
+const TC={monu:{l:"Monument",e:"🏛",k:"visit",h:[0.25,0.5],tip:""},musee:{l:"Musée",e:"🖼",k:"visit",h:[1.5,2],tip:"Le 1er janvier, la plupart des musées sont fermés. Vérifiez les horaires avant d'y aller."},fun:{l:"Pour les enfants",e:"🧒",k:"visit",h:[1.5,2],tip:"Le 1er janvier, beaucoup de lieux sont fermés. Vérifiez les horaires avant d'y aller."},parc:{l:"Parc",e:"🌳",k:"visit",h:[0.5,1],tip:""},gaufre:{l:"Gaufres",e:"🧇",k:"sweet",h:[0.3,0.5],tip:"Gaufre de Liège : sucrée, à manger en marchant. Gaufre de Bruxelles : légère, avec garniture, plutôt assis."},choco:{l:"Chocolat",e:"🍫",k:"sweet",h:[0.25,0.5],tip:"Le 1er janvier, beaucoup de boutiques sont fermées. Le 2 janvier, c'est ouvert."}};
+const TOUR=[
+{c:"monu",n:"Grand-Place",a:"Grand-Place, 1000 Bruxelles",ll:[50.84679,4.35244],r:"4,7",note:"La plus belle place de Bruxelles, entourée de maisons dorées. Très belle le soir avec les lumières."},
+{c:"monu",n:"Manneken-Pis",a:"Rue de l'Étuve 46, 1000 Bruxelles",ll:[50.84499,4.34999],r:"4,0",note:"La petite statue la plus célèbre de Belgique, souvent habillée d'un costume."},
+{c:"monu",n:"Jeanneke-Pis",a:"Impasse de la Fidélité, 1000 Bruxelles",ll:[50.84848,4.35404],r:"4,0",note:"La « petite sœur » du Manneken-Pis, au bout d'une petite ruelle."},
+{c:"monu",n:"Galeries royales Saint-Hubert",a:"Galerie du Roi, 1000 Bruxelles",ll:[50.84795,4.35493],r:"4,6",note:"Belles galeries couvertes, avec chocolatiers et boutiques. À l'abri de la pluie."},
+{c:"monu",n:"Cathédrale Saints-Michel-et-Gudule",a:"Place Sainte-Gudule, 1000 Bruxelles",ll:[50.84795,4.36017],r:"4,6",note:"Grande cathédrale gothique. Entrée gratuite."},
+{c:"monu",n:"Mont des Arts",a:"Mont des Arts, 1000 Bruxelles",ll:[50.84348,4.35742],r:"4,6",note:"Jardin en escalier avec une très belle vue sur la ville. Parfait pour les photos."},
+{c:"monu",n:"Palais royal",a:"Place des Palais, 1000 Bruxelles",ll:[50.84172,4.36203],r:"4,5",note:"Le palais du roi, face au Parc de Bruxelles."},
+{c:"monu",n:"Palais du Coudenberg (sous la Place Royale)",a:"Place des Palais 7, 1000 Bruxelles",ll:[50.84266,4.36078],r:"4,3",note:"Les restes d'un ancien palais, à visiter sous terre."},
+{c:"monu",n:"Place du Grand Sablon",a:"Place du Grand Sablon, 1000 Bruxelles",ll:[50.84127,4.35443],r:"4,3",note:"Belle place chic, avec de grands chocolatiers et une jolie église."},
+{c:"monu",n:"Palais de Justice et vue des Marolles",a:"Place Poelaert, 1000 Bruxelles",ll:[50.8378,4.35311],r:"4,8",note:"Un palais immense et une vue sur toute la ville. Un ascenseur gratuit descend vers les Marolles."},
+{c:"monu",n:"Arc du Cinquantenaire",a:"Parc du Cinquantenaire, 1000 Bruxelles",ll:[50.8405,4.3929],r:"4,7",note:"Le grand arc de triomphe de Bruxelles, au bout du parc."},
+{c:"monu",n:"Atomium",a:"Place de l'Atomium 1, 1020 Bruxelles",ll:[50.89495,4.34152],r:"4,5",note:"Le grand monument en forme d'atome. On monte en ascenseur pour la vue."},
+{c:"monu",n:"Basilique de Koekelberg",a:"Parvis de la Basilique 1, 1083 Bruxelles",ll:[50.86683,4.31712],r:"4,6",note:"Une des plus grandes églises du monde, avec une vue depuis le haut du dôme."},
+{c:"monu",n:"Parlamentarium (Parlement européen)",a:"Place du Luxembourg 100, 1050 Bruxelles",ll:[50.83983,4.37404],r:"4,5",note:"L'Europe expliquée avec des écrans et des jeux. Gratuit."},
+{c:"musee",n:"Musées royaux des Beaux-Arts",a:"Rue de la Régence 3, 1000 Bruxelles",ll:[50.84162,4.35818],r:"4,5",note:"Grands peintres belges et flamands : Bruegel, Rubens."},
+{c:"musee",n:"Musée Magritte",a:"Place Royale 1, 1000 Bruxelles",ll:[50.84237,4.35882],r:"4,3",note:"Le peintre belge le plus connu, avec ses tableaux surprenants."},
+{c:"musee",n:"Musée des Instruments de musique (MIM)",a:"Rue Montagne de la Cour 2, 1000 Bruxelles",ll:[50.84289,4.359],r:"4,4",note:"Instruments du monde entier, avec un casque pour les écouter. Bâtiment Art nouveau et vue au dernier étage."},
+{c:"musee",n:"Maison de l'Histoire européenne",a:"Rue Belliard 135, 1040 Bruxelles",ll:[50.83996,4.37855],r:"4,5",note:"L'histoire de l'Europe, avec une tablette en français. Gratuit."},
+{c:"musee",n:"Musée royal de l'Armée",a:"Parc du Cinquantenaire 3, 1000 Bruxelles",ll:[50.8408,4.39336],r:"4,5",note:"Avions, chars, et une terrasse en haut de l'arc avec une grande vue."},
+{c:"musee",n:"Musée Art & Histoire",a:"Parc du Cinquantenaire 10, 1000 Bruxelles",ll:[50.83935,4.3915],r:"4,4",note:"Objets du monde entier, de l'Égypte ancienne jusqu'à l'Art nouveau."},
+{c:"musee",n:"Musée Horta",a:"Rue Américaine 27, 1060 Saint-Gilles",ll:[50.82414,4.35552],r:"4,4",note:"La maison Art nouveau de l'architecte Horta. Réservation conseillée."},
+{c:"musee",n:"Musée de la Ville (Maison du Roi)",a:"Grand-Place, 1000 Bruxelles",ll:[50.84694,4.35288],r:"4,4",note:"L'histoire de Bruxelles et les costumes du Manneken-Pis."},
+{c:"fun",n:"Muséum des Sciences naturelles (dinosaures)",a:"Rue Vautier 29, 1000 Bruxelles",ll:[50.83666,4.37663],r:"4,5",note:"La grande galerie des dinosaures : idéal avec les enfants."},
+{c:"fun",n:"Choco-Story (musée du chocolat)",a:"Rue de l'Étuve 41, 1000 Bruxelles",ll:[50.84531,4.35017],r:"4,4",note:"L'histoire du chocolat, avec démonstration et dégustation. Juste à côté du Manneken-Pis."},
+{c:"fun",n:"Illusion Brussels Museum",a:"Rue du Marché aux Fromages 22, 1000 Bruxelles",ll:[50.84574,4.35342],r:"4,7",note:"Illusions d'optique et photos amusantes pour toute la famille."},
+{c:"fun",n:"Train World",a:"Place Princesse Élisabeth 5, 1030 Schaerbeek",ll:[50.87776,4.37905],r:"4,6",note:"Un très beau musée des trains, avec de vraies locomotives."},
+{c:"fun",n:"Autoworld",a:"Parc du Cinquantenaire 11, 1000 Bruxelles",ll:[50.83996,4.39352],r:"4,6",note:"Des centaines de voitures anciennes."},
+{c:"fun",n:"Mini-Europe",a:"Avenue du Football 1, 1020 Bruxelles",ll:[50.89477,4.33997],r:"4,4",note:"Les monuments d'Europe en miniature, au pied de l'Atomium. En hiver, vérifiez qu'il est ouvert."},
+{c:"fun",n:"Centre belge de la Bande dessinée",a:"Rue des Sables 20, 1000 Bruxelles",ll:[50.85103,4.36015],r:"3,9",note:"Tintin, les Schtroumpfs, Lucky Luke : la BD belge."},
+{c:"fun",n:"Brussels Comics Figurines Museum",a:"Rue du Marché aux Herbes 116, 1000 Bruxelles",ll:[50.84624,4.35568],r:"4,6",note:"Des milliers de figurines de BD, près de la Grand-Place."},
+{c:"parc",n:"Parc du Cinquantenaire",a:"Parc du Cinquantenaire, 1000 Bruxelles",ll:[50.84139,4.39048],r:"4,6",note:"Grand parc avec l'arc de triomphe et trois musées."},
+{c:"parc",n:"Parc de Bruxelles",a:"Parc de Bruxelles, 1000 Bruxelles",ll:[50.84417,4.36356],r:"4,4",note:"Le parc du centre, entre le Palais royal et le Parlement. Pour courir et souffler."},
+{c:"gaufre",n:"Maison Dandoy",a:"Rue Charles Buls 14, 1000 Bruxelles",ll:[50.84612,4.35203],r:"3,8",note:"Maison historique (depuis 1829) des speculoos et des gaufres, à côté de la Grand-Place."},
+{c:"gaufre",n:"La Maison des Gaufres",a:"Rue du Marché aux Herbes 109, 1000 Bruxelles",ll:[50.84634,4.35442],r:"4,7",note:"Gaufres très bien notées, à 2 minutes de la Grand-Place."},
+{c:"gaufre",n:"Belgian Waffles",a:"Rue du Marché aux Poulets 51, 1000 Bruxelles",ll:[50.84842,4.3511],r:"4,6",note:"Gaufres et chocolat chaud, près de la Bourse."},
+{c:"gaufre",n:"Le Roi de la Gaufre",a:"Rue de la Fourche 41, 1000 Bruxelles",ll:[50.84852,4.35358],r:"4,4",note:"Petite boutique de gaufres, à emporter."},
+{c:"gaufre",n:"Waffelin",a:"Grand-Place 37, 1000 Bruxelles",ll:[50.8472,4.35241],r:"4,5",note:"Gaufres directement sur la Grand-Place."},
+{c:"gaufre",n:"Galet",a:"Rue Neuve 27, 1000 Bruxelles",ll:[50.8515,4.35487],r:"4,4",note:"Pâtisserie et gaufres dans la grande rue commerçante."},
+{c:"gaufre",n:"Brussels Waffle Workshop (atelier)",a:"Rue des Foulons 30, 1000 Bruxelles",ll:[50.84288,4.34179],r:"4,9",note:"Atelier où l'on prépare sa propre gaufre. Amusant avec les enfants. Réservation."},
+{c:"choco",n:"Pierre Marcolini (Sablon)",a:"Rue des Minimes 1, 1000 Bruxelles",ll:[50.84134,4.35365],r:"4,4",note:"Un des plus grands chocolatiers belges."},
+{c:"choco",n:"Corné Dynastie",a:"Rue des Brasseurs 1, 1000 Bruxelles",ll:[50.84599,4.3518],r:"4,8",note:"Chocolatier tout près de la Grand-Place."},
+{c:"choco",n:"Elisabeth",a:"Rue au Beurre 43, 1000 Bruxelles",ll:[50.84732,4.35185],r:"4,7",note:"Pralines et biscuits belges, dans la rue des gourmands."},
+{c:"choco",n:"Planète Chocolat",a:"Rue du Lombard 24, 1000 Bruxelles",ll:[50.8459,4.35041],r:"4,7",note:"Chocolatier artisan, avec démonstrations certains jours."},
+{c:"choco",n:"Laurent Gerbaud",a:"Rue Ravenstein 2D, 1000 Bruxelles",ll:[50.844,4.35868],r:"4,6",note:"Chocolats artisanaux et chocolat chaud, près du Mont des Arts."},
+{c:"choco",n:"Passion Chocolat",a:"Rue du Marché aux Herbes 81, 1000 Bruxelles",ll:[50.84693,4.35379],r:"4,9",note:"Petite boutique très bien notée près de la Grand-Place."},
+{c:"choco",n:"Belgian Chocolate Workshop (atelier)",a:"Rue des Foulons 30, 1000 Bruxelles",ll:[50.84288,4.34179],r:"4,9",note:"Atelier où l'on fabrique ses propres chocolats. Réservation."}];
+let tz="all";const TF=[["all","Tout"],["monu","Monuments"],["musee","Musées"],["fun","Enfants"],["parc","Parcs"],["gaufre","Gaufres 🧇"],["choco","Chocolat 🍫"]];
+function drawTour(){if(!g('tour'))return;g('tchipsT').innerHTML=TF.map(([k,l])=>`<button class="chip" data-tf="${k}" aria-pressed="${tz===k}" type="button">${l}</button>`).join('');
+ g('tour').innerHTML=TOUR.map((o,i)=>({...o,i})).filter(o=>tz==="all"||o.c===tz).map(o=>`<div class="resto"><b>${TC[o.c].e} ${esc(o.n)}</b><span class="meta">${TC[o.c].l}${o.r?` · ★ ${o.r}`:''}</span><span>${esc(o.a)}</span><span class="meta">${esc(o.note)}</span><div class="acts"><button class="yel" data-goto="i:t${o.i}" type="button">🧭 Y aller</button><button class="ghost" data-pick="t${o.i}" aria-pressed="false" type="button">＋ Ajouter au parcours</button></div></div>`).join('');markPicks()}
+function placeGroups(){return[
+ ["Gares et aéroports",[["p:zav","Brussels Airport (Zaventem)","Brussels Airport, Zaventem",[50.8981,4.4837],"✈️"],["p:crl","Aéroport de Charleroi","Brussels South Charleroi Airport",[50.4592,4.4538],"✈️"],...STARTS.filter(s=>s[3]&&!["here","gps","custom"].includes(s[0])).map(s=>["st:"+s[0],s[1],s[3],s[2],"🚉"]),["p:home","Chez Amir (Nivelles)",CONFIG.home,[50.5984,4.3417],"🏠"]]],
+ ["Quartiers",ZONES.map(z=>{const it=item(z.id);return["i:"+z.id,it.name,it.beg,it.pt,"🗺️"]})],
+ ["À voir",TOUR.map((o,i)=>["i:t"+i,o.n,o.n+", "+o.a,o.ll,TC[o.c].e])],
+ ["Restaurants",FOOD.map((o,i)=>{const it=item("f"+i);return it?["i:f"+i,o.n,it.beg,it.pt,"🍽"]:null}).filter(Boolean)],
+ ["Magasins",SHOPS.map((o,i)=>{const it=item("s"+i);return it?["i:s"+i,o.n,it.beg,it.pt,"🛍"]:null}).filter(Boolean)]]}
+function placeBy(k){if(k==="here")return{k,n:"votre position",here:true};if(k.startsWith("x:")){const t=decodeURIComponent(k.slice(2)),q=t.split("|");if(q.length>=4)return{k,n:q[0],a:q[1]?q[0]+", "+q[1]:q[0],ll:[+q[2],+q[3]]};return{k,n:t,a:t,ll:null}}
+ for(const[,L]of placeGroups())for(const p of L)if(p[0]===k){const it=k.startsWith("i:")?item(k.slice(2)):null;return{k,n:p[1],a:p[2],ll:p[3],note:it&&it.o&&it.o.note||""}}return null}
+function buildGo(s){const[a,b]=s.split(">"),A=placeBy(a),B=placeBy(b);if(!A||!B)return null;
+ if(B.k==="st:midi"&&(A.k==="p:zav"||A.k==="p:crl"))return AIR[A.k.slice(2)];
+ const fresh=lastLL&&Date.now()-lastAt<600000,fll=A.here?(fresh?lastLL:null):A.ll,d=fll&&B.ll?km(fll,B.ll):null;
+ const walk=d!=null&&d<1.3,far=d!=null&&d>12,min=d!=null?Math.max(3,Math.round(d*14)):0,mode=walk?"walking":"transit";
+ const txt=walk?`${B.n} est à environ ${min} minutes à pied. Appuyez sur « Me guider depuis ma position » : Google Maps vous montre le chemin.`
+  :far?`${B.n} est loin, à environ ${Math.round(d)} km : il faut prendre le train ou le bus. Appuyez sur « Me guider depuis ma position » : Google Maps vous donne le meilleur trajet et l'heure du prochain départ.`
+  :d!=null?`${B.n} est à environ ${d.toFixed(1).replace('.',',')} km. C'est plus simple en métro, tram ou bus. Appuyez sur « Me guider depuis ma position » : Google Maps vous donne le meilleur trajet.`
+  :`Appuyez sur « Me guider depuis ma position » : Google Maps calcule le meilleur trajet jusqu'à ${B.n}, à pied, en métro, en tram, en bus ou en train.`;
+ const tip=walk?"Avec la poussette, restez sur les grands trottoirs.":far?"Train : billet SNCB dans l'appli ou au distributeur, avant de monter. La carte sans contact du métro ne marche pas dans le train.":"Métro, tram et bus : passez votre carte bancaire sans contact ou votre téléphone sur le lecteur, une fois par adulte.";
+ const st=[];if(!A.here)st.push({k:"walk",t:"Départ : "+A.n,s:`Rendez-vous d'abord à ${A.n}. Si vous y êtes déjà, passez à l'étape suivante.`,tip:"",map:here(A.a,"transit")});
+ st.push({k:walk?"walk":"metro",t:"Trajet vers : "+B.n,s:txt,tip,map:A.here?here(B.a,mode):dir(A.a,B.a,mode)});
+ st.push({k:"visit",t:"Arrivée : "+B.n,s:(B.note?B.note+" ":"")+"Vous êtes arrivés ! Touchez « 📤 Ma position à Amir » si vous voulez le prévenir.",tip:"",map:find(B.a)});
+ return{n:"",name:(A.here?"Aller à : ":A.n+" → ")+B.n,steps:st}}
+/* ---------- barre de recherche d'adresse ---------- */
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const SB={};
+function sbKey(id){const s=SB[id],v=g(id).querySelector('.sbin').value.trim();if(s&&s.k&&s.label===v)return s.k;return v?"x:"+encodeURIComponent(v):null}
+function sbSet(id,k,label){SB[id]={k,label};const b=g(id);b.querySelector('.sbin').value=label;b.querySelector('.sugg').hidden=true;b.dispatchEvent(new CustomEvent('sbpick',{bubbles:true,detail:{id,k}}))}
+function localSugg(q){const w=norm(q).split(' ').filter(Boolean),out=[];if(!w.length)return out;for(const[,L]of placeGroups())for(const p of L){const t=norm(p[1]+' '+p[2]);if(w.every(x=>t.includes(x)))out.push({k:p[0],n:p[4]+' '+p[1],a:p[2].startsWith(p[1]+', ')?p[2].slice(p[1].length+2):p[2]})}return out.slice(0,5)}
+let sbTimer=null,sbSeq=0;
+function sbSearch(id,q){const ul=g(id).querySelector('.sugg'),loc=localSugg(q);
+ const render=(rem,wait)=>{const all=[...loc,...rem.filter(r=>!loc.some(l=>norm(l.n)===norm(r.n)))];
+  ul.innerHTML=all.map(s=>`<li><button type="button" data-sk="${esc(s.k)}" data-sl="${esc(s.n)}"><b>${esc(s.n)}</b><span>${esc(s.a||'')}</span></button></li>`).join('')+(wait?'<li class="none">Recherche des adresses…</li>':all.length?'':`<li class="none">Aucune adresse trouvée. Vérifiez l'orthographe, ou touchez « Me guider » : Google Maps cherchera « ${esc(q)} ».</li>`);ul.hidden=false};
+ const online=q.length>=3&&navigator.onLine;render([],online);if(!online)return;
+ clearTimeout(sbTimer);const my=++sbSeq;
+ sbTimer=setTimeout(()=>{const c=lastLL||[50.846,4.352];
+  fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lang=fr&limit=6&lat=${c[0]}&lon=${c[1]}&bbox=-5.5,41,10.5,54`).then(r=>r.json()).then(d=>{if(my!==sbSeq)return;
+   render((d.features||[]).map(f=>{const p=f.properties,[lon,lat]=f.geometry.coordinates,street=[p.street,p.housenumber].filter(Boolean).join(' '),addr=[street,[p.postcode,p.city||p.town||p.village].filter(Boolean).join(' '),p.country].filter(Boolean).join(', '),n=p.name||street||addr;
+    return{k:"x:"+encodeURIComponent([n,addr,lat.toFixed(5),lon.toFixed(5)].join('|')),n:'📌 '+n,a:addr}}),false)}).catch(()=>{if(my===sbSeq)render([],false)})},350)}
+document.addEventListener('input',e=>{const i=e.target;if(!i.classList||!i.classList.contains('sbin'))return;const id=i.closest('.sbox').id;if(i.value.trim())sbSearch(id,i.value.trim());else i.closest('.sbox').querySelector('.sugg').hidden=true;if(id==='goFrom'||id==='goTo')goUpd()});
+document.addEventListener('focusin',e=>{const i=e.target;if(i.classList&&i.classList.contains('sbin')&&i.value)i.select()});
+document.addEventListener('keydown',e=>{const i=e.target;if(e.key!=='Enter'||!i.classList||!i.classList.contains('sbin'))return;e.preventDefault();const f=i.closest('.sbox').querySelector('.sugg [data-sk]');if(f)f.click()});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-sk]');if(s){sbSet(s.closest('.sbox').id,s.dataset.sk,s.dataset.sl);return}
+ const h=e.target.closest('.sbhere');if(h){sbSet(h.closest('.sbox').id,'here','📍 Ma position');return}
+ if(!e.target.closest('.sbox'))document.querySelectorAll('.sugg').forEach(u=>u.hidden=true)});
+/* ---------- aller d'un endroit à un autre ---------- */
+function goKeys(){return[sbKey('goFrom')||"here",sbKey('goTo')]}
+function goUpd(){const[a,z]=goKeys(),A=placeBy(a),B=z&&placeBy(z);g('goG').href=A&&B?(A.here?here(B.a,"transit"):dir(A.a,B.a,"transit")):here("Gare de Bruxelles-Midi","transit")}
+document.addEventListener('sbpick',e=>{const id=e.detail.id;if(id==='goFrom'||id==='goTo')goUpd();
+ if(id==='tripFrom'){const p=placeBy(e.detail.k);if(!p||!p.ll){toast("Choisissez une adresse dans la liste proposée.");return}
+  const c=["custom","📌 "+p.n,p.ll,p.a],i=STARTS.findIndex(s=>s[0]==="custom");if(i<0)STARTS.push(c);else STARTS[i]=c;start="custom";
+  try{localStorage.setItem('bxl-startc',JSON.stringify(c));localStorage.setItem('bxl-start2','custom')}catch(x){}
+  g('startSel').innerHTML=STARTS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');g('startSel').value="custom";drawTrip();toast('Départ : '+p.n+'. Parcours recalculé.')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tf],[data-goto],#goBtn,#goSwap');if(!b)return;
+ if(b.dataset.tf){tz=b.dataset.tf;drawTour();return}
+ if(b.dataset.goto){openGuide('go:here>'+b.dataset.goto,0);return}
+ if(b.id==='goSwap'){const a=SB.goFrom||{},z=SB.goTo||{},av=g('goFrom').querySelector('.sbin').value,zv=g('goTo').querySelector('.sbin').value;
+  if(a.k==='here'){sbSet('goFrom',z.k||null,zv);g('goTo').querySelector('.sbin').value='';SB.goTo={}}else{sbSet('goFrom',z.k||null,zv);sbSet('goTo',a.k||null,av)}goUpd();return}
+ const[a,z]=goKeys();if(!z){toast("Tapez où vous voulez aller.");g('goTo').querySelector('.sbin').focus();return}
+ if(a===z){toast("Le départ et l'arrivée sont le même endroit.");return}
+ openGuide('go:'+a+'>'+z,0)});
+setTimeout(()=>{try{drawTour();sbSet('goFrom','here','📍 Ma position');goUpd()}catch(x){console.error(x)}},0);
 /* ---------- contact ---------- */
 if(CONFIG.phone||CONFIG.whatsapp){const wa=(CONFIG.whatsapp||CONFIG.phone).replace(/[^0-9]/g,'');
- g('call').innerHTML=(CONFIG.phone?`<a class="btn" href="tel:${CONFIG.phone}">Appeler Amir · +32 493 65 73 90</a>`:'')+`<a class="btn yel" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`;
+ g('call').innerHTML=(CONFIG.phone?`<a class="btn" href="tel:${CONFIG.phone}">Appeler Amir · +32 493 65 73 90</a>`:'')+`<a class="btn yel" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a><button class="ghost" data-sendpos type="button">📍 Envoyer ma position à Amir</button>`;
  g('call').classList.add('on');}
 
 /* ---------- retour ---------- */
@@ -944,7 +1108,7 @@ lille:{st:[50.63638,3.07053],s:[[50.63689,3.06474],[50.63705,3.06402],[50.64162,
 amsterdam:{st:[52.3789,4.90058],s:[[52.37312,4.89235],[52.37542,4.8811],[52.37494,4.88432],[52.35984,4.88504]],f:[[52.37388,4.88381],[52.36664,4.88999],[52.36488,4.89776],[52.37587,4.90091]]},
 rotterdam:{st:[51.92506,4.46923],s:[[51.91977,4.48626],[51.92039,4.49013],[51.90961,4.48546]],f:[[51.92012,4.47944],[51.91994,4.46704],[51.91305,4.45873]]}};
 var cmap=null;
-function drawPlaces(){const el=g('placeMap');if(!el)return;if(cmap){try{cmap.remove()}catch(x){}cmap=null}
+function drawPlaces(){const el=g('placeMap');if(!el)return;if(g('tourSec'))g('tourSec').hidden=cityId!=='bxl';if(cmap){try{cmap.remove()}catch(x){}cmap=null}
  if(typeof L==='undefined'){el.innerHTML='<p class="tmeta" style="padding:12px">La carte a besoin d\'Internet. Elle s\'affichera dès que le réseau revient.</p>';return}
  if(el._leaflet_id){el._leaflet_id=null;el.innerHTML='';el.className=''}
  cmap=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(cmap);
@@ -955,6 +1119,7 @@ function drawPlaces(){const el=g('placeMap');if(!el)return;if(cmap){try{cmap.rem
  if(cityId==='bxl'){
   ZONES.forEach((z,i)=>{const id=z.id,it=item(id);if(it)add(it.pt,i+1,'',`<b>${esc(it.name)}</b>`+btn(id)+go(it.pt))});
   FOOD.forEach((o,i)=>add(FLL[i],'🍽',o.h==='non'?'g':'f',`<b>${esc(o.n)}</b><br>${o.h==='non'?'<i>Pas halal ou non indiqué</i><br>':'<b style="color:#2d7d46">Halal</b><br>'}${esc(o.a)}`+btn('f'+i)+go(FLL[i])));
+  TOUR.forEach((o,i)=>add(o.ll,TC[o.c].e,'t',`<b>${esc(o.n)}</b><br>${TC[o.c].l}`+btn('t'+i)+go(o.ll)));
   SHOPS.forEach((o,i)=>add(o.ll,'🛍','m',`<b>${esc(o.n)}</b><br>${esc(o.c)}`+btn('s'+i)+go(o.ll)));
  }else{const C=CITY[cityId],P=CLL[cityId];if(!P)return;
   add(P.st,'G','s',`<b>${esc(C.station)}</b><br>Arrivée en train`);
@@ -997,6 +1162,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["16","26 décembre 2026","Nouvelle partie « À voir à Bruxelles » : 46 lieux (monuments, musées, sorties pour les enfants, parcs, 7 boutiques de gaufres, 7 chocolatiers), avec « Y aller » et « Ajouter au parcours », et sur la carte. Nouvelle partie « Aller d'un endroit à un autre » dans l'onglet Parcours : une barre de recherche propose les adresses pendant qu'on tape (comme Google Maps) ; départ = ma position ou un lieu cherché. Le départ de Mon parcours peut aussi être cherché par adresse. Nouveau guidage « Arrivée à l'aéroport » : de Brussels Airport (train) ou de Charleroi (bus Flibco) jusqu'à la gare du Midi, pas à pas dans l'app. Nouveau bouton « Envoyer ma position à Amir » : il ouvre WhatsApp avec un lien Google Maps de l'endroit où Alaa se trouve (onglet Visiter, onglet Amir et pendant le guidage)."],
 ["15","25 décembre 2026","Guidage plus clair : il affiche « Choix 1 sur 3 » selon les choix d'Alaa, la liste des étapes est rangée par choix, et les pauses repas des quartiers ne sont plus ajoutées quand un restaurant est déjà choisi."],
 ["14","25 décembre 2026","Onglet Manger : tous les restaurants, les halal toujours en premier avec un badge, les autres en dessous marqués « Pas halal ou non indiqué ». Nouveau filtre « Halal seulement ». Sur la carte, les restaurants non halal sont en gris."],
 ["13","25 décembre 2026","Le numéro d'Amir est affiché avec l'indicatif belge : +32 493 65 73 90, pour appeler depuis la France ou les Pays-Bas."],

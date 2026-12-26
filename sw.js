@@ -1,5 +1,5 @@
 // Balade d'Alaa : l'app marche sans réseau (fichiers gardés dans le téléphone)
-const CACHE = 'balade-v15';
+const CACHE = 'balade-v16';
 const FICHIERS = ['./', './index.html', './manifest.webmanifest', './tips.json', './qr.png', './icone_180.png', './icone_192.png', './icone_512.png', './img/atomium.jpg','./img/cinquantenaire.jpg','./img/galeries.jpg','./img/grandplace.jpg','./img/manneken.jpg','./img/montdesarts.jpg','./img/palais.jpg','./img/parc.jpg','./img/sablon.jpg','./img/stecat.jpg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });
