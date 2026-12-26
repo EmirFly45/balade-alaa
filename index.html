@@ -172,6 +172,8 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 .gogrid{display:grid;gap:6px;margin:10px 0}.gogrid label{margin-top:6px}.sbox{position:relative}.sbrow{display:flex;gap:6px}.sbin{flex:1;min-width:0;font-size:17px;padding:10px;border-radius:10px;border:2px solid #c7ccd6;box-sizing:border-box;width:100%}.sbhere{white-space:nowrap}.sugg{list-style:none;margin:4px 0 0;padding:0;background:#fff;border:2px solid #c7ccd6;border-radius:10px;position:absolute;left:0;right:0;z-index:50;max-height:320px;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.15)}.sugg li button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eef0f4;padding:10px 12px;border-radius:0;color:#111;min-height:0}.sugg li button span{display:block;font-size:13px;color:#555;font-weight:400}.sugg .none{padding:10px 12px;font-size:14px;color:#555}
 .board{display:grid;grid-template-columns:1.5fr 1fr .7fr 1fr;gap:4px;background:#0b1f4d;color:#ffd200;border-radius:10px;padding:8px;font-family:ui-monospace,Menlo,Consolas,monospace;margin-bottom:8px}.board div{display:flex;flex-direction:column;align-items:center}.board span{font-size:11px;color:#c9d3ee}.board b{font-size:17px;white-space:nowrap}.boarddir{margin:0 0 8px}.edin,.edstep input,.edstep select,.edstep textarea{width:100%;box-sizing:border-box;font-size:16px;padding:9px;border:2px solid #c7ccd6;border-radius:10px;font-family:inherit}.edstep{border:2px solid #dfe3ea;border-radius:12px;padding:10px 12px;margin:12px 0;background:#fafbfd}.edstep label{display:block;font-size:14px;font-weight:700;margin:8px 0 3px}.edhead{display:flex;justify-content:space-between;align-items:center}.sm{min-height:34px;padding:4px 10px;margin-left:4px}.edtr{display:grid;grid-template-columns:1fr 1fr;gap:6px}.edtr .wide{grid-column:1/3}
 .gmini{height:240px;border-radius:12px;margin:12px 0 6px;border:2px solid #dfe3ea;z-index:0}.groute{background:#f3f6fd;border-radius:12px;padding:10px 12px;margin:6px 0 12px}.rsum{margin:0 0 6px;font-size:16px}.rdet summary{font-weight:700;cursor:pointer;color:var(--blue);padding:4px 0}.rlist{margin:8px 0 0;padding-left:22px}.rlist li{margin:6px 0;font-size:16px;line-height:1.35}.rlist li span{color:#555;font-size:14px;white-space:nowrap}
+.dolist{background:#fff8e1;border:2px solid #f5c518;border-radius:12px;padding:10px 12px;margin:10px 0}.dolist h3{margin:0 0 6px;font-size:17px}.dolist ol{margin:0;padding-left:24px}.dolist li{margin:10px 0;font-size:17px;line-height:1.4}.dolist li img{display:block;width:100%;border-radius:10px;margin:6px 0 2px}.dolist li small{color:#555;font-size:13px}
+.howto{padding-left:22px;margin:8px 0 12px}.howto li{margin:6px 0;font-size:16px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone_180.png">
@@ -293,10 +295,22 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
   </div>
  </div>
 </section>
+<section id="nowSec" data-tab="visiter" class="band" data-until="2027-01-03">
+ <div class="wrap">
+  <h2>🎄 En ce moment : Plaisirs d'Hiver</h2>
+  <p class="lead">Le marché de Noël de Bruxelles, jusqu'au 3 janvier 2027 : 257 chalets, patinoire, grande roue, manèges et 9 lieux tout proches, à faire à pied. Ouvert de 12 h à 22 h, entrée libre. Source : plaisirsdhiver.be (site officiel de la Ville).</p>
+  <ol class="howto">
+   <li><b>Y aller :</b> train jusqu'à Bruxelles-Central, ou métro jusqu'à Bourse, De Brouckère ou Sainte-Catherine.</li>
+   <li><b>À ne pas manquer :</b> le spectacle son et lumière sur la Grand-Place, de 18 h à 22 h, toutes les 20 minutes.</li>
+   <li><b>Avec la petite :</b> manèges et grande roue près de Sainte-Catherine. Il fait nuit vers 16 h 45 : c'est le meilleur moment pour les lumières.</li>
+  </ol>
+  <div class="acts"><button class="yel" data-tf="noel" data-jump="tourSec" type="button">🎄 Voir les 8 lieux et y aller</button><a class="btn ghost" href="https://map.plaisirsdhiver.be/" target="_blank" rel="noopener">Carte officielle des attractions</a></div>
+ </div>
+</section>
 <section id="tourSec" data-tab="visiter">
  <div class="wrap">
   <h2>À voir à Bruxelles</h2>
-  <p class="lead">Monuments, musées, sorties pour les enfants, parcs, gaufres et chocolat. Touchez « Y aller » : l'app vous guide depuis l'endroit où vous êtes. Adresses et notes Google Maps (déc. 2026).</p>
+  <p class="lead">Monuments, musées, sorties pour les enfants, fresques BD, parcs, gaufres et chocolat. Idées tirées des sites officiels visit.brussels, parcoursbd.brussels et plaisirsdhiver.be. Touchez « Y aller » : l'app vous guide depuis l'endroit où vous êtes. Adresses et notes Google Maps (déc. 2026).</p>
   <div class="chips" id="tchipsT"></div>
   <div class="food" id="tour"></div>
  </div>
@@ -381,6 +395,20 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
   </form>
  </div>
 </section>
+<section data-tab="visiter">
+ <div class="wrap">
+  <h2>Bons plans (sites officiels)</h2>
+  <p class="lead">Conseils de visit.brussels, l'office du tourisme de Bruxelles, et des musées eux-mêmes.</p>
+  <div class="infos">
+   <div class="info"><h3>⛪ Églises gratuites</h3><p>La cathédrale Saints-Michel-et-Gudule, Notre-Dame du Sablon et la basilique de Koekelberg se visitent gratuitement. Seuls les « extras » sont payants (panorama, trésor, crypte).</p></div>
+   <div class="info"><h3>💬 Balade BD</h3><p>Plus de 80 fresques de BD sur les murs de Bruxelles. Dans le centre, comptez 3 heures et 5 km à pied, avec Tintin, les Schtroumpfs et Gaston. Filtre « BD 💬 » ci-dessus, puis « ＋ Ajouter au parcours » : l'app les met dans le bon ordre.</p></div>
+   <div class="info"><h3>⚛️ Atomium</h3><p>Les enfants de moins de 1,15 m entrent gratuitement.</p></div>
+   <div class="info"><h3>🎟️ Brussels Card</h3><p>Une carte de 24, 48 ou 72 heures qui donne l'entrée gratuite dans plus de 40 musées. Rentable seulement si vous visitez au moins 2 ou 3 musées par jour.</p></div>
+   <div class="info"><h3>🖼️ Musées gratuits</h3><p>Beaucoup de musées sont gratuits le 1er mercredi du mois, à partir de 13 h (par exemple les Musées royaux des Beaux-Arts). Attention : le 1er janvier, la plupart des musées sont fermés.</p></div>
+   <div class="info"><h3>🙋 Visite avec un Bruxellois</h3><p>Les « Greeters » de Bruxelles sont des bénévoles qui font découvrir leur ville gratuitement. Il faut réserver plusieurs jours à l'avance sur leur site.</p></div>
+  </div>
+ </div>
+</section>
 <section class="band">
  <div class="wrap">
   <h2>Mes visites</h2>
@@ -399,6 +427,11 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
    <div class="info"><h3>TEC</h3><p>Bus en Wallonie, utile autour de Nivelles et pour aller de la gare chez Amir.</p></div>
    <div class="info"><h3>De Lijn</h3><p>Bus et trams en Flandre, par exemple pour Bruges, Gand ou Anvers.</p></div>
    <div class="info"><h3>Google Maps ou Citymapper</h3><p>Le trajet complet, avec tous les transports, depuis votre position. C'est ce qu'ouvre le bouton « Me guider depuis ma position ».</p></div>
+   <div class="info"><h3>Brussels Card (gratuite)</h3><p>L'appli officielle de visit.brussels : plan de la ville, musées, horaires. Utile même sans acheter la carte.</p></div>
+   <div class="info"><h3>App Patrimoine</h3><p>Dans les musées (BELvue, Train World…) : explications et jeux de piste pour les enfants.</p></div>
+   <div class="info"><h3>izi.TRAVEL</h3><p>Audioguides gratuits en français : balades dans le centre historique, musées, jardins.</p></div>
+   <div class="info"><h3>Behind Brussels</h3><p>Réalité augmentée sur la Grand-Place : on pointe le téléphone sur une façade et l'histoire s'affiche.</p></div>
+   <div class="info"><h3>be walking be.brussels</h3><p>Les chemins piétons de Bruxelles, avec les toilettes publiques et les fontaines d'eau potable : pratique avec un enfant.</p></div>
    <div class="info"><h3>SNCF Connect</h3><p>Pour la France : trains, dont le TGV et l'Eurostar depuis Bruxelles-Midi.</p></div>
    <div class="info"><h3>NS et 9292</h3><p>Pour les Pays-Bas : NS pour les trains, 9292 pour tous les transports (train, tram, bus, métro).</p></div>
   </div>
@@ -461,6 +494,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
   <span class="kind" id="gKind"></span>
   <h2 id="gTitle"></h2>
   <p class="say" id="gSay"></p>
+  <div class="dolist" id="gDo" hidden></div>
   <p class="tip" id="gTip"></p>
   <div id="gMini" class="gmini" hidden></div>
   <div id="gRoute" class="groute" hidden></div>
@@ -573,7 +607,7 @@ const ZONES=[
 ];
 
 const PH={
-ticket:["Le distributeur de billets SNCB (bleu, « Tickets »)","Bert76","CC BY-SA 4.0","Guillemins_ticket_machine.jpg"],
+ticket:["Le distributeur de billets SNCB (bleu, « Tickets »)","Bert76","CC BY-SA 4.0","Guillemins_ticket_machine.jpg"],zavhall:["Gare de l'aéroport, niveau -1 : les portiques","Japplemedia","CC BY-SA 4.0","Station_Brussels_Airport-Zaventem_Uitgang.jpg"],zavescal:["Gare de l'aéroport : escalators vers les quais, avec le numéro de voie","Japplemedia","CC BY-SA 4.0","Station_Brussels_Airport-Zaventem_Perron.jpg"],zavquai:["Gare de l'aéroport : le quai et l'écran du prochain train","Nenea hartia","CC BY-SA 4.0","Brussels_Airport_train_station_01.jpg"],
 tableau:["Le tableau des départs : Heure, Destination, Train, Voie","Aktron","CC BY-SA 4.0","Brusel,_Gare_du_Midi,_odjezdová_tabule.jpg"],
 grandplace:["La Grand-Place","Francisco Conde Sánchez","CC BY-SA 3.0","Grand_Place_Bruselas_2.jpg"],
 galeries:["Galeries royales Saint-Hubert","KoS","CC BY-SA 3.0","Galeries_royales_Saint-Hubert_Bruxelles.JPG"],
@@ -815,12 +849,13 @@ function show(i){const z=zById(G.z),st=z.steps;G.i=Math.max(0,Math.min(i,st.leng
  const k=g('gKind');k.textContent=KIND[s.k];k.className='kind k-'+s.k;
  const pk=s.img&&PH[s.img]?s.img:SIMG[s.t];g('gFig').hidden=!pk;if(pk){g('gImg').src='img/'+pk+'.jpg';g('gImg').alt=PH[pk][0];g('gCap').textContent=PH[pk][0]}
  g('gTitle').textContent=s.t;g('gSay').textContent=s.s;
+ const dl=(s.l||[]).map(v=>Array.isArray(v)?v:[v,'']);g('gDo').hidden=!dl.length;g('gDo').innerHTML=dl.length?'<h3>À faire, dans l\'ordre</h3><ol>'+dl.map(([t,im])=>`<li><span>${esc(t)}</span>${im&&PH[im]?`<img src="img/${im}.jpg" alt="${esc(PH[im][0])}" loading="lazy"><small>${esc(PH[im][0])}</small>`:''}</li>`).join('')+'</ol>':'';
  g('gTip').innerHTML=(s.tr?trBoard(s.tr):'')+esc(s.tip||'');g('gTip').style.display=s.tip||s.tr?'':'none';
  const fresh=lastLL&&Date.now()-lastAt<600000;
  g('gMap').innerHTML=`<span class="gmaps"><a class="btn" id="gGo" data-dest="${esc(dest)}" data-mode="${mode}" href="${fresh?dir(lastLL.join(','),dest,mode):here(dest,mode)}" target="_blank" rel="noopener">Me guider depuis ma position</a><button class="ghost" data-loc="guide" type="button">📍 Me localiser</button><button class="ghost" data-sendpos type="button">📤 Ma position à Amir</button><a class="btn ghost" href="${s.map}" target="_blank" rel="noopener">Voir l'étape sur la carte</a></span><p class="locmsg" id="gLocMsg" hidden></p>`;
  g('gList').innerHTML=st.map((x,j)=>(z.nG>1&&x.g!=null&&(j===0||st[j-1].g!==x.g)?`<li class="ghead">${x.g>=0&&x.g<z.nG?`Choix ${x.g+1} : `:''}${esc(x.gn)}</li>`:'')+`<li class="${j===G.i?'cur':''}"><button data-step="${j}">${x.k==='home'?esc(retStep(x).t):x.t}</button></li>`).join('');
  g('gPrev').disabled=G.i===0;g('gNext').textContent=G.i===st.length-1?'Terminer':'Étape suivante';
- speak(`Étape ${G.i+1}. ${s.t}. ${s.s} ${s.tip||''}`);
+ speak(`Étape ${G.i+1}. ${s.t}. ${s.s} ${(s.l||[]).map((v,j)=>(j+1)+'. '+(Array.isArray(v)?v[0]:v)).join(' ')} ${s.tip||''}`);
  try{localStorage.setItem('bxl-guide',JSON.stringify(G))}catch(e){}
  snap();
  g('guide').scrollTop=0;stepVisual(st,G.i);}
@@ -880,7 +915,7 @@ function sendPos(){const wa=(CONFIG.whatsapp||CONFIG.phone||'').replace(/[^0-9]/
  navigator.geolocation.getCurrentPosition(p=>{lastLL=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];lastAt=Date.now();go(lastLL)},
   ()=>toast("Position introuvable : autorisez la localisation dans le téléphone, ou appelez Amir."),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sendpos],[data-air]');if(!b)return;if(b.dataset.air){openGuide('air:'+b.dataset.air,0)}else sendPos()});
-const TC={monu:{l:"Monument",e:"🏛",k:"visit",h:[0.25,0.5],tip:""},musee:{l:"Musée",e:"🖼",k:"visit",h:[1.5,2],tip:"Le 1er janvier, la plupart des musées sont fermés. Vérifiez les horaires avant d'y aller."},fun:{l:"Pour les enfants",e:"🧒",k:"visit",h:[1.5,2],tip:"Le 1er janvier, beaucoup de lieux sont fermés. Vérifiez les horaires avant d'y aller."},parc:{l:"Parc",e:"🌳",k:"visit",h:[0.5,1],tip:""},gaufre:{l:"Gaufres",e:"🧇",k:"sweet",h:[0.3,0.5],tip:"Gaufre de Liège : sucrée, à manger en marchant. Gaufre de Bruxelles : légère, avec garniture, plutôt assis."},choco:{l:"Chocolat",e:"🍫",k:"sweet",h:[0.25,0.5],tip:"Le 1er janvier, beaucoup de boutiques sont fermées. Le 2 janvier, c'est ouvert."}};
+const TC={noel:{l:"Plaisirs d'Hiver",e:"🎄",k:"visit",h:[0.3,0.75],tip:"Plaisirs d'Hiver : 12 h – 22 h, entrée libre, jusqu'au 3 janvier. Il y a beaucoup de monde le soir : tenez bien la main de votre fille. Le 1er janvier, vérifiez les horaires sur plaisirsdhiver.be."},bd:{l:"Fresque BD",e:"💬",k:"visit",h:[0.1,0.2],tip:"Parcours BD de la Ville de Bruxelles : la fresque couvre tout un mur, levez la tête."},monu:{l:"Monument",e:"🏛",k:"visit",h:[0.25,0.5],tip:""},musee:{l:"Musée",e:"🖼",k:"visit",h:[1.5,2],tip:"Le 1er janvier, la plupart des musées sont fermés. Vérifiez les horaires avant d'y aller."},fun:{l:"Pour les enfants",e:"🧒",k:"visit",h:[1.5,2],tip:"Le 1er janvier, beaucoup de lieux sont fermés. Vérifiez les horaires avant d'y aller."},parc:{l:"Parc",e:"🌳",k:"visit",h:[0.5,1],tip:""},gaufre:{l:"Gaufres",e:"🧇",k:"sweet",h:[0.3,0.5],tip:"Gaufre de Liège : sucrée, à manger en marchant. Gaufre de Bruxelles : légère, avec garniture, plutôt assis."},choco:{l:"Chocolat",e:"🍫",k:"sweet",h:[0.25,0.5],tip:"Le 1er janvier, beaucoup de boutiques sont fermées. Le 2 janvier, c'est ouvert."}};
 const TOUR=[
 {c:"monu",n:"Grand-Place",a:"Grand-Place, 1000 Bruxelles",ll:[50.84679,4.35244],r:"4,7",note:"La plus belle place de Bruxelles, entourée de maisons dorées. Très belle le soir avec les lumières."},
 {c:"monu",n:"Manneken-Pis",a:"Rue de l'Étuve 46, 1000 Bruxelles",ll:[50.84499,4.34999],r:"4,0",note:"La petite statue la plus célèbre de Belgique, souvent habillée d'un costume."},
@@ -927,10 +962,30 @@ const TOUR=[
 {c:"choco",n:"Planète Chocolat",a:"Rue du Lombard 24, 1000 Bruxelles",ll:[50.8459,4.35041],r:"4,7",note:"Chocolatier artisan, avec démonstrations certains jours."},
 {c:"choco",n:"Laurent Gerbaud",a:"Rue Ravenstein 2D, 1000 Bruxelles",ll:[50.844,4.35868],r:"4,6",note:"Chocolats artisanaux et chocolat chaud, près du Mont des Arts."},
 {c:"choco",n:"Passion Chocolat",a:"Rue du Marché aux Herbes 81, 1000 Bruxelles",ll:[50.84693,4.35379],r:"4,9",note:"Petite boutique très bien notée près de la Grand-Place."},
-{c:"choco",n:"Belgian Chocolate Workshop (atelier)",a:"Rue des Foulons 30, 1000 Bruxelles",ll:[50.84288,4.34179],r:"4,9",note:"Atelier où l'on fabrique ses propres chocolats. Réservation."}];
-let tz="all";const TF=[["all","Tout"],["monu","Monuments"],["musee","Musées"],["fun","Enfants"],["parc","Parcs"],["gaufre","Gaufres 🧇"],["choco","Chocolat 🍫"]];
+{c:"choco",n:"Belgian Chocolate Workshop (atelier)",a:"Rue des Foulons 30, 1000 Bruxelles",ll:[50.84288,4.34179],r:"4,9",note:"Atelier où l'on fabrique ses propres chocolats. Réservation."},
+{c:"noel",n:"Grand-Place : sapin et spectacle son et lumière",a:"Grand-Place, 1000 Bruxelles",ll:[50.84679,4.35244],until:"2027-01-03",note:"Grand sapin de Noël. Le spectacle son et lumière sur les façades passe de 18 h à 22 h, toutes les 20 minutes : venez à la nuit tombée."},
+{c:"noel",n:"Marché de Noël : Sainte-Catherine et Marché aux Poissons",a:"Place Sainte-Catherine, 1000 Bruxelles",ll:[50.85105,4.34795],until:"2027-01-03",note:"Le plus grand coin du marché : chalets, gaufres, chocolat chaud, manèges pour les enfants, au bord des anciens bassins du port."},
+{c:"noel",n:"Place de la Bourse",a:"Place de la Bourse, 1000 Bruxelles",ll:[50.84825,4.34995],until:"2027-01-03",note:"Chalets et animations devant l'ancienne Bourse, entre la Grand-Place et Sainte-Catherine."},
+{c:"noel",n:"Place de la Monnaie",a:"Place de la Monnaie, 1000 Bruxelles",ll:[50.84958,4.35344],until:"2027-01-03",note:"Chalets et animations devant l'opéra de la Monnaie, au début de la rue Neuve."},
+{c:"noel",n:"Place De Brouckère",a:"Place De Brouckère, 1000 Bruxelles",ll:[50.85107,4.35251],until:"2027-01-03",note:"Lumières et chalets sur la grande place du centre (métro De Brouckère)."},
+{c:"noel",n:"Tour Noire",a:"Place Sainte-Catherine, 1000 Bruxelles",ll:[50.85041,4.34982],until:"2027-01-03",note:"Un morceau de l'ancienne muraille de Bruxelles (12e siècle), décoré pour l'occasion, à deux pas de Sainte-Catherine."},
+{c:"noel",n:"Village du Mont des Arts",a:"Mont des Arts, 1000 Bruxelles",ll:[50.84406,4.35686],until:"2027-01-03",note:"Petit village d'hiver dans les jardins du Mont des Arts, avec une très belle vue sur la ville le soir."},
+{c:"noel",n:"Place Poelaert",a:"Place Poelaert, 1000 Bruxelles",ll:[50.83706,4.35157],until:"2027-01-03",note:"Devant le Palais de Justice, avec la vue sur les Marolles. Montée possible depuis les Marolles par l'ascenseur gratuit."},
+{c:"bd",n:"Tintin (fresque BD)",a:"Rue de l'Étuve 37, 1000 Bruxelles",ll:[50.84535,4.35026],note:"Tintin, Milou et le capitaine Haddock descendent un escalier de secours. Sur le chemin de Manneken-Pis."},
+{c:"bd",n:"Les Schtroumpfs (fresque BD)",a:"Carrefour de l'Europe, 1000 Bruxelles",ll:[50.84555,4.35599],note:"Les petits bonshommes bleus, près de la Gare Centrale. Les enfants adorent."},
+{c:"bd",n:"Gaston Lagaffe (fresque BD)",a:"Rue de l'Écuyer 15, 1000 Bruxelles",ll:[50.84926,4.35341],note:"Gaston, le gaffeur le plus célèbre de la BD, près des Galeries royales."},
+{c:"bd",n:"Olivier Rameau (fresque BD)",a:"Rue du Chêne 9, 1000 Bruxelles",ll:[50.84463,4.35011],note:"Fresque pleine de rêve et de couleurs, à côté de Manneken-Pis."},
+{c:"bd",n:"Broussaille (fresque BD)",a:"Rue du Marché au Charbon 39, 1000 Bruxelles",ll:[50.84656,4.3493],note:"Une des plus anciennes fresques du parcours (1991), à deux minutes de la Grand-Place."},
+{c:"bd",n:"Victor Sackville (fresque BD)",a:"Rue du Marché au Charbon 60, 1000 Bruxelles",ll:[50.84618,4.34885],note:"Un espion des années 1910 dans une scène de rue, dans la même rue que Broussaille."},
+{c:"bd",n:"Le passage (fresque BD)",a:"Rue du Marché au Charbon 19, 1000 Bruxelles",ll:[50.84651,4.35032],note:"Une fresque en trompe-l'œil où les personnages semblent sortir du mur."},
+{c:"bd",n:"Ric Hochet (fresque BD)",a:"Rue de Bon Secours 9, 1000 Bruxelles",ll:[50.84591,4.34787],note:"Le détective Ric Hochet, avec un clin d'œil caché : cherchez les détails."},
+{c:"bd",n:"Yoko Tsuno (fresque BD)",a:"Rue Terre-Neuve 25, 1000 Bruxelles",ll:[50.84262,4.34729],note:"L'héroïne de science-fiction Yoko Tsuno, sur le chemin vers la gare du Midi."},
+{c:"bd",n:"Le jeune Albert (fresque BD)",a:"Rue des Alexiens 49, 1000 Bruxelles",ll:[50.84289,4.35056],note:"Un gamin des rues de Bruxelles, vers le quartier des Marolles."},
+{c:"bd",n:"Les crocodiles (fresque BD)",a:"Rue du Canon, 1000 Bruxelles",ll:[50.85285,4.35857],note:"Fresque amusante au nord de la rue Neuve."},
+{c:"bd",n:"La Vache (fresque BD)",a:"Rue du Damier 23, 1000 Bruxelles",ll:[50.85305,4.35821],note:"Une vache géante et drôle, près de la rue Neuve."}];
+let tz="all";const tourOn=o=>!o.until||new Date()<=new Date(o.until+"T23:59");const TF=[["all","Tout"],...(new Date()<=new Date("2027-01-03T23:59")?[["noel","Noël 🎄"]]:[]),["bd","BD 💬"],["monu","Monuments"],["musee","Musées"],["fun","Enfants"],["parc","Parcs"],["gaufre","Gaufres 🧇"],["choco","Chocolat 🍫"]];
 function drawTour(){if(!g('tour'))return;g('tchipsT').innerHTML=TF.map(([k,l])=>`<button class="chip" data-tf="${k}" aria-pressed="${tz===k}" type="button">${l}</button>`).join('');
- g('tour').innerHTML=TOUR.map((o,i)=>({...o,i})).filter(o=>tz==="all"||o.c===tz).map(o=>`<div class="resto"><b>${TC[o.c].e} ${esc(o.n)}</b><span class="meta">${TC[o.c].l}${o.r?` · ★ ${o.r}`:''}</span><span>${esc(o.a)}</span><span class="meta">${esc(o.note)}</span><div class="acts"><button class="yel" data-goto="i:t${o.i}" type="button">🧭 Y aller</button><button class="ghost" data-pick="t${o.i}" aria-pressed="false" type="button">＋ Ajouter au parcours</button></div></div>`).join('');markPicks()}
+ g('tour').innerHTML=TOUR.map((o,i)=>({...o,i})).filter(o=>tourOn(o)&&(tz==="all"||o.c===tz)).map(o=>`<div class="resto"><b>${TC[o.c].e} ${esc(o.n)}</b><span class="meta">${TC[o.c].l}${o.r?` · ★ ${o.r}`:''}</span><span>${esc(o.a)}</span><span class="meta">${esc(o.note)}</span><div class="acts"><button class="yel" data-goto="i:t${o.i}" type="button">🧭 Y aller</button><button class="ghost" data-pick="t${o.i}" aria-pressed="false" type="button">＋ Ajouter au parcours</button></div></div>`).join('');markPicks()}
 function placeGroups(){return[
  ["Gares et aéroports",[["p:zav","Brussels Airport (Zaventem)","Brussels Airport, Zaventem",[50.8981,4.4837],"✈️"],["p:crl","Aéroport de Charleroi","Brussels South Charleroi Airport",[50.4592,4.4538],"✈️"],...STARTS.filter(s=>s[3]&&!["here","gps","custom"].includes(s[0])).map(s=>["st:"+s[0],s[1],s[3],s[2],"🚉"]),["p:home","Chez Amir (Nivelles)",CONFIG.home,[50.5984,4.3417],"🏠"]]],
  ["Quartiers",ZONES.map(z=>{const it=item(z.id);return["i:"+z.id,it.name,it.beg,it.pt,"🗺️"]})],
@@ -983,7 +1038,7 @@ document.addEventListener('sbpick',e=>{const id=e.detail.id;if(id==='goFrom'||id
   try{localStorage.setItem('bxl-startc',JSON.stringify(c));localStorage.setItem('bxl-start2','custom')}catch(x){}
   g('startSel').innerHTML=STARTS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');g('startSel').value="custom";drawTrip();toast('Départ : '+p.n+'. Parcours recalculé.')}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tf],[data-goto],#goBtn,#goSwap');if(!b)return;
- if(b.dataset.tf){tz=b.dataset.tf;drawTour();return}
+ if(b.dataset.tf){tz=b.dataset.tf;drawTour();if(b.dataset.jump)g(b.dataset.jump).scrollIntoView({behavior:'smooth'});return}
  if(b.dataset.goto){openGuide('go:here>'+b.dataset.goto,0);return}
  if(b.id==='goSwap'){const a=SB.goFrom||{},z=SB.goTo||{},av=g('goFrom').querySelector('.sbin').value,zv=g('goTo').querySelector('.sbin').value;
   if(a.k==='here'){sbSet('goFrom',z.k||null,zv);g('goTo').querySelector('.sbin').value='';SB.goTo={}}else{sbSet('goFrom',z.k||null,zv);sbSet('goTo',a.k||null,av)}goUpd();return}
@@ -992,14 +1047,36 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tf],[data-
  openGuide('go:'+a+'>'+z,0)});
 setTimeout(()=>{try{drawTour();sbSet('goFrom','here','📍 Ma position');goUpd()}catch(x){console.error(x)}},0);
 const AT_TPL={id:"tpl-zav-midi-nl",n:"✈️ Zaventem → Gare du Midi → Pays-Bas",s:[
- {k:"walk",t:"Aller à la gare de l'aéroport (niveau -1)",d:{n:"Gare de Brussels Airport",a:"Gare de Brussels Airport-Zaventem",ll:[50.89646,4.48208]},s:"Après les bagages, suivez les panneaux « Trains ». La gare est juste sous l'aéroport, au niveau -1. Comptez 5 à 10 minutes. Avec la poussette, prenez les ascenseurs."},
- {k:"info",t:"Acheter le billet pour Bruxelles-Midi",img:"ticket",s:"Au distributeur bleu SNCB « Tickets » (photo) ou dans l'appli SNCB, choisissez Bruxelles-Midi. Le prix comprend un supplément aéroport. Les enfants de moins de 12 ans voyagent gratuitement avec un adulte. Le billet de l'appli s'affiche sur le téléphone : montrez-le au contrôleur."},
- {k:"train",t:"Train direct vers Bruxelles-Midi",d:{n:"Gare de Bruxelles-Midi",a:"Gare de Bruxelles-Midi",ll:[50.83649,4.3379]},tr:{no:"IC 2334",dep:"11:13",voie:"3",arr:"11:36",dir:"Courtrai"},s:"Aujourd'hui (samedi 26 décembre), il y a 4 trains directs par heure, sans changement : à h13 (direction Courtrai), h24 (Knokke), h30 (Mons) et h42 (Tournai). Le trajet dure 22 à 28 minutes. Le tableau montre un exemple : prenez le prochain. Regardez l'écran du quai : la voie peut changer. Le train passe par Bruxelles-Nord et Bruxelles-Central : descendez à Bruxelles-Midi (Brussel-Zuid)."},
- {k:"place",t:"Arrivée à la gare du Midi",img:"tableau",d:{n:"Gare de Bruxelles-Midi",a:"Gare de Bruxelles-Midi",ll:[50.83649,4.3379]},s:"Vous êtes à la gare du Midi. Touchez « 📤 Ma position à Amir » pour me prévenir. Toilettes, cafés et guichets sont dans le grand hall. Ensuite, cherchez le grand tableau des départs (photo) : trouvez l'heure de votre train et la destination (Amsterdam), puis lisez la voie dans la colonne de droite. Montez sur ce quai."},
- {k:"train",t:"Train vers les Pays-Bas",tr:{no:"EUR 9329",dep:"12:22",voie:"4",arr:"14:20",dir:"Amsterdam CS"},s:"Exemple pour Amsterdam : Eurostar direct, environ 2 heures, départs aujourd'hui à 10:53, 12:22, 13:53, 15:53, 17:53 et 20:53. Le billet Eurostar a une place réservée : vérifiez sur votre billet le numéro du train, la voiture et la place. Autre possibilité, moins chère : l'Eurocity Direct (environ 2 h 20, un changement), à 10:57, 13:57, 17:57 et 21:57. Arrivez sur le quai au moins 20 minutes avant."}]};
+ {k:"walk",t:"Aller à la gare de l'aéroport",d:{n:"Gare de Brussels Airport",a:"Gare de Brussels Airport-Zaventem",ll:[50.89646,4.48208]},s:"La gare est sous l'aéroport, au niveau -1. Comptez 5 à 10 minutes à pied.",l:[
+  "Après les bagages, passez la porte de sortie : vous êtes dans le hall des arrivées.",
+  "Levez la tête et suivez les panneaux avec un petit train et le mot « Train » ou « Trains ».",
+  "Prenez l'escalator ou l'ascenseur vers le bas, jusqu'au niveau -1. Avec la poussette, prenez l'ascenseur.",
+  ["Vous arrivez dans le hall de la gare : des portiques au milieu, des distributeurs bleus SNCB sur les côtés. Ne passez pas encore les portiques : il faut d'abord le billet.","zavhall"]]},
+ {k:"info",t:"Acheter le billet pour Bruxelles-Midi",s:"Achetez le billet au distributeur bleu SNCB ou dans l'appli SNCB, avant de passer les portiques.",l:[
+  ["Au distributeur bleu « Tickets », touchez l'écran et choisissez le français.","ticket"],
+  "Destination : tapez « Bruxelles-Midi » (en néerlandais : « Brussel-Zuid »).",
+  "Choisissez : 2e classe, aller simple, le nombre d'adultes. Les enfants de moins de 12 ans voyagent gratuitement avec un adulte.",
+  "Payez avec la carte bancaire. Le prix comprend un supplément aéroport : c'est normal.",
+  "Gardez bien le billet : son code QR ouvre les portiques. Avec l'appli SNCB, le billet est sur le téléphone : même chose."]},
+ {k:"train",t:"Train direct vers Bruxelles-Midi",d:{n:"Gare de Bruxelles-Midi",a:"Gare de Bruxelles-Midi",ll:[50.83649,4.3379]},tr:{no:"IC 2334",dep:"11:13",voie:"3",arr:"11:36",dir:"Courtrai"},s:"Aujourd'hui (samedi 26 décembre), 4 trains directs par heure, sans changement : à h13 (direction Courtrai), h24 (Knokke), h30 (Mons) et h42 (Tournai). Le trajet dure 22 à 28 minutes. Le tableau montre un exemple : prenez le prochain.",l:[
+  "Passez les portiques : présentez le code QR du billet au lecteur.",
+  "Sur l'écran des départs, cherchez le prochain train qui passe par « Brussel-Zuid / Bruxelles-Midi ». Notez le numéro de la voie.",
+  ["Descendez par les escalators qui portent ce numéro de voie : c'est indiqué sur les panneaux bleus.","zavescal"],
+  ["Sur le quai, l'écran affiche l'heure et la destination du prochain train. Vérifiez qu'il passe par Bruxelles-Midi, puis montez.","zavquai"],
+  "Le train s'arrête à Bruxelles-Nord, puis Bruxelles-Central, puis Bruxelles-Midi. Descendez au 3e arrêt, Bruxelles-Midi : l'annonce dit souvent « Brussel-Zuid »."]},
+ {k:"place",t:"Arrivée à la gare du Midi",d:{n:"Gare de Bruxelles-Midi",a:"Gare de Bruxelles-Midi",ll:[50.83649,4.3379]},s:"Vous êtes à la gare du Midi. Touchez « 📤 Ma position à Amir » pour me prévenir.",l:[
+  "Descendez du train et suivez les panneaux « Sortie / Uitgang » vers le grand hall, en bas.",
+  "Toilettes, cafés et guichets sont dans le grand hall.",
+  ["Cherchez le grand tableau des départs : trouvez l'heure de votre train et la destination (Amsterdam). La voie est dans la colonne de droite.","tableau"],
+  "Montez sur ce quai au moins 15 minutes avant le départ. Le train pour Amsterdam part d'un quai normal : pas de contrôle des passeports."]},
+ {k:"train",t:"Train vers les Pays-Bas",tr:{no:"EUR 9329",dep:"12:22",voie:"4",arr:"14:20",dir:"Amsterdam CS"},s:"Exemple pour Amsterdam : Eurostar direct, environ 2 heures. Départs aujourd'hui à 10:53, 12:22, 13:53, 15:53, 17:53 et 20:53. Moins cher : l'Eurocity Direct (environ 2 h 20, un changement) à 10:57, 13:57, 17:57 et 21:57.",l:[
+  "Sur votre billet, regardez le numéro du train, la voiture (« coach ») et la place.",
+  "Sur le quai, les écrans montrent où s'arrête chaque voiture : attendez devant la bonne zone.",
+  "Montez dans votre voiture et rangez les valises dans les porte-bagages.",
+  "Le train s'arrête à Anvers, Rotterdam et Schiphol, puis Amsterdam Centraal : c'est le terminus, tout le monde descend."]}]};
 /* ---------- trajets préparés par Amir (lien) ---------- */
 const ATK={walk:["🚶 À pied","walk"],train:["🚆 Train","train"],metro:["🚇 Métro / tram","metro"],bus:["🚌 Bus","bus"],place:["📍 Lieu","visit"],info:["ℹ️ Info","info"]};
-const ATIMG={"":"Aucune photo",ticket:"Distributeur de billets SNCB",tableau:"Tableau des départs (gare du Midi)",grandplace:"Grand-Place",galeries:"Galeries royales",manneken:"Manneken-Pis",atomium:"Atomium",montdesarts:"Mont des Arts",palais:"Palais royal",parc:"Parc de Bruxelles",sablon:"Sablon",stecat:"Sainte-Catherine",cinquantenaire:"Cinquantenaire"};
+const ATIMG={"":"Aucune photo",zavhall:"Gare de l'aéroport : portiques",zavescal:"Gare de l'aéroport : escalators vers les quais",zavquai:"Gare de l'aéroport : quai",ticket:"Distributeur de billets SNCB",tableau:"Tableau des départs (gare du Midi)",grandplace:"Grand-Place",galeries:"Galeries royales",manneken:"Manneken-Pis",atomium:"Atomium",montdesarts:"Mont des Arts",palais:"Palais royal",parc:"Parc de Bruxelles",sablon:"Sablon",stecat:"Sainte-Catherine",cinquantenaire:"Cinquantenaire"};
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
 let ATS=[];try{ATS=JSON.parse(localStorage.getItem('bxl-amirtrips')||'[]')}catch(e){}
@@ -1012,7 +1089,8 @@ function atFromFile(list,first){let added=[];(list||[]).forEach(t=>{if(!t||!t.id
  else if(added.length){try{setTab('parcours')}catch(e){}toast("Nouveau trajet d'Amir : "+added[0].n+" (onglet Parcours)")}}
 const atSave=()=>{try{localStorage.setItem('bxl-amirtrips',JSON.stringify(ATS))}catch(e){}};
 function atSteps(tr){let prev=null;return tr.s.map(x=>{const mode=x.k==="walk"||x.k==="place"?"walking":"transit";
- const st={ll:x.d&&x.d.ll||(prev&&prev.ll)||null,from:x.d&&prev&&prev.ll&&x.k!=="place"&&x.k!=="info"?prev.ll:null,k:(ATK[x.k]||ATK.info)[1],t:x.t||(x.d?x.d.n:"Étape"),s:x.s||"",tip:"",img:x.img||"",tr:x.tr||null,
+ let sx=x.s||"",lx=Array.isArray(x.l)?x.l:null;if(!lx&&sx.includes("\n")){const ln=sx.split(/\n+/).map(v=>v.replace(/^\s*[-•*\d.)]+\s*/,"").trim()).filter(Boolean);sx=ln.shift()||"";lx=ln}
+ const st={l:lx,ll:x.d&&x.d.ll||(prev&&prev.ll)||null,from:x.d&&prev&&prev.ll&&x.k!=="place"&&x.k!=="info"?prev.ll:null,k:(ATK[x.k]||ATK.info)[1],t:x.t||(x.d?x.d.n:"Étape"),s:sx,tip:"",img:x.img||"",tr:x.tr||null,
   map:x.d?(prev&&x.k!=="place"&&x.k!=="info"?dir(prev.a,x.d.a,mode):here(x.d.a,mode)):find(prev?prev.a:"Bruxelles")};if(x.d)prev=x.d;return st})}
 function trBoard(t){return `<div class="board"><div><span>Train</span><b>${esc(t.no||'')}</b></div><div><span>Départ</span><b>${esc(t.dep||'')}</b></div><div><span>Voie</span><b>${esc(t.voie||'?')}</b></div><div><span>Arrivée</span><b>${esc(t.arr||'')}</b></div></div>${t.dir?`<p class="boarddir">Direction affichée : <b>${esc(t.dir)}</b></p>`:''}`}
 function drawAT(){const el=g('atList');if(!el)return;g('atSec').hidden=!ATS.length;
@@ -1032,7 +1110,7 @@ function drawED(){const el=g('edSteps');if(!el)return;g('edTitle').value=ED.n||'
  <label>Type</label><select data-ed="${i}:k">${Object.entries(ATK).map(([k,v])=>`<option value="${k}"${x.k===k?' selected':''}>${v[0]}</option>`).join('')}</select>
  <label>Titre de l'étape</label><input data-ed="${i}:t" value="${esc(x.t||'')}" placeholder="Ex. : Prendre le train vers Bruxelles-Midi">
  <label>Aller à (lieu ou adresse, facultatif)</label><div class="sbox" id="ed-d-${i}"><div class="sbrow"><input type="search" class="sbin" placeholder="Tapez un lieu ou une adresse" autocomplete="off" value="${esc(x.d?x.d.n:'')}"></div><ul class="sugg" hidden></ul></div>
- <label>Explications pour Alaa</label><textarea data-ed="${i}:s" rows="3" placeholder="Ce qu'il doit faire, où regarder…">${esc(x.s||'')}</textarea>
+ <label>Explications pour Alaa</label><textarea data-ed="${i}:s" rows="3" placeholder="Une phrase par ligne : la 1re résume, les suivantes deviennent la liste « À faire » numérotée.">${esc(x.s||'')}</textarea>
  ${TRANS(x.k)?`<div class="edtr"><div><label>N° (ex. IC 2333)</label><input data-ed="${i}:tr.no" value="${esc(x.tr&&x.tr.no||'')}"></div><div><label>Départ</label><input data-ed="${i}:tr.dep" value="${esc(x.tr&&x.tr.dep||'')}" placeholder="10:13"></div><div><label>Voie</label><input data-ed="${i}:tr.voie" value="${esc(x.tr&&x.tr.voie||'')}"></div><div><label>Arrivée</label><input data-ed="${i}:tr.arr" value="${esc(x.tr&&x.tr.arr||'')}" placeholder="10:36"></div><div class="wide"><label>Direction affichée</label><input data-ed="${i}:tr.dir" value="${esc(x.tr&&x.tr.dir||'')}" placeholder="Ostende"></div></div>`:''}
  <label>Photo</label><select data-ed="${i}:img">${Object.entries(ATIMG).map(([k,v])=>`<option value="${k}"${(x.img||'')===k?' selected':''}>${v}</option>`).join('')}</select></div>`).join('')||'<p class="meta">Aucune étape. Touchez « ＋ Ajouter une étape », ou partez du modèle.</p>'}
 function edClean(){return{id:ED.id||String(Date.now()),n:(ED.n||"Trajet d'Amir").trim(),s:ED.s.map(x=>{const o={k:x.k,t:(x.t||'').trim(),s:(x.s||'').trim()};if(x.d)o.d={n:x.d.n,a:x.d.a,ll:x.d.ll||null};if(x.img)o.img=x.img;if(TRANS(x.k)&&x.tr&&Object.values(x.tr).some(Boolean))o.tr=x.tr;return o})}}
@@ -1233,7 +1311,7 @@ lille:{st:[50.63638,3.07053],s:[[50.63689,3.06474],[50.63705,3.06402],[50.64162,
 amsterdam:{st:[52.3789,4.90058],s:[[52.37312,4.89235],[52.37542,4.8811],[52.37494,4.88432],[52.35984,4.88504]],f:[[52.37388,4.88381],[52.36664,4.88999],[52.36488,4.89776],[52.37587,4.90091]]},
 rotterdam:{st:[51.92506,4.46923],s:[[51.91977,4.48626],[51.92039,4.49013],[51.90961,4.48546]],f:[[51.92012,4.47944],[51.91994,4.46704],[51.91305,4.45873]]}};
 var cmap=null;
-function drawPlaces(){const el=g('placeMap');if(!el)return;if(g('tourSec'))g('tourSec').hidden=cityId!=='bxl';if(cmap){try{cmap.remove()}catch(x){}cmap=null}
+function drawPlaces(){const el=g('placeMap');if(!el)return;if(g('tourSec'))g('tourSec').hidden=cityId!=='bxl';if(g('nowSec'))g('nowSec').hidden=cityId!=='bxl'||new Date()>new Date('2027-01-03T23:59');if(cmap){try{cmap.remove()}catch(x){}cmap=null}
  if(typeof L==='undefined'){el.innerHTML='<p class="tmeta" style="padding:12px">La carte a besoin d\'Internet. Elle s\'affichera dès que le réseau revient.</p>';return}
  if(el._leaflet_id){el._leaflet_id=null;el.innerHTML='';el.className=''}
  cmap=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(cmap);
@@ -1244,7 +1322,7 @@ function drawPlaces(){const el=g('placeMap');if(!el)return;if(g('tourSec'))g('to
  if(cityId==='bxl'){
   ZONES.forEach((z,i)=>{const id=z.id,it=item(id);if(it)add(it.pt,i+1,'',`<b>${esc(it.name)}</b>`+btn(id)+go(it.pt))});
   FOOD.forEach((o,i)=>add(FLL[i],'🍽',o.h==='non'?'g':'f',`<b>${esc(o.n)}</b><br>${o.h==='non'?'<i>Pas halal ou non indiqué</i><br>':'<b style="color:#2d7d46">Halal</b><br>'}${esc(o.a)}`+btn('f'+i)+go(FLL[i])));
-  TOUR.forEach((o,i)=>add(o.ll,TC[o.c].e,'t',`<b>${esc(o.n)}</b><br>${TC[o.c].l}`+btn('t'+i)+go(o.ll)));
+  TOUR.forEach((o,i)=>tourOn(o)&&add(o.ll,TC[o.c].e,'t',`<b>${esc(o.n)}</b><br>${TC[o.c].l}`+btn('t'+i)+go(o.ll)));
   SHOPS.forEach((o,i)=>add(o.ll,'🛍','m',`<b>${esc(o.n)}</b><br>${esc(o.c)}`+btn('s'+i)+go(o.ll)));
  }else{const C=CITY[cityId],P=CLL[cityId];if(!P)return;
   add(P.st,'G','s',`<b>${esc(C.station)}</b><br>Arrivée en train`);
@@ -1287,6 +1365,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["20","26 décembre 2026","Inspiré des sites officiels (visit.brussels, parcoursbd.brussels, plaisirsdhiver.be) : « En ce moment : Plaisirs d'Hiver » avec ses 8 lieux, 12 fresques BD du Parcours BD, bons plans officiels, 5 applis de visite en plus. Guidage plus détaillé : chaque étape d'un trajet montre une liste « À faire, dans l'ordre », avec des photos réelles (hall de la gare de l'aéroport, escalators vers les quais, quai, distributeur, tableau des départs). Dans l'éditeur d'Amir : une phrase par ligne devient une action numérotée."],
 ["19","26 décembre 2026","Les trajets préparés par Amir arrivent tout seuls dans l'app d'Alaa (onglet Parcours), sans lien à ouvrir. Lien court de secours : …/balade-alaa/#trajet=nom. Plus de lien trop long coupé par WhatsApp."],
 ["18","26 décembre 2026","Guidage écrit et visuel, pas seulement à la voix : chaque étape montre une carte (départ, arrivée, chemin tracé), la distance et le temps, et pour la marche le chemin écrit rue par rue (« Tournez à gauche dans Avenue Fonsny, 370 m »)."],
 ["17","26 décembre 2026","Le trajet de l'aéroport n'est plus sur la première page. Nouveau : Amir prépare un trajet (étapes, n° de train, heure, voie, photos) avec le lien secret #amir, crée un lien et l'envoie à Alaa par WhatsApp ; le trajet s'ajoute dans l'app d'Alaa, onglet Parcours, « Trajets préparés par Amir ». Le guidage affiche un tableau du train (n°, départ, voie, arrivée). Photos : distributeur de billets SNCB et tableau des départs."],
