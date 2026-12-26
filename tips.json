@@ -1,3 +1,76 @@
 {
-  "tips": []
+ "tips": [],
+ "trajets": [
+  {
+   "id": "amir-zav-nl-2612",
+   "n": "✈️ Zaventem → Gare du Midi → Pays-Bas",
+   "s": [
+    {
+     "k": "walk",
+     "t": "Aller à la gare de l'aéroport (niveau -1)",
+     "d": {
+      "n": "Gare de Brussels Airport",
+      "a": "Gare de Brussels Airport-Zaventem",
+      "ll": [
+       50.89646,
+       4.48208
+      ]
+     },
+     "s": "Après les bagages, suivez les panneaux « Trains ». La gare est juste sous l'aéroport, au niveau -1. Comptez 5 à 10 minutes. Avec la poussette, prenez les ascenseurs."
+    },
+    {
+     "k": "info",
+     "t": "Acheter le billet pour Bruxelles-Midi",
+     "img": "ticket",
+     "s": "Au distributeur bleu SNCB « Tickets » (photo) ou dans l'appli SNCB, choisissez Bruxelles-Midi. Le prix comprend un supplément aéroport. Les enfants de moins de 12 ans voyagent gratuitement avec un adulte. Le billet de l'appli s'affiche sur le téléphone : montrez-le au contrôleur."
+    },
+    {
+     "k": "train",
+     "t": "Train direct vers Bruxelles-Midi",
+     "d": {
+      "n": "Gare de Bruxelles-Midi",
+      "a": "Gare de Bruxelles-Midi",
+      "ll": [
+       50.83649,
+       4.3379
+      ]
+     },
+     "tr": {
+      "no": "IC 2334",
+      "dep": "11:13",
+      "voie": "3",
+      "arr": "11:36",
+      "dir": "Courtrai"
+     },
+     "s": "Aujourd'hui (samedi 26 décembre), il y a 4 trains directs par heure, sans changement : à h13 (direction Courtrai), h24 (Knokke), h30 (Mons) et h42 (Tournai). Le trajet dure 22 à 28 minutes. Le tableau montre un exemple : prenez le prochain. Regardez l'écran du quai : la voie peut changer. Le train passe par Bruxelles-Nord et Bruxelles-Central : descendez à Bruxelles-Midi (Brussel-Zuid)."
+    },
+    {
+     "k": "place",
+     "t": "Arrivée à la gare du Midi",
+     "img": "tableau",
+     "d": {
+      "n": "Gare de Bruxelles-Midi",
+      "a": "Gare de Bruxelles-Midi",
+      "ll": [
+       50.83649,
+       4.3379
+      ]
+     },
+     "s": "Vous êtes à la gare du Midi. Touchez « 📤 Ma position à Amir » pour me prévenir. Toilettes, cafés et guichets sont dans le grand hall. Ensuite, cherchez le grand tableau des départs (photo) : trouvez l'heure de votre train et la destination (Amsterdam), puis lisez la voie dans la colonne de droite. Montez sur ce quai."
+    },
+    {
+     "k": "train",
+     "t": "Train vers les Pays-Bas",
+     "tr": {
+      "no": "EUR 9329",
+      "dep": "12:22",
+      "voie": "4",
+      "arr": "14:20",
+      "dir": "Amsterdam CS"
+     },
+     "s": "Exemple pour Amsterdam : Eurostar direct, environ 2 heures, départs aujourd'hui à 10:53, 12:22, 13:53, 15:53, 17:53 et 20:53. Le billet Eurostar a une place réservée : vérifiez sur votre billet le numéro du train, la voiture et la place. Autre possibilité, moins chère : l'Eurocity Direct (environ 2 h 20, un changement), à 10:57, 13:57, 17:57 et 21:57. Arrivez sur le quai au moins 20 minutes avant."
+    }
+   ]
+  }
+ ]
 }

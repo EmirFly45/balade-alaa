@@ -1003,6 +1003,13 @@ const ATIMG={"":"Aucune photo",ticket:"Distributeur de billets SNCB",tableau:"Ta
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
 let ATS=[];try{ATS=JSON.parse(localStorage.getItem('bxl-amirtrips')||'[]')}catch(e){}
+let ATGONE=[];try{ATGONE=JSON.parse(localStorage.getItem('bxl-atgone')||'[]')}catch(e){}
+let ATWANT=null;
+function atFromFile(list,first){let added=[];(list||[]).forEach(t=>{if(!t||!t.id||!t.n||!Array.isArray(t.s)||(ATGONE.includes(t.id)&&t.id!==ATWANT))return;if(t.id===ATWANT){ATGONE=ATGONE.filter(x=>x!==t.id);try{localStorage.setItem('bxl-atgone',JSON.stringify(ATGONE))}catch(e){}}const i=ATS.findIndex(x=>x.id===t.id);
+ if(i>=0){ATS[i]={...t,at:ATS[i].at}}else{ATS.unshift({...t,at:new Date().toLocaleDateString('fr-BE')});added.push(t)}});
+ try{localStorage.setItem('bxl-amirtrips',JSON.stringify(ATS))}catch(e){}drawAT();
+ const w=ATWANT&&ATS.find(x=>x.id===ATWANT);if(w){ATWANT=null;try{setTab('parcours')}catch(e){}setTimeout(()=>{g('atSec').scrollIntoView({behavior:'smooth'});toast("Trajet d'Amir : "+w.n)},300)}
+ else if(added.length){try{setTab('parcours')}catch(e){}toast("Nouveau trajet d'Amir : "+added[0].n+" (onglet Parcours)")}}
 const atSave=()=>{try{localStorage.setItem('bxl-amirtrips',JSON.stringify(ATS))}catch(e){}};
 function atSteps(tr){let prev=null;return tr.s.map(x=>{const mode=x.k==="walk"||x.k==="place"?"walking":"transit";
  const st={ll:x.d&&x.d.ll||(prev&&prev.ll)||null,from:x.d&&prev&&prev.ll&&x.k!=="place"&&x.k!=="info"?prev.ll:null,k:(ATK[x.k]||ATK.info)[1],t:x.t||(x.d?x.d.n:"Étape"),s:x.s||"",tip:"",img:x.img||"",tr:x.tr||null,
@@ -1010,7 +1017,7 @@ function atSteps(tr){let prev=null;return tr.s.map(x=>{const mode=x.k==="walk"||
 function trBoard(t){return `<div class="board"><div><span>Train</span><b>${esc(t.no||'')}</b></div><div><span>Départ</span><b>${esc(t.dep||'')}</b></div><div><span>Voie</span><b>${esc(t.voie||'?')}</b></div><div><span>Arrivée</span><b>${esc(t.arr||'')}</b></div></div>${t.dir?`<p class="boarddir">Direction affichée : <b>${esc(t.dir)}</b></p>`:''}`}
 function drawAT(){const el=g('atList');if(!el)return;g('atSec').hidden=!ATS.length;
  el.innerHTML=ATS.map((t,i)=>`<div class="resto atcard"><b>🧭 ${esc(t.n)}</b><span class="meta">${t.s.length} étapes · préparé par Amir${t.at?' · reçu le '+esc(t.at):''}</span><div class="acts"><button class="yel" data-atgo="${i}" type="button">▶ Démarrer</button><button class="ghost" data-atdel="${i}" type="button">✕ Retirer</button></div></div>`).join('')}
-function atReceive(){const h=location.hash;if(!h.startsWith('#t='))return;let t;try{t=b64d(h.slice(3))}catch(e){toast("Ce lien de trajet est abîmé. Demandez à Amir de le renvoyer.");return}
+function atReceive(){const h=location.hash;if(h.startsWith('#trajet=')){ATWANT=decodeURIComponent(h.slice(8));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}try{setTab('parcours')}catch(e){}const w=ATS.find(x=>x.id===ATWANT);if(w){ATWANT=null;drawAT();toast("Trajet d'Amir : "+w.n)}return}if(!h.startsWith('#t='))return;let t;try{t=b64d(h.slice(3))}catch(e){toast("Ce lien de trajet est abîmé. Demandez à Amir de le renvoyer.");return}
  if(!t||!t.n||!Array.isArray(t.s))return;t.id=t.id||String(Date.now());t.at=new Date().toLocaleDateString('fr-BE');
  const i=ATS.findIndex(x=>x.id===t.id);if(i>=0)ATS[i]=t;else ATS.unshift(t);atSave();
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
@@ -1037,7 +1044,7 @@ document.addEventListener('change',e=>{const f=e.target,a=f.dataset&&f.dataset.e
 document.addEventListener('sbpick',e=>{const id=e.detail.id;if(!id.startsWith('ed-d-'))return;const x=ED.s[+id.slice(5)],p=placeBy(e.detail.k);if(x&&p&&!p.here){x.d={n:p.n,a:p.a,ll:p.ll||null};if(!x.t)x.t=(x.k==="place"?"":"Vers : ")+p.n;edSave();drawED()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-atgo],[data-atdel],[data-edmv],[data-eddel],#edAdd,#edTpl,#edNew,#edPrev,#edLink,#edCopy');if(!b)return;
  if(b.dataset.atgo!=null){openGuide('amir:'+ATS[+b.dataset.atgo].id,0);return}
- if(b.dataset.atdel!=null){const t=ATS[+b.dataset.atdel];if(confirm(`Retirer « ${t.n} » ?`)){ATS.splice(+b.dataset.atdel,1);atSave();drawAT()}return}
+ if(b.dataset.atdel!=null){const t=ATS[+b.dataset.atdel];if(confirm(`Retirer « ${t.n} » ?`)){ATS.splice(+b.dataset.atdel,1);atSave();ATGONE.push(t.id);try{localStorage.setItem('bxl-atgone',JSON.stringify(ATGONE))}catch(e){}drawAT()}return}
  if(b.dataset.edmv){const[i,d]=b.dataset.edmv.split(':').map(Number),j=i+d;if(j<0||j>=ED.s.length)return;[ED.s[i],ED.s[j]]=[ED.s[j],ED.s[i]];edSave();drawED();return}
  if(b.dataset.eddel!=null){ED.s.splice(+b.dataset.eddel,1);edSave();drawED();return}
  if(b.id==='edAdd'){ED.s.push({k:"walk",t:"",s:""});edSave();drawED();g('edSteps').lastElementChild.scrollIntoView({behavior:'smooth'});return}
@@ -1280,6 +1287,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["19","26 décembre 2026","Les trajets préparés par Amir arrivent tout seuls dans l'app d'Alaa (onglet Parcours), sans lien à ouvrir. Lien court de secours : …/balade-alaa/#trajet=nom. Plus de lien trop long coupé par WhatsApp."],
 ["18","26 décembre 2026","Guidage écrit et visuel, pas seulement à la voix : chaque étape montre une carte (départ, arrivée, chemin tracé), la distance et le temps, et pour la marche le chemin écrit rue par rue (« Tournez à gauche dans Avenue Fonsny, 370 m »)."],
 ["17","26 décembre 2026","Le trajet de l'aéroport n'est plus sur la première page. Nouveau : Amir prépare un trajet (étapes, n° de train, heure, voie, photos) avec le lien secret #amir, crée un lien et l'envoie à Alaa par WhatsApp ; le trajet s'ajoute dans l'app d'Alaa, onglet Parcours, « Trajets préparés par Amir ». Le guidage affiche un tableau du train (n°, départ, voie, arrivée). Photos : distributeur de billets SNCB et tableau des départs."],
 ["16","26 décembre 2026","Nouvelle partie « À voir à Bruxelles » : 46 lieux (monuments, musées, sorties pour les enfants, parcs, 7 boutiques de gaufres, 7 chocolatiers), avec « Y aller » et « Ajouter au parcours », et sur la carte. Nouvelle partie « Aller d'un endroit à un autre » dans l'onglet Parcours : une barre de recherche propose les adresses pendant qu'on tape (comme Google Maps) ; départ = ma position ou un lieu cherché. Le départ de Mon parcours peut aussi être cherché par adresse. Nouveau guidage « Arrivée à l'aéroport » : de Brussels Airport (train) ou de Charleroi (bus Flibco) jusqu'à la gare du Midi, pas à pas dans l'app. Nouveau bouton « Envoyer ma position à Amir » : il ouvre WhatsApp avec un lien Google Maps de l'endroit où Alaa se trouve (onglet Visiter, onglet Amir et pendant le guidage)."],
@@ -1362,7 +1370,7 @@ function drawTips(newIds){
  <div class="acts">${x.addr?`<a class="btn" href="${here(x.addr)}" target="_blank" rel="noopener">Me guider depuis ma position</a>`:''}<button class="ghost" data-tsay="${i}">Écouter</button>${x.addr?`<button class="ghost" data-tret="${i}">Choisir comme retour</button>`:''}${document.body.classList.contains("notip")?"":`<button class="ghost" data-tdel="${i}">Supprimer</button>`}</div></div>`).join('');}
 const tipText=x=>`${TK[x.kind]||TK.autre}. ${x.title||''}. ${x.when?'Heure : '+x.when+'. ':''}${x.msg||''} ${x.addr?'Adresse : '+x.addr+'.':''}`;
 async function tipFile(){const load=async first=>{const r=await fetch('tips.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
-  const list=((await r.json()).tips||[]).map((x,i)=>({id:x.id||('f'+i),...x}));const fresh=first?[]:list.filter(x=>!tips.some(y=>y.id===x.id)).map(x=>x.id);
+  const J=await r.json();try{atFromFile(J.trajets,first)}catch(e){}const list=(J.tips||[]).map((x,i)=>({id:x.id||('f'+i),...x}));const fresh=first?[]:list.filter(x=>!tips.some(y=>y.id===x.id)).map(x=>x.id);
   tips=list;drawTips(fresh);keepTips();tipLead("Quand Amir ajoute un conseil, il apparaît ici dès que le téléphone a Internet, et la voix vous le lit.");
   if(fresh.length){newTips+=fresh.length;try{updBadges()}catch(e){}toast("Nouveau message d'Amir : onglet Amir.")}
   if(fresh.length)speak("Nouveau message d'Amir. "+tipText(tips.find(t=>t.id===fresh[0])))};
