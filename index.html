@@ -170,6 +170,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 #gList li.ghead{list-style:none;font-weight:800;color:var(--blue);margin:14px 0 4px;font-size:16px}
 .airacts button{width:100%;text-align:left}
 .gogrid{display:grid;gap:6px;margin:10px 0}.gogrid label{margin-top:6px}.sbox{position:relative}.sbrow{display:flex;gap:6px}.sbin{flex:1;min-width:0;font-size:17px;padding:10px;border-radius:10px;border:2px solid #c7ccd6;box-sizing:border-box;width:100%}.sbhere{white-space:nowrap}.sugg{list-style:none;margin:4px 0 0;padding:0;background:#fff;border:2px solid #c7ccd6;border-radius:10px;position:absolute;left:0;right:0;z-index:50;max-height:320px;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.15)}.sugg li button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eef0f4;padding:10px 12px;border-radius:0;color:#111;min-height:0}.sugg li button span{display:block;font-size:13px;color:#555;font-weight:400}.sugg .none{padding:10px 12px;font-size:14px;color:#555}
+.board{display:grid;grid-template-columns:1.5fr 1fr .7fr 1fr;gap:4px;background:#0b1f4d;color:#ffd200;border-radius:10px;padding:8px;font-family:ui-monospace,Menlo,Consolas,monospace;margin-bottom:8px}.board div{display:flex;flex-direction:column;align-items:center}.board span{font-size:11px;color:#c9d3ee}.board b{font-size:17px;white-space:nowrap}.boarddir{margin:0 0 8px}.edin,.edstep input,.edstep select,.edstep textarea{width:100%;box-sizing:border-box;font-size:16px;padding:9px;border:2px solid #c7ccd6;border-radius:10px;font-family:inherit}.edstep{border:2px solid #dfe3ea;border-radius:12px;padding:10px 12px;margin:12px 0;background:#fafbfd}.edstep label{display:block;font-size:14px;font-weight:700;margin:8px 0 3px}.edhead{display:flex;justify-content:space-between;align-items:center}.sm{min-height:34px;padding:4px 10px;margin-left:4px}.edtr{display:grid;grid-template-columns:1fr 1fr;gap:6px}.edtr .wide{grid-column:1/3}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone_180.png">
@@ -203,15 +204,6 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
  </div>
 </header>
 
-<section id="airSec" data-tab="visiter">
- <div class="wrap">
-  <h2>✈️ Arrivée à l'aéroport</h2>
-  <p class="lead">Vous atterrissez en Belgique ? L'app vous guide pas à pas jusqu'à la gare de Bruxelles-Midi. Choisissez votre aéroport :</p>
-  <div class="acts airacts"><button class="yel" data-air="zav" type="button">Brussels Airport (Zaventem) → Gare du Midi</button><button class="ghost" data-air="crl" type="button">Aéroport de Charleroi → Gare du Midi</button></div>
-  <p class="meta">En arrivant, touchez « 📍 Envoyer ma position à Amir » : il saura où vous êtes.</p>
-  <div class="acts"><button class="ghost" data-sendpos type="button">📍 Envoyer ma position à Amir</button></div>
- </div>
-</section>
 <section id="mapSec" data-tab="visiter">
  <div class="wrap">
   <h2>Carte</h2>
@@ -243,6 +235,17 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
  </div>
 </section>
 
+<section id="edSec" data-tab="amir" hidden>
+ <div class="wrap">
+  <h2>✏️ Créer un trajet pour Alaa</h2>
+  <p class="lead">Réservé à Amir. Préparez les étapes (train, heure, voie, photo…), puis créez le lien et envoyez-le à Alaa : le trajet s'ajoute dans son app, onglet Parcours.</p>
+  <label for="edTitle"><b>Nom du trajet</b></label><input id="edTitle" class="edin" placeholder="Ex. : Aéroport → gare du Midi">
+  <div id="edSteps"></div>
+  <div class="acts"><button class="ghost" id="edAdd" type="button">＋ Ajouter une étape</button><button class="ghost" id="edTpl" type="button">Modèle : aéroport → Midi</button><button class="ghost" id="edNew" type="button">Nouveau</button></div>
+  <div class="acts"><button class="ghost" id="edPrev" type="button">👁 Voir comme Alaa</button><button class="yel" id="edLink" type="button">🔗 Créer le lien</button></div>
+  <div id="edOut" hidden><label for="edUrl"><b>Lien à envoyer à Alaa</b></label><input id="edUrl" class="edin" readonly><div class="acts"><button class="ghost" id="edCopy" type="button">Copier le lien</button><a class="btn yel" id="edWa" target="_blank" rel="noopener">Envoyer à Alaa par WhatsApp</a></div></div>
+ </div>
+</section>
 <section id="amirSec">
  <div class="wrap">
   <h2>Contacter Amir</h2>
@@ -325,6 +328,13 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 
 </div>
 
+<section id="atSec" data-tab="parcours" hidden>
+ <div class="wrap">
+  <h2>🧭 Trajets préparés par Amir</h2>
+  <p class="lead">Amir vous a préparé ces trajets. Touchez « Démarrer » : l'app vous guide étape par étape.</p>
+  <div class="food" id="atList"></div>
+ </div>
+</section>
 <section id="goSec" data-tab="parcours">
  <div class="wrap">
   <h2>🧭 Aller d'un endroit à un autre</h2>
@@ -560,6 +570,8 @@ const ZONES=[
 ];
 
 const PH={
+ticket:["Le distributeur de billets SNCB (bleu, « Tickets »)","Bert76","CC BY-SA 4.0","Guillemins_ticket_machine.jpg"],
+tableau:["Le tableau des départs : Heure, Destination, Train, Voie","Aktron","CC BY-SA 4.0","Brusel,_Gare_du_Midi,_odjezdová_tabule.jpg"],
 grandplace:["La Grand-Place","Francisco Conde Sánchez","CC BY-SA 3.0","Grand_Place_Bruselas_2.jpg"],
 galeries:["Galeries royales Saint-Hubert","KoS","CC BY-SA 3.0","Galeries_royales_Saint-Hubert_Bruxelles.JPG"],
 manneken:["Le Manneken-Pis","Myrabella","CC BY-SA 3.0","Bruxelles_Manneken_Pis_cropped.jpg"],
@@ -708,7 +720,7 @@ function buildTrip(list){const its=list||ordered();if(!its.length)return null;le
  const last=its[its.length-1];steps.push(last.type==="zone"?last.z.steps.find(s=>s.k==="home"):homeStep(""));
  steps=steps.map(x=>x.g==null?{...x,g:x.k==="home"?its.length:-1,gn:x.k==="home"?"Retour":"Avant de commencer"}:x);
  return{id:"trip",n:"",name:"Mon parcours : "+its.map(x=>x.short).join(" → "),steps,nG:its.length}}
-const zById=id=>{if(String(id).startsWith("air:"))return AIR[id.slice(4)];if(String(id).startsWith("go:"))return buildGo(String(id).slice(3));if(id==="trip")return buildTrip();if(String(id).startsWith("city:"))return buildCity(id.slice(5));const z=ZONES.find(z=>z.id===id);if(!z)return null;const t=buildTrip([item(id)]);return{...z,steps:t.steps}};
+const zById=id=>{if(String(id).startsWith("amir:")){const k=String(id).slice(5),t=k==="__draft"?edClean():ATS.find(x=>x.id===k);return t?{n:"",name:t.n,steps:atSteps(t)}:null}if(String(id).startsWith("air:"))return AIR[id.slice(4)];if(String(id).startsWith("go:"))return buildGo(String(id).slice(3));if(id==="trip")return buildTrip();if(String(id).startsWith("city:"))return buildCity(id.slice(5));const z=ZONES.find(z=>z.id===id);if(!z)return null;const t=buildTrip([item(id)]);return{...z,steps:t.steps}};
 function markPicks(){document.querySelectorAll('[data-pick]').forEach(b=>{const on=pick.includes(b.dataset.pick);b.setAttribute('aria-pressed',on);b.textContent=on?"✓ Ajouté · toucher pour retirer":"＋ Ajouter au parcours"})}
 function drawTrip(){const its=ordered();markPicks();try{if(g('tray'))updTray()}catch(e){}
  if(!its.length){g('trip').innerHTML=`<h3>Mon parcours</h3><p>Touchez « Ajouter à mon parcours » sur les quartiers, les restaurants et les magasins qui vous plaisent. L'app calcule l'ordre le plus court et enchaîne les trajets.</p>`;return}
@@ -749,16 +761,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
 /* ---------- guidage ---------- */
 let G={z:null,i:0};const g=id=>document.getElementById(id);
-const KIND={metro:"Métro et transports",metro6:"Métro 6",walk:"À pied",visit:"Visite",food:"Repas halal",shop:"Shopping",home:"Retour",sweet:"Douceurs"};
+const KIND={metro:"Métro et transports",metro6:"Métro 6",walk:"À pied",visit:"Visite",food:"Repas halal",shop:"Shopping",home:"Retour",sweet:"Douceurs",train:"Train",bus:"Bus",info:"À savoir"};
 function openGuide(id,i){G.z=id;g('guide').classList.add('on');document.body.style.overflow='hidden';show(i)}
 function show(i){const z=zById(G.z),st=z.steps;G.i=Math.max(0,Math.min(i,st.length-1));let s=st[G.i];if(s.k==='home')s={k:'home',...retStep(s)};
  const u=new URL(s.map),dest=u.searchParams.get('destination')||u.searchParams.get('query'),mode=u.searchParams.get('travelmode')||'walking';
  const sg=st[G.i];if(z.nG>1&&sg.g!=null){const grp=st.filter(x=>x.g===sg.g),pi=grp.indexOf(sg)+1;g('gZone').textContent=sg.g>=0&&sg.g<z.nG?`Choix ${sg.g+1} sur ${z.nG} : ${sg.gn} · point ${pi}/${grp.length}`:`${sg.gn} · point ${pi}/${grp.length}`}else g('gZone').textContent=`${z.n?z.n+". ":""}${z.name} · étape ${G.i+1}/${st.length}`;
  g('gProg').style.width=((G.i+1)/st.length*100)+'%';
  const k=g('gKind');k.textContent=KIND[s.k];k.className='kind k-'+s.k;
- const pk=SIMG[s.t];g('gFig').hidden=!pk;if(pk){g('gImg').src='img/'+pk+'.jpg';g('gImg').alt=PH[pk][0];g('gCap').textContent=PH[pk][0]}
+ const pk=s.img&&PH[s.img]?s.img:SIMG[s.t];g('gFig').hidden=!pk;if(pk){g('gImg').src='img/'+pk+'.jpg';g('gImg').alt=PH[pk][0];g('gCap').textContent=PH[pk][0]}
  g('gTitle').textContent=s.t;g('gSay').textContent=s.s;
- g('gTip').textContent=s.tip||'';g('gTip').style.display=s.tip?'':'none';
+ g('gTip').innerHTML=(s.tr?trBoard(s.tr):'')+esc(s.tip||'');g('gTip').style.display=s.tip||s.tr?'':'none';
  const fresh=lastLL&&Date.now()-lastAt<600000;
  g('gMap').innerHTML=`<span class="gmaps"><a class="btn" id="gGo" data-dest="${esc(dest)}" data-mode="${mode}" href="${fresh?dir(lastLL.join(','),dest,mode):here(dest,mode)}" target="_blank" rel="noopener">Me guider depuis ma position</a><button class="ghost" data-loc="guide" type="button">📍 Me localiser</button><button class="ghost" data-sendpos type="button">📤 Ma position à Amir</button><a class="btn ghost" href="${s.map}" target="_blank" rel="noopener">Voir l'étape sur la carte</a></span><p class="locmsg" id="gLocMsg" hidden></p>`;
  g('gList').innerHTML=st.map((x,j)=>(z.nG>1&&x.g!=null&&(j===0||st[j-1].g!==x.g)?`<li class="ghead">${x.g>=0&&x.g<z.nG?`Choix ${x.g+1} : `:''}${esc(x.gn)}</li>`:'')+`<li class="${j===G.i?'cur':''}"><button data-step="${j}">${x.k==='home'?esc(retStep(x).t):x.t}</button></li>`).join('');
@@ -934,6 +946,67 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tf],[data-
  if(a===z){toast("Le départ et l'arrivée sont le même endroit.");return}
  openGuide('go:'+a+'>'+z,0)});
 setTimeout(()=>{try{drawTour();sbSet('goFrom','here','📍 Ma position');goUpd()}catch(x){console.error(x)}},0);
+const AT_TPL={id:"tpl-zav-midi-nl",n:"✈️ Zaventem → Gare du Midi → Pays-Bas",s:[
+ {k:"walk",t:"Aller à la gare de l'aéroport (niveau -1)",d:{n:"Gare de Brussels Airport",a:"Gare de Brussels Airport-Zaventem",ll:[50.89646,4.48208]},s:"Après les bagages, suivez les panneaux « Trains ». La gare est juste sous l'aéroport, au niveau -1. Comptez 5 à 10 minutes. Avec la poussette, prenez les ascenseurs."},
+ {k:"info",t:"Acheter le billet pour Bruxelles-Midi",img:"ticket",s:"Au distributeur bleu SNCB « Tickets » (photo) ou dans l'appli SNCB, choisissez Bruxelles-Midi. Le prix comprend un supplément aéroport. Les enfants de moins de 12 ans voyagent gratuitement avec un adulte. Le billet de l'appli s'affiche sur le téléphone : montrez-le au contrôleur."},
+ {k:"train",t:"Train direct vers Bruxelles-Midi",d:{n:"Gare de Bruxelles-Midi",a:"Gare de Bruxelles-Midi",ll:[50.83649,4.3379]},tr:{no:"IC 2334",dep:"11:13",voie:"3",arr:"11:36",dir:"Courtrai"},s:"Aujourd'hui (samedi 26 décembre), il y a 4 trains directs par heure, sans changement : à h13 (direction Courtrai), h24 (Knokke), h30 (Mons) et h42 (Tournai). Le trajet dure 22 à 28 minutes. Le tableau montre un exemple : prenez le prochain. Regardez l'écran du quai : la voie peut changer. Le train passe par Bruxelles-Nord et Bruxelles-Central : descendez à Bruxelles-Midi (Brussel-Zuid)."},
+ {k:"place",t:"Arrivée à la gare du Midi",img:"tableau",d:{n:"Gare de Bruxelles-Midi",a:"Gare de Bruxelles-Midi",ll:[50.83649,4.3379]},s:"Vous êtes à la gare du Midi. Touchez « 📤 Ma position à Amir » pour me prévenir. Toilettes, cafés et guichets sont dans le grand hall. Ensuite, cherchez le grand tableau des départs (photo) : trouvez l'heure de votre train et la destination (Amsterdam), puis lisez la voie dans la colonne de droite. Montez sur ce quai."},
+ {k:"train",t:"Train vers les Pays-Bas",tr:{no:"EUR 9329",dep:"12:22",voie:"4",arr:"14:20",dir:"Amsterdam CS"},s:"Exemple pour Amsterdam : Eurostar direct, environ 2 heures, départs aujourd'hui à 10:53, 12:22, 13:53, 15:53, 17:53 et 20:53. Le billet Eurostar a une place réservée : vérifiez sur votre billet le numéro du train, la voiture et la place. Autre possibilité, moins chère : l'Eurocity Direct (environ 2 h 20, un changement), à 10:57, 13:57, 17:57 et 21:57. Arrivez sur le quai au moins 20 minutes avant."}]};
+/* ---------- trajets préparés par Amir (lien) ---------- */
+const ATK={walk:["🚶 À pied","walk"],train:["🚆 Train","train"],metro:["🚇 Métro / tram","metro"],bus:["🚌 Bus","bus"],place:["📍 Lieu","visit"],info:["ℹ️ Info","info"]};
+const ATIMG={"":"Aucune photo",ticket:"Distributeur de billets SNCB",tableau:"Tableau des départs (gare du Midi)",grandplace:"Grand-Place",galeries:"Galeries royales",manneken:"Manneken-Pis",atomium:"Atomium",montdesarts:"Mont des Arts",palais:"Palais royal",parc:"Parc de Bruxelles",sablon:"Sablon",stecat:"Sainte-Catherine",cinquantenaire:"Cinquantenaire"};
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
+let ATS=[];try{ATS=JSON.parse(localStorage.getItem('bxl-amirtrips')||'[]')}catch(e){}
+const atSave=()=>{try{localStorage.setItem('bxl-amirtrips',JSON.stringify(ATS))}catch(e){}};
+function atSteps(tr){let prev=null;return tr.s.map(x=>{const mode=x.k==="walk"||x.k==="place"?"walking":"transit";
+ const st={k:(ATK[x.k]||ATK.info)[1],t:x.t||(x.d?x.d.n:"Étape"),s:x.s||"",tip:"",img:x.img||"",tr:x.tr||null,
+  map:x.d?(prev&&x.k!=="place"&&x.k!=="info"?dir(prev.a,x.d.a,mode):here(x.d.a,mode)):find(prev?prev.a:"Bruxelles")};if(x.d)prev=x.d;return st})}
+function trBoard(t){return `<div class="board"><div><span>Train</span><b>${esc(t.no||'')}</b></div><div><span>Départ</span><b>${esc(t.dep||'')}</b></div><div><span>Voie</span><b>${esc(t.voie||'?')}</b></div><div><span>Arrivée</span><b>${esc(t.arr||'')}</b></div></div>${t.dir?`<p class="boarddir">Direction affichée : <b>${esc(t.dir)}</b></p>`:''}`}
+function drawAT(){const el=g('atList');if(!el)return;g('atSec').hidden=!ATS.length;
+ el.innerHTML=ATS.map((t,i)=>`<div class="resto atcard"><b>🧭 ${esc(t.n)}</b><span class="meta">${t.s.length} étapes · préparé par Amir${t.at?' · reçu le '+esc(t.at):''}</span><div class="acts"><button class="yel" data-atgo="${i}" type="button">▶ Démarrer</button><button class="ghost" data-atdel="${i}" type="button">✕ Retirer</button></div></div>`).join('')}
+function atReceive(){const h=location.hash;if(!h.startsWith('#t='))return;let t;try{t=b64d(h.slice(3))}catch(e){toast("Ce lien de trajet est abîmé. Demandez à Amir de le renvoyer.");return}
+ if(!t||!t.n||!Array.isArray(t.s))return;t.id=t.id||String(Date.now());t.at=new Date().toLocaleDateString('fr-BE');
+ const i=ATS.findIndex(x=>x.id===t.id);if(i>=0)ATS[i]=t;else ATS.unshift(t);atSave();
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ drawAT();try{setTab('parcours')}catch(e){}setTimeout(()=>{g('atSec').scrollIntoView({behavior:'smooth'});toast("Nouveau trajet d'Amir : "+t.n)},400)}
+/* --- éditeur (pour Amir) --- */
+let ED={n:"",s:[]};try{const d=JSON.parse(localStorage.getItem('bxl-draft')||'null');if(d&&Array.isArray(d.s))ED=d}catch(e){}
+const edSave=()=>{try{localStorage.setItem('bxl-draft',JSON.stringify(ED))}catch(e){}};
+const isAmir=()=>{try{return localStorage.getItem('bxl-isamir')==='1'}catch(e){return false}};
+const TRANS=k=>k==="train"||k==="metro"||k==="bus";
+function drawED(){const el=g('edSteps');if(!el)return;g('edTitle').value=ED.n||'';
+ el.innerHTML=ED.s.map((x,i)=>`<div class="edstep"><div class="edhead"><b>Étape ${i+1}</b><span><button class="ghost sm" data-edmv="${i}:-1" type="button" aria-label="Monter">↑</button><button class="ghost sm" data-edmv="${i}:1" type="button" aria-label="Descendre">↓</button><button class="ghost sm" data-eddel="${i}" type="button" aria-label="Supprimer">✕</button></span></div>
+ <label>Type</label><select data-ed="${i}:k">${Object.entries(ATK).map(([k,v])=>`<option value="${k}"${x.k===k?' selected':''}>${v[0]}</option>`).join('')}</select>
+ <label>Titre de l'étape</label><input data-ed="${i}:t" value="${esc(x.t||'')}" placeholder="Ex. : Prendre le train vers Bruxelles-Midi">
+ <label>Aller à (lieu ou adresse, facultatif)</label><div class="sbox" id="ed-d-${i}"><div class="sbrow"><input type="search" class="sbin" placeholder="Tapez un lieu ou une adresse" autocomplete="off" value="${esc(x.d?x.d.n:'')}"></div><ul class="sugg" hidden></ul></div>
+ <label>Explications pour Alaa</label><textarea data-ed="${i}:s" rows="3" placeholder="Ce qu'il doit faire, où regarder…">${esc(x.s||'')}</textarea>
+ ${TRANS(x.k)?`<div class="edtr"><div><label>N° (ex. IC 2333)</label><input data-ed="${i}:tr.no" value="${esc(x.tr&&x.tr.no||'')}"></div><div><label>Départ</label><input data-ed="${i}:tr.dep" value="${esc(x.tr&&x.tr.dep||'')}" placeholder="10:13"></div><div><label>Voie</label><input data-ed="${i}:tr.voie" value="${esc(x.tr&&x.tr.voie||'')}"></div><div><label>Arrivée</label><input data-ed="${i}:tr.arr" value="${esc(x.tr&&x.tr.arr||'')}" placeholder="10:36"></div><div class="wide"><label>Direction affichée</label><input data-ed="${i}:tr.dir" value="${esc(x.tr&&x.tr.dir||'')}" placeholder="Ostende"></div></div>`:''}
+ <label>Photo</label><select data-ed="${i}:img">${Object.entries(ATIMG).map(([k,v])=>`<option value="${k}"${(x.img||'')===k?' selected':''}>${v}</option>`).join('')}</select></div>`).join('')||'<p class="meta">Aucune étape. Touchez « ＋ Ajouter une étape », ou partez du modèle.</p>'}
+function edClean(){return{id:ED.id||String(Date.now()),n:(ED.n||"Trajet d'Amir").trim(),s:ED.s.map(x=>{const o={k:x.k,t:(x.t||'').trim(),s:(x.s||'').trim()};if(x.d)o.d={n:x.d.n,a:x.d.a,ll:x.d.ll||null};if(x.img)o.img=x.img;if(TRANS(x.k)&&x.tr&&Object.values(x.tr).some(Boolean))o.tr=x.tr;return o})}}
+document.addEventListener('input',e=>{const f=e.target;if(f.id==='edTitle'){ED.n=f.value;edSave();return}
+ const a=f.dataset&&f.dataset.ed;if(a){const[i,key]=a.split(':'),x=ED.s[+i];if(!x)return;
+  if(key.startsWith('tr.')){x.tr=x.tr||{};x.tr[key.slice(3)]=f.value}else x[key]=f.value;edSave()}
+ if(f.classList&&f.classList.contains('sbin')){const b=f.closest('.sbox');if(b&&b.id.startsWith('ed-d-')){const x=ED.s[+b.id.slice(5)];if(x){x.d=f.value.trim()?{n:f.value.trim(),a:f.value.trim(),ll:null}:null;edSave()}}}});
+document.addEventListener('change',e=>{const f=e.target,a=f.dataset&&f.dataset.ed;if(!a)return;const[i,key]=a.split(':'),x=ED.s[+i];if(x&&!key.startsWith('tr.')){x[key]=f.value;edSave()}if(key==='k')drawED()});
+document.addEventListener('sbpick',e=>{const id=e.detail.id;if(!id.startsWith('ed-d-'))return;const x=ED.s[+id.slice(5)],p=placeBy(e.detail.k);if(x&&p&&!p.here){x.d={n:p.n,a:p.a,ll:p.ll||null};if(!x.t)x.t=(x.k==="place"?"":"Vers : ")+p.n;edSave();drawED()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-atgo],[data-atdel],[data-edmv],[data-eddel],#edAdd,#edTpl,#edNew,#edPrev,#edLink,#edCopy');if(!b)return;
+ if(b.dataset.atgo!=null){openGuide('amir:'+ATS[+b.dataset.atgo].id,0);return}
+ if(b.dataset.atdel!=null){const t=ATS[+b.dataset.atdel];if(confirm(`Retirer « ${t.n} » ?`)){ATS.splice(+b.dataset.atdel,1);atSave();drawAT()}return}
+ if(b.dataset.edmv){const[i,d]=b.dataset.edmv.split(':').map(Number),j=i+d;if(j<0||j>=ED.s.length)return;[ED.s[i],ED.s[j]]=[ED.s[j],ED.s[i]];edSave();drawED();return}
+ if(b.dataset.eddel!=null){ED.s.splice(+b.dataset.eddel,1);edSave();drawED();return}
+ if(b.id==='edAdd'){ED.s.push({k:"walk",t:"",s:""});edSave();drawED();g('edSteps').lastElementChild.scrollIntoView({behavior:'smooth'});return}
+ if(b.id==='edTpl'){if(ED.s.length&&!confirm("Remplacer le trajet en cours par le modèle aéroport → gare du Midi ?"))return;ED=JSON.parse(JSON.stringify(AT_TPL));delete ED.id;edSave();drawED();toast("Modèle chargé : modifiez l'heure et le train selon le vol d'Alaa.");return}
+ if(b.id==='edNew'){if(ED.s.length&&!confirm("Effacer le trajet en cours ?"))return;ED={n:"",s:[]};edSave();drawED();g('edOut').hidden=true;return}
+ if(b.id==='edPrev'){if(!ED.s.length){toast("Ajoutez au moins une étape.");return}openGuide('amir:__draft',0);return}
+ if(b.id==='edLink'){if(!ED.s.length){toast("Ajoutez au moins une étape.");return}const t=edClean();ED.id=t.id;edSave();
+  const url=location.origin+location.pathname+'#t='+b64e(t);g('edUrl').value=url;g('edOut').hidden=false;
+  g('edWa').href='https://wa.me/?text='+encodeURIComponent(`Salam Alaa ! Je t'ai préparé un trajet : « ${t.n} ». Ouvre ce lien, il s'ajoute dans ton app (onglet Parcours) : ${url}`);g('edOut').scrollIntoView({behavior:'smooth'});return}
+ if(b.id==='edCopy'){const u=g('edUrl');u.select();(navigator.clipboard?navigator.clipboard.writeText(u.value):Promise.reject()).then(()=>toast("Lien copié."),()=>{document.execCommand('copy');toast("Lien copié.")})}});
+function atInit(){if(location.hash==='#amir'){try{localStorage.setItem('bxl-isamir','1')}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{try{setTab('amir')}catch(e){}g('edSec').scrollIntoView()},300)}
+ if(g('edSec'))g('edSec').hidden=!isAmir();drawAT();drawED();atReceive()}
+window.addEventListener('hashchange',atReceive);
+setTimeout(()=>{try{atInit()}catch(x){console.error(x)}},0);
 /* ---------- contact ---------- */
 if(CONFIG.phone||CONFIG.whatsapp){const wa=(CONFIG.whatsapp||CONFIG.phone).replace(/[^0-9]/g,'');
  g('call').innerHTML=(CONFIG.phone?`<a class="btn" href="tel:${CONFIG.phone}">Appeler Amir · +32 493 65 73 90</a>`:'')+`<a class="btn yel" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a><button class="ghost" data-sendpos type="button">📍 Envoyer ma position à Amir</button>`;
@@ -1162,6 +1235,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["17","26 décembre 2026","Le trajet de l'aéroport n'est plus sur la première page. Nouveau : Amir prépare un trajet (étapes, n° de train, heure, voie, photos) avec le lien secret #amir, crée un lien et l'envoie à Alaa par WhatsApp ; le trajet s'ajoute dans l'app d'Alaa, onglet Parcours, « Trajets préparés par Amir ». Le guidage affiche un tableau du train (n°, départ, voie, arrivée). Photos : distributeur de billets SNCB et tableau des départs."],
 ["16","26 décembre 2026","Nouvelle partie « À voir à Bruxelles » : 46 lieux (monuments, musées, sorties pour les enfants, parcs, 7 boutiques de gaufres, 7 chocolatiers), avec « Y aller » et « Ajouter au parcours », et sur la carte. Nouvelle partie « Aller d'un endroit à un autre » dans l'onglet Parcours : une barre de recherche propose les adresses pendant qu'on tape (comme Google Maps) ; départ = ma position ou un lieu cherché. Le départ de Mon parcours peut aussi être cherché par adresse. Nouveau guidage « Arrivée à l'aéroport » : de Brussels Airport (train) ou de Charleroi (bus Flibco) jusqu'à la gare du Midi, pas à pas dans l'app. Nouveau bouton « Envoyer ma position à Amir » : il ouvre WhatsApp avec un lien Google Maps de l'endroit où Alaa se trouve (onglet Visiter, onglet Amir et pendant le guidage)."],
 ["15","25 décembre 2026","Guidage plus clair : il affiche « Choix 1 sur 3 » selon les choix d'Alaa, la liste des étapes est rangée par choix, et les pauses repas des quartiers ne sont plus ajoutées quand un restaurant est déjà choisi."],
 ["14","25 décembre 2026","Onglet Manger : tous les restaurants, les halal toujours en premier avec un badge, les autres en dessous marqués « Pas halal ou non indiqué ». Nouveau filtre « Halal seulement ». Sur la carte, les restaurants non halal sont en gris."],
