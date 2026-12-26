@@ -174,6 +174,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 .gmini{height:240px;border-radius:12px;margin:12px 0 6px;border:2px solid #dfe3ea;z-index:0}.groute{background:#f3f6fd;border-radius:12px;padding:10px 12px;margin:6px 0 12px}.rsum{margin:0 0 6px;font-size:16px}.rdet summary{font-weight:700;cursor:pointer;color:var(--blue);padding:4px 0}.rlist{margin:8px 0 0;padding-left:22px}.rlist li{margin:6px 0;font-size:16px;line-height:1.35}.rlist li span{color:#555;font-size:14px;white-space:nowrap}
 .dolist{background:#fff8e1;border:2px solid #f5c518;border-radius:12px;padding:10px 12px;margin:10px 0}.dolist h3{margin:0 0 6px;font-size:17px}.dolist ol{margin:0;padding-left:24px}.dolist li{margin:10px 0;font-size:17px;line-height:1.4}.dolist li img{display:block;width:100%;border-radius:10px;margin:6px 0 2px}.dolist li small{color:#555;font-size:13px}
 .howto{padding-left:22px;margin:8px 0 12px}.howto li{margin:6px 0;font-size:16px}
+.cpmsg{background:#f3f6fd;border-radius:12px;padding:10px 12px;font-size:15px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone_180.png">
@@ -223,6 +224,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
   <div class="acts"><button class="yel" id="cgStart" type="button">Démarrer le guidage</button><button class="ghost" data-loc="city" type="button">📍 Me localiser</button><button class="ghost" id="cgSay" type="button">Écouter</button><a class="btn ghost" id="cgTrain" target="_blank" rel="noopener"></a></div>
   <p class="locmsg" id="cgLocMsg" hidden></p>
   <h3>Les lieux, dans l'ordre de la balade</h3>
+  <p class="cpmsg" id="cgPickMsg"></p>
   <div class="food" id="cgSights"></div>
  </div>
 </section>
@@ -1270,11 +1272,15 @@ rotterdam:{name:"Rotterdam",cc:"nl",station:"Rotterdam Centraal",
  {n:"Hkiki Burger",c:"Burgers",a:"Van Oldenbarneveltplaats 1, Rotterdam",p:"",r:"4,9 (3 500 avis)",h:"ok"},
  {n:"Palace House",c:"Restaurant",a:"Josephlaan 1, Rotterdam",p:"+31103138982",r:"4,6 (1 600 avis)",h:"ok"},
  {n:"Pistache Halab",c:"Syrien",a:"Nieuwe Binnenweg 289A, Rotterdam",p:"+31102104540",r:"4,2 (3 000 avis)",h:"conf"}]}};
-function buildCity(cid){const C=CITY[cid];if(!C)return null;const st=[{k:"metro",t:"Aller à "+C.name,s:C.go,tip:C.goTip,map:here(C.station,"transit")}];let prev=C.station;
- C.sights.forEach((x,i)=>{st.push({k:"walk",t:"Vers : "+x.n,s:x.w,tip:"",map:dir(prev,x.a,"walking")},{k:"visit",t:x.n,s:x.d,tip:x.tip,map:find(x.a),vid:"c-"+cid+"-"+i});prev=x.a;
-  if(i===C.eatAfter){const f=C.food.filter(o=>o.h==="ok").slice(0,3);st.push({k:"food",t:"Pause repas halal",s:"Près d'ici : "+f.map(o=>`${o.n} (${o.c}), ${o.a}`).join(" ; ")+". Tous les détails sont dans la page, rubrique Manger halal.",tip:"Le 1er janvier, appelez avant : les horaires changent.",map:find(f[0].n+", "+f[0].a)})}});
+let CPK={};try{CPK=JSON.parse(localStorage.getItem('bxl-cpick')||'{}')}catch(e){}
+const cpSave=()=>{try{localStorage.setItem('bxl-cpick',JSON.stringify(CPK))}catch(e){}};
+const cpSel=cid=>(CPK[cid]||[]).filter(i=>CITY[cid]&&CITY[cid].sights[i]).sort((a,b)=>a-b);
+function buildCity(cid){const C=CITY[cid];if(!C)return null;const st=[{k:"metro",t:"Aller à "+C.name,s:C.go,tip:C.goTip,map:here(C.station,"transit")}];let prev=C.station,pi=-1;
+ const sel=cpSel(cid),use=sel.length?sel:C.sights.map((_,i)=>i),eatAt=sel.length?(sel.length>1?use[Math.floor((use.length-1)/2)]:-1):C.eatAfter;
+ use.forEach(i=>{const x=C.sights[i];st.push({k:"walk",t:"Vers : "+x.n,s:i===pi+1?x.w:`Prochaine étape : ${x.n}. Suivez la carte et le chemin écrit rue par rue ci-dessous.`,tip:"",map:dir(prev,x.a,"walking")},{k:"visit",t:x.n,s:x.d,tip:x.tip,map:find(x.a),vid:"c-"+cid+"-"+i});prev=x.a;pi=i;
+  if(i===eatAt){const f=C.food.filter(o=>o.h==="ok").slice(0,3);st.push({k:"food",t:"Pause repas halal",s:"Près d'ici : "+f.map(o=>`${o.n} (${o.c}), ${o.a}`).join(" ; ")+". Tous les détails sont dans la page, rubrique Manger halal.",tip:"Le 1er janvier, appelez avant : les horaires changent.",map:find(f[0].n+", "+f[0].a)})}});
  st.push({k:"home",t:"Retour",city:cid});
- return{id:"city:"+cid,n:"",name:"Visite de "+C.name,steps:st}}
+ return{id:"city:"+cid,n:"",name:(sel.length?"Ma visite de ":"Visite de ")+C.name,steps:st}}
 function cityRet(s,r){const C=CITY[s.city],home=r.id==="home";
  const tip=home?(s.city==="nivelles"?"Amir habite à Nivelles : vous êtes tout près. Appelez-le, il peut venir vous chercher.":C.cc==="be"?"Pour rentrer chez Amir : train jusqu'à Bruxelles, puis train vers Nivelles. Ou appelez Amir.":"Pour rentrer chez Amir : train jusqu'à Bruxelles-Midi, puis train vers Nivelles. Le trajet est long : prévenez Amir."):r.id==="alma"?"Train jusqu'à Bruxelles, puis métro 1 direction Stockel jusqu'à Alma.":"";
  return{t:`Retour : ${r.label}`,s:`Pour rentrer, appuyez sur « Me guider depuis ma position ». Google Maps calcule le trajet depuis l'endroit où vous êtes jusqu'à ${home?"chez Amir":r.label}, en train, tram, bus ou à pied.`,tip,map:here(r.addr)}}
@@ -1283,12 +1289,16 @@ function drawCity(cid){const C=CITY[cid];g('cgT').textContent="Visiter "+C.name;
  g('cgTrain').href=here(C.station,"transit");g('cgTrain').textContent="Trajet jusqu'à "+C.name+" depuis ma position";
  {const sg=C.sights.slice(0,9),u=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(C.station)}&destination=${encodeURIComponent(sg[sg.length-1].a)}&waypoints=${encodeURIComponent(sg.slice(0,-1).map(x=>x.a).join('|'))}&travelmode=walking`;let a=g('cgMap');if(!a){a=document.createElement('a');a.id='cgMap';a.className='btn yel';a.target='_blank';a.rel='noopener';g('cgSights').before(a)}a.href=u;a.textContent='🗺️ Voir la carte de toute la visite ('+C.name+')'}
  g('cgSights').innerHTML=C.sights.map((x,i)=>`<div class="resto"><b>${i+1}. ${x.n}</b><span>${x.d}</span>${x.tip?`<span class="meta">${x.tip}</span>`:''}<span class="meta">${x.a}</span>
- <div class="acts"><a class="btn ghost" href="${here(x.a,"transit")}" target="_blank" rel="noopener">Itinéraire</a><button class="ghost" data-csay="${i}">Écouter</button></div><span class="seen" data-seen="c-${cid}-${i}"></span></div>`).join('');
+ <div class="acts"><button class="${cpSel(cid).includes(i)?'yel':'ghost'}" data-cpick="${i}" aria-pressed="${cpSel(cid).includes(i)}" type="button">${cpSel(cid).includes(i)?'✓ Dans ma visite':'＋ Ajouter à ma visite'}</button><a class="btn ghost" href="${here(x.a,"transit")}" target="_blank" rel="noopener">Itinéraire</a><button class="ghost" data-csay="${i}">Écouter</button></div><span class="seen" data-seen="c-${cid}-${i}"></span></div>`).join('');
+ {const n=cpSel(cid).length;g('cgStart').textContent=n?`Démarrer ma visite (${n} lieu${n>1?'x':''})`:'Démarrer le guidage (tous les lieux)';g('cgPickMsg').innerHTML=n?`<b>${n} lieu${n>1?'x':''} choisi${n>1?'s':''}</b> : ${cpSel(cid).map(i=>esc(C.sights[i].n)).join(' → ')}. <button class="ghost sm" data-cpclear type="button">Tout retirer</button>`:"Touchez « ＋ Ajouter à ma visite » sur les lieux qui vous plaisent : le guidage passera seulement par eux, dans le bon ordre. Sans choix, il passe par tous les lieux."}
  g('cgFood').innerHTML=C.food.map(f=>`<div class="resto"><b>${f.n}</b><span class="meta">${f.c} · ★ ${f.r}</span><span class="${f.h==='ok'?'ok':'conf'}">${f.h==='ok'?'Affiché halal':'Halal à confirmer'}</span><span>${f.a}</span>
  <div class="acts"><a class="btn ghost" href="${find(f.n+', '+f.a)}" target="_blank" rel="noopener">Itinéraire</a>${f.p?`<a class="btn ghost" href="tel:${f.p}">Appeler ${f.p}</a>`:''}</div></div>`).join('');
  try{drawSeen()}catch(e){}}
 g('cgStart').onclick=()=>openGuide("city:"+cityId,0);
 g('cgSay').onclick=()=>{const C=CITY[cityId];speak(`${C.intro} Pour y aller : ${C.go} Les lieux, dans l'ordre : ${C.sights.map(x=>x.n).join(', ')}. Appuyez sur Démarrer le guidage.`)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cpick],[data-cpclear]');if(!b)return;const a=CPK[cityId]||[];
+ if(b.dataset.cpclear!=null){CPK[cityId]=[];cpSave();drawCity(cityId);toast('Choix retirés : le guidage passera par tous les lieux.');return}
+ const i=+b.dataset.cpick,on=a.includes(i);CPK[cityId]=on?a.filter(x=>x!==i):[...a,i];cpSave();const n=CPK[cityId].length;drawCity(cityId);toast(on?`Retiré de votre visite (${n} lieu${n>1?'x':''})`:`Ajouté à votre visite (${n} lieu${n>1?'x':''})`)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-csay]');if(!b)return;const x=CITY[cityId].sights[+b.dataset.csay];speak(`${x.n}. ${x.d} ${x.tip||''}`)});
 /* ---------- pays / ville ---------- */
 const CITIES={be:[["bxl","Bruxelles"],["nivelles","Nivelles"],["bruges","Bruges"],["gand","Gand"],["anvers","Anvers"]],fr:[["paris","Paris"],["lille","Lille"]],nl:[["amsterdam","Amsterdam"],["rotterdam","Rotterdam"]]},CN={be:"en Belgique",fr:"en France",nl:"aux Pays-Bas"};
@@ -1365,6 +1375,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["21","26 décembre 2026","Autres villes (Bruges, Gand, Anvers, Nivelles, France, Pays-Bas) : bouton « ＋ Ajouter à ma visite » sur chaque lieu. Le guidage passe seulement par les lieux choisis, dans l'ordre de la balade ; « Tout retirer » pour revenir à la visite complète."],
 ["20","26 décembre 2026","Inspiré des sites officiels (visit.brussels, parcoursbd.brussels, plaisirsdhiver.be) : « En ce moment : Plaisirs d'Hiver » avec ses 8 lieux, 12 fresques BD du Parcours BD, bons plans officiels, 5 applis de visite en plus. Guidage plus détaillé : chaque étape d'un trajet montre une liste « À faire, dans l'ordre », avec des photos réelles (hall de la gare de l'aéroport, escalators vers les quais, quai, distributeur, tableau des départs). Dans l'éditeur d'Amir : une phrase par ligne devient une action numérotée."],
 ["19","26 décembre 2026","Les trajets préparés par Amir arrivent tout seuls dans l'app d'Alaa (onglet Parcours), sans lien à ouvrir. Lien court de secours : …/balade-alaa/#trajet=nom. Plus de lien trop long coupé par WhatsApp."],
 ["18","26 décembre 2026","Guidage écrit et visuel, pas seulement à la voix : chaque étape montre une carte (départ, arrivée, chemin tracé), la distance et le temps, et pour la marche le chemin écrit rue par rue (« Tournez à gauche dans Avenue Fonsny, 370 m »)."],
