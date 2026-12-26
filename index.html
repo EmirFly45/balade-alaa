@@ -171,6 +171,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 .airacts button{width:100%;text-align:left}
 .gogrid{display:grid;gap:6px;margin:10px 0}.gogrid label{margin-top:6px}.sbox{position:relative}.sbrow{display:flex;gap:6px}.sbin{flex:1;min-width:0;font-size:17px;padding:10px;border-radius:10px;border:2px solid #c7ccd6;box-sizing:border-box;width:100%}.sbhere{white-space:nowrap}.sugg{list-style:none;margin:4px 0 0;padding:0;background:#fff;border:2px solid #c7ccd6;border-radius:10px;position:absolute;left:0;right:0;z-index:50;max-height:320px;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.15)}.sugg li button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eef0f4;padding:10px 12px;border-radius:0;color:#111;min-height:0}.sugg li button span{display:block;font-size:13px;color:#555;font-weight:400}.sugg .none{padding:10px 12px;font-size:14px;color:#555}
 .board{display:grid;grid-template-columns:1.5fr 1fr .7fr 1fr;gap:4px;background:#0b1f4d;color:#ffd200;border-radius:10px;padding:8px;font-family:ui-monospace,Menlo,Consolas,monospace;margin-bottom:8px}.board div{display:flex;flex-direction:column;align-items:center}.board span{font-size:11px;color:#c9d3ee}.board b{font-size:17px;white-space:nowrap}.boarddir{margin:0 0 8px}.edin,.edstep input,.edstep select,.edstep textarea{width:100%;box-sizing:border-box;font-size:16px;padding:9px;border:2px solid #c7ccd6;border-radius:10px;font-family:inherit}.edstep{border:2px solid #dfe3ea;border-radius:12px;padding:10px 12px;margin:12px 0;background:#fafbfd}.edstep label{display:block;font-size:14px;font-weight:700;margin:8px 0 3px}.edhead{display:flex;justify-content:space-between;align-items:center}.sm{min-height:34px;padding:4px 10px;margin-left:4px}.edtr{display:grid;grid-template-columns:1fr 1fr;gap:6px}.edtr .wide{grid-column:1/3}
+.gmini{height:240px;border-radius:12px;margin:12px 0 6px;border:2px solid #dfe3ea;z-index:0}.groute{background:#f3f6fd;border-radius:12px;padding:10px 12px;margin:6px 0 12px}.rsum{margin:0 0 6px;font-size:16px}.rdet summary{font-weight:700;cursor:pointer;color:var(--blue);padding:4px 0}.rlist{margin:8px 0 0;padding-left:22px}.rlist li{margin:6px 0;font-size:16px;line-height:1.35}.rlist li span{color:#555;font-size:14px;white-space:nowrap}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone_180.png">
@@ -461,6 +462,8 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
   <h2 id="gTitle"></h2>
   <p class="say" id="gSay"></p>
   <p class="tip" id="gTip"></p>
+  <div id="gMini" class="gmini" hidden></div>
+  <div id="gRoute" class="groute" hidden></div>
   <p id="gMap"></p>
   <ol class="steplist" id="gList"></ol>
  </div></div>
@@ -700,11 +703,11 @@ function ordered(){const its=picked();if(its.length<2)return its;
  let best=its,bc=1e9;const perm=(a,p=[])=>{if(!a.length){let c=0,cur=s0()[0];p.forEach(x=>{c+=km(cur,x.pt);cur=x.pt});const e=endPt();if(e)c+=km(cur,e);if(c<bc-1e-6){bc=c;best=p}return}a.forEach((x,i)=>perm(a.filter((_,j)=>j!==i),[...p,x]))};
  perm(its);return best;}
 function leg(from,fpt,it){const d=km(fpt,it.pt),walk=d<1.3,min=Math.max(3,Math.round(d*14));
- return{k:walk?"walk":"metro",t:"Vers : "+it.short,s:walk?`Prochaine étape : ${it.name}, à environ ${min} minutes à pied. Appuyez sur « Me guider depuis ma position » pour le chemin exact.`:`Prochaine étape : ${it.name}. C'est trop loin à pied : appuyez sur « Me guider depuis ma position », Google Maps vous donne le meilleur trajet en métro, tram ou bus.`,tip:it.type==="food"?"Le 1er janvier, appelez avant d'y aller.":it.type==="shop"?"Magasins fermés le 1er janvier, ouverts le 2.":"",map:dir(from,it.beg,walk?"walking":"transit")}}
-function firstLeg(it){return{k:"metro",t:"Aller à : "+it.short,s:`Première étape : ${it.name}. Appuyez sur « Me guider depuis ma position » : Google Maps calcule le meilleur trajet depuis l'endroit où vous êtes, à pied, en métro, en tram ou en bus.`,tip:"Métro, tram et bus : passez votre carte bancaire sans contact ou votre téléphone sur le lecteur, une fois par adulte.",map:here(it.beg,"transit")}}
-function stopStep(it){const o=it.o;if(it.type==="tour")return{k:TC[o.c].k,t:o.n,s:`${o.n}. ${o.note}`,tip:TC[o.c].tip,map:find(it.beg)};
- if(it.type==="food")return{k:"food",t:o.n,s:`${o.n}, ${o.c}. Adresse : ${o.a}. ${o.h==="ok"?"Affiché halal.":"Halal à confirmer sur place."} ${o.note}`,tip:o.p?"Téléphone : "+o.p:"",map:find(it.beg)};
- return{k:"shop",t:o.n,s:`${o.n} : ${o.c}. ${o.note}`,tip:"Le 1er janvier, presque tout est fermé. Le 2 janvier, c'est ouvert.",map:find(it.beg)}}
+ return{ll:it.pt,from:fpt,k:walk?"walk":"metro",t:"Vers : "+it.short,s:walk?`Prochaine étape : ${it.name}, à environ ${min} minutes à pied. Appuyez sur « Me guider depuis ma position » pour le chemin exact.`:`Prochaine étape : ${it.name}. C'est trop loin à pied : appuyez sur « Me guider depuis ma position », Google Maps vous donne le meilleur trajet en métro, tram ou bus.`,tip:it.type==="food"?"Le 1er janvier, appelez avant d'y aller.":it.type==="shop"?"Magasins fermés le 1er janvier, ouverts le 2.":"",map:dir(from,it.beg,walk?"walking":"transit")}}
+function firstLeg(it){return{ll:it.pt,k:"metro",t:"Aller à : "+it.short,s:`Première étape : ${it.name}. Appuyez sur « Me guider depuis ma position » : Google Maps calcule le meilleur trajet depuis l'endroit où vous êtes, à pied, en métro, en tram ou en bus.`,tip:"Métro, tram et bus : passez votre carte bancaire sans contact ou votre téléphone sur le lecteur, une fois par adulte.",map:here(it.beg,"transit")}}
+function stopStep(it){const o=it.o;if(it.type==="tour")return{ll:it.pt,k:TC[o.c].k,t:o.n,s:`${o.n}. ${o.note}`,tip:TC[o.c].tip,map:find(it.beg)};
+ if(it.type==="food")return{ll:it.pt,k:"food",t:o.n,s:`${o.n}, ${o.c}. Adresse : ${o.a}. ${o.h==="ok"?"Affiché halal.":"Halal à confirmer sur place."} ${o.note}`,tip:o.p?"Téléphone : "+o.p:"",map:find(it.beg)};
+ return{ll:it.pt,k:"shop",t:o.n,s:`${o.n} : ${o.c}. ${o.note}`,tip:"Le 1er janvier, presque tout est fermé. Le 2 janvier, c'est ouvert.",map:find(it.beg)}}
 function buildTrip(list){const its=list||ordered();if(!its.length)return null;let steps=[],prev=null;const hasFood=its.some(x=>x.type==="food");
  if(isFar())steps.push({k:"metro",t:"Train vers Bruxelles",s:`Vous partez de ${st0()[1]}. Prenez d'abord le train jusqu'à la gare de Bruxelles-Central. Depuis Nivelles, comptez 30 à 40 minutes. Appuyez sur « Me guider depuis ma position » : Google Maps vous donne l'heure du prochain train.`,tip:"Billet SNCB dans l'appli ou au distributeur, avant de monter. La carte sans contact du métro ne marche pas dans le train.",map:dir(st0()[3],"Gare de Bruxelles-Central","transit")});
  its.forEach((it,i)=>{const from=prev?prev.end:s0()[1],fpt=prev?prev.pt:s0()[0],n0=steps.length;
@@ -763,6 +766,48 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 let G={z:null,i:0};const g=id=>document.getElementById(id);
 const KIND={metro:"Métro et transports",metro6:"Métro 6",walk:"À pied",visit:"Visite",food:"Repas halal",shop:"Shopping",home:"Retour",sweet:"Douceurs",train:"Train",bus:"Bus",info:"À savoir"};
 function openGuide(id,i){G.z=id;g('guide').classList.add('on');document.body.style.overflow='hidden';show(i)}
+/* ---------- carte + instructions écrites de chaque étape ---------- */
+let GEO={};try{GEO=JSON.parse(localStorage.getItem('bxl-geo')||'{}')}catch(e){}
+function geocode(q){if(!q)return Promise.resolve(null);const m=String(q).match(/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/);if(m)return Promise.resolve([+m[1],+m[2]]);
+ if(GEO[q])return Promise.resolve(GEO[q]);if(!navigator.onLine)return Promise.resolve(null);
+ return fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lang=fr&limit=1&lat=50.846&lon=4.352`).then(r=>r.json()).then(d=>{const f=d.features&&d.features[0];if(!f)return null;const ll=[+f.geometry.coordinates[1].toFixed(5),+f.geometry.coordinates[0].toFixed(5)];GEO[q]=ll;try{localStorage.setItem('bxl-geo',JSON.stringify(GEO))}catch(e){}return ll}).catch(()=>null)}
+const stepDest=s=>{try{const u=new URL(s.map);return u.searchParams.get('destination')||u.searchParams.get('query')}catch(e){return null}};
+const stepOrig=s=>{try{return new URL(s.map).searchParams.get('origin')}catch(e){return null}};
+function stepTo(s){return s.ll?Promise.resolve(s.ll):geocode(stepDest(s))}
+const fmtD=k=>k<1?Math.max(10,Math.round(k*1000/10)*10)+' m':k.toFixed(1).replace('.',',')+' km';
+function dec6(t){let i=0,la=0,lo=0;const o=[];while(i<t.length){let b,s=0,r=0;do{b=t.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5}while(b>=32);la+=r&1?~(r>>1):r>>1;s=0;r=0;do{b=t.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5}while(b>=32);lo+=r&1?~(r>>1):r>>1;o.push([la/1e6,lo/1e6])}return o}
+const cleanI=t=>t.replace(/l'allée/g,'le passage').replace(/\/[^.,;]+/g,'').replace(/ Level /g,' ').replace(/\s+\./g,'.');
+var gmap=null,gTok=0;
+async function stepVisual(st,i,from0){const tok=++gTok,box=g('gMini'),rt=g('gRoute');box.hidden=true;rt.hidden=true;rt.innerHTML='';
+ const s=st[i];if(s.k==='home'||!s.map)return;
+ const fresh=lastLL&&Date.now()-lastAt<600000;
+ let to=await stepTo(s);if(tok!==gTok||!to)return;
+ let from=null,fromLbl='Départ';const o=stepOrig(s);
+ if(fresh){from=lastLL;fromLbl='Vous êtes ici'}else if(s.from){from=s.from}else if(o){from=await geocode(o)}else if(i>0){from=await stepTo(st[i-1])}
+ if(tok!==gTok)return;
+ const d=from?km(from,to):0,mode=(()=>{try{return new URL(s.map).searchParams.get('travelmode')||'walking'}catch(e){return'walking'}})();
+ if(typeof L==='undefined'){return}
+ box.hidden=false;if(gmap){try{gmap.remove()}catch(e){}gmap=null}if(box._leaflet_id){box._leaflet_id=null;box.innerHTML='';box.className='gmini'}
+ gmap=L.map(box,{scrollWheelZoom:false,zoomControl:true});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(gmap);
+ const ic=(t,c)=>L.divIcon({className:'',html:`<div class="mk ${c}">${t}</div>`,iconSize:[30,30],iconAnchor:[15,15]});
+ L.marker(to,{icon:ic('B','r')}).addTo(gmap).bindPopup('<b>Arrivée</b><br>'+esc(stepDest(s)||s.t));
+ const near=!from||d<0.03;
+ if(near){gmap.setView(to,16);rt.hidden=false;rt.innerHTML=`<p class="rsum">📍 <b>${esc(stepDest(s)||s.t)}</b></p>`;return}
+ L.marker(from,{icon:ic(fromLbl==='Vous êtes ici'?'●':'A','s')}).addTo(gmap).bindPopup(esc(fromLbl));
+ gmap.fitBounds([from,to],{padding:[30,30]});
+ if(s.k==='train'){L.polyline([from,to],{color:'#0a7d3b',weight:4,dashArray:'8 8'}).addTo(gmap);rt.innerHTML=`<p class="rsum">🚆 En train : environ <b>${fmtD(d)}</b>. Suivez le n° du train, l'heure et la voie indiqués plus haut, et regardez l'écran du quai.</p>`;return}
+ const walkable=mode==='walking'||d<3,tpre=mode!=='walking'&&d>=1.3?' ':'';
+ rt.hidden=false;
+ if(walkable&&navigator.onLine){rt.innerHTML='<p class="rsum">Calcul du chemin à pied…</p>';
+  try{const r=await fetch('https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify({locations:[{lat:from[0],lon:from[1]},{lat:to[0],lon:to[1]}],costing:'pedestrian',language:'fr-FR',units:'kilometers'})),{signal:AbortSignal.timeout(12000)}).then(r=>r.json());
+   if(tok!==gTok)return;const lg=r.trip.legs[0],sum=r.trip.summary,line=dec6(lg.shape);
+   L.polyline(line,{color:'#1f4fd1',weight:6,opacity:.85}).addTo(gmap);gmap.fitBounds(line,{padding:[30,30]});
+   const ms=lg.maneuvers.filter((m,j,a)=>j===0||j===a.length-1||m.length>=0.02);
+   rt.innerHTML=`<p class="rsum">🚶 ${tpre?'Ou à pied : ':''}<b>${fmtD(sum.length)}</b>${tpre?'':' à pied'} · environ <b>${Math.max(1,Math.round(sum.time/60))} min</b>${fromLbl==='Vous êtes ici'?' depuis votre position':''}</p><details class="rdet"${ms.length<=8?' open':''}><summary>Le chemin écrit, rue par rue (${ms.length} indications)</summary><ol class="rlist">${ms.map(m=>`<li>${esc(cleanI(m.instruction))}${m.length>=0.02?` <span>${fmtD(m.length)}</span>`:''}</li>`).join('')}</ol></details>`;return}
+  catch(e){if(tok!==gTok)return}}
+ L.polyline([from,to],{color:'#1f4fd1',weight:4,dashArray:'8 8'}).addTo(gmap);
+ rt.innerHTML=walkable?`<p class="rsum">🚶 ${tpre?'Ou à pied : e':'E'}nviron <b>${fmtD(d*1.3)}</b> à pied (≈ ${Math.max(2,Math.round(d*1.3*13))} min). Suivez la carte, ou touchez « Me guider depuis ma position ».</p>`
+  :`<p class="rsum">🚇 Distance : environ <b>${fmtD(d)}</b> à vol d'oiseau. C'est trop loin à pied : métro, tram, bus ou train. Touchez « Me guider depuis ma position » : Google Maps donne la ligne à prendre, l'arrêt et l'heure.</p>`}
 function show(i){const z=zById(G.z),st=z.steps;G.i=Math.max(0,Math.min(i,st.length-1));let s=st[G.i];if(s.k==='home')s={k:'home',...retStep(s)};
  const u=new URL(s.map),dest=u.searchParams.get('destination')||u.searchParams.get('query'),mode=u.searchParams.get('travelmode')||'walking';
  const sg=st[G.i];if(z.nG>1&&sg.g!=null){const grp=st.filter(x=>x.g===sg.g),pi=grp.indexOf(sg)+1;g('gZone').textContent=sg.g>=0&&sg.g<z.nG?`Choix ${sg.g+1} sur ${z.nG} : ${sg.gn} · point ${pi}/${grp.length}`:`${sg.gn} · point ${pi}/${grp.length}`}else g('gZone').textContent=`${z.n?z.n+". ":""}${z.name} · étape ${G.i+1}/${st.length}`;
@@ -778,7 +823,7 @@ function show(i){const z=zById(G.z),st=z.steps;G.i=Math.max(0,Math.min(i,st.leng
  speak(`Étape ${G.i+1}. ${s.t}. ${s.s} ${s.tip||''}`);
  try{localStorage.setItem('bxl-guide',JSON.stringify(G))}catch(e){}
  snap();
- g('guide').scrollTop=0;}
+ g('guide').scrollTop=0;stepVisual(st,G.i);}
 function closeGuide(){stop();g('guide').classList.remove('on');document.body.style.overflow='';G.z=null;try{localStorage.removeItem('bxl-guide')}catch(e){}}
 g('gPrev').onclick=()=>show(G.i-1);g('gRep').onclick=()=>show(G.i);
 g('gNext').onclick=()=>{const z=zById(G.z),s=z.steps[G.i];const vid=s.vid||(G.z!=='trip'&&s.k==='visit'?G.z:null);if(vid)seeIt(vid);
@@ -904,8 +949,8 @@ function buildGo(s){const[a,b]=s.split(">"),A=placeBy(a),B=placeBy(b);if(!A||!B)
   :`Appuyez sur « Me guider depuis ma position » : Google Maps calcule le meilleur trajet jusqu'à ${B.n}, à pied, en métro, en tram, en bus ou en train.`;
  const tip=walk?"Avec la poussette, restez sur les grands trottoirs.":far?"Train : billet SNCB dans l'appli ou au distributeur, avant de monter. La carte sans contact du métro ne marche pas dans le train.":"Métro, tram et bus : passez votre carte bancaire sans contact ou votre téléphone sur le lecteur, une fois par adulte.";
  const st=[];if(!A.here)st.push({k:"walk",t:"Départ : "+A.n,s:`Rendez-vous d'abord à ${A.n}. Si vous y êtes déjà, passez à l'étape suivante.`,tip:"",map:here(A.a,"transit")});
- st.push({k:walk?"walk":"metro",t:"Trajet vers : "+B.n,s:txt,tip,map:A.here?here(B.a,mode):dir(A.a,B.a,mode)});
- st.push({k:"visit",t:"Arrivée : "+B.n,s:(B.note?B.note+" ":"")+"Vous êtes arrivés ! Touchez « 📤 Ma position à Amir » si vous voulez le prévenir.",tip:"",map:find(B.a)});
+ st.push({ll:B.ll,from:A.here?null:A.ll,k:walk?"walk":"metro",t:"Trajet vers : "+B.n,s:txt,tip,map:A.here?here(B.a,mode):dir(A.a,B.a,mode)});
+ st.push({ll:B.ll,k:"visit",t:"Arrivée : "+B.n,s:(B.note?B.note+" ":"")+"Vous êtes arrivés ! Touchez « 📤 Ma position à Amir » si vous voulez le prévenir.",tip:"",map:find(B.a)});
  return{n:"",name:(A.here?"Aller à : ":A.n+" → ")+B.n,steps:st}}
 /* ---------- barre de recherche d'adresse ---------- */
 const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -960,7 +1005,7 @@ const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').repl
 let ATS=[];try{ATS=JSON.parse(localStorage.getItem('bxl-amirtrips')||'[]')}catch(e){}
 const atSave=()=>{try{localStorage.setItem('bxl-amirtrips',JSON.stringify(ATS))}catch(e){}};
 function atSteps(tr){let prev=null;return tr.s.map(x=>{const mode=x.k==="walk"||x.k==="place"?"walking":"transit";
- const st={k:(ATK[x.k]||ATK.info)[1],t:x.t||(x.d?x.d.n:"Étape"),s:x.s||"",tip:"",img:x.img||"",tr:x.tr||null,
+ const st={ll:x.d&&x.d.ll||(prev&&prev.ll)||null,from:x.d&&prev&&prev.ll&&x.k!=="place"&&x.k!=="info"?prev.ll:null,k:(ATK[x.k]||ATK.info)[1],t:x.t||(x.d?x.d.n:"Étape"),s:x.s||"",tip:"",img:x.img||"",tr:x.tr||null,
   map:x.d?(prev&&x.k!=="place"&&x.k!=="info"?dir(prev.a,x.d.a,mode):here(x.d.a,mode)):find(prev?prev.a:"Bruxelles")};if(x.d)prev=x.d;return st})}
 function trBoard(t){return `<div class="board"><div><span>Train</span><b>${esc(t.no||'')}</b></div><div><span>Départ</span><b>${esc(t.dep||'')}</b></div><div><span>Voie</span><b>${esc(t.voie||'?')}</b></div><div><span>Arrivée</span><b>${esc(t.arr||'')}</b></div></div>${t.dir?`<p class="boarddir">Direction affichée : <b>${esc(t.dir)}</b></p>`:''}`}
 function drawAT(){const el=g('atList');if(!el)return;g('atSec').hidden=!ATS.length;
@@ -1235,6 +1280,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["18","26 décembre 2026","Guidage écrit et visuel, pas seulement à la voix : chaque étape montre une carte (départ, arrivée, chemin tracé), la distance et le temps, et pour la marche le chemin écrit rue par rue (« Tournez à gauche dans Avenue Fonsny, 370 m »)."],
 ["17","26 décembre 2026","Le trajet de l'aéroport n'est plus sur la première page. Nouveau : Amir prépare un trajet (étapes, n° de train, heure, voie, photos) avec le lien secret #amir, crée un lien et l'envoie à Alaa par WhatsApp ; le trajet s'ajoute dans l'app d'Alaa, onglet Parcours, « Trajets préparés par Amir ». Le guidage affiche un tableau du train (n°, départ, voie, arrivée). Photos : distributeur de billets SNCB et tableau des départs."],
 ["16","26 décembre 2026","Nouvelle partie « À voir à Bruxelles » : 46 lieux (monuments, musées, sorties pour les enfants, parcs, 7 boutiques de gaufres, 7 chocolatiers), avec « Y aller » et « Ajouter au parcours », et sur la carte. Nouvelle partie « Aller d'un endroit à un autre » dans l'onglet Parcours : une barre de recherche propose les adresses pendant qu'on tape (comme Google Maps) ; départ = ma position ou un lieu cherché. Le départ de Mon parcours peut aussi être cherché par adresse. Nouveau guidage « Arrivée à l'aéroport » : de Brussels Airport (train) ou de Charleroi (bus Flibco) jusqu'à la gare du Midi, pas à pas dans l'app. Nouveau bouton « Envoyer ma position à Amir » : il ouvre WhatsApp avec un lien Google Maps de l'endroit où Alaa se trouve (onglet Visiter, onglet Amir et pendant le guidage)."],
 ["15","25 décembre 2026","Guidage plus clair : il affiche « Choix 1 sur 3 » selon les choix d'Alaa, la liste des étapes est rangée par choix, et les pauses repas des quartiers ne sont plus ajoutées quand un restaurant est déjà choisi."],
