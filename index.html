@@ -1157,127 +1157,116 @@ g('retForm').addEventListener('submit',e=>{e.preventDefault();const n=g('retName
 
 /* ---------- autres villes ---------- */
 const CITY={
-nivelles:{name:"Nivelles",cc:"be",station:"Gare de Nivelles",
- intro:"Nivelles, c'est la ville d'Amir. Petite et agréable, elle se visite à pied en 2 à 3 heures, avec sa grande collégiale romane et le parc de la Dodaine pour les enfants.",
- go:"Depuis Bruxelles, prenez le train à Bruxelles-Midi, Bruxelles-Central ou Bruxelles-Nord, vers Nivelles ou Charleroi par Nivelles. Environ 30 à 40 minutes. Descendez à la gare de Nivelles.",
- goTip:"Billet SNCB dans l'appli ou au distributeur, avant de monter. La carte sans contact du métro ne marche pas dans le train.",
- sights:[
- {n:"Collégiale Sainte-Gertrude",a:"Grand-Place, 1400 Nivelles",w:"Depuis la gare, marchez tout droit vers le centre-ville en suivant la grande tour. Environ 12 minutes.",d:"Une des plus grandes églises romanes d'Europe, fondée au 7e siècle autour de l'abbaye de sainte Gertrude. Sur la tour, regardez Jean de Nivelles : un petit personnage en métal qui sonne les heures depuis des siècles.",tip:"Le 1er janvier, l'intérieur peut être fermé. L'extérieur vaut déjà le détour."},
- {n:"Grand-Place de Nivelles",a:"Grand'Place, 1400 Nivelles",w:"La Grand-Place est juste devant la collégiale.",d:"Le cœur de la ville, avec ses cafés, ses magasins et le perron. La spécialité locale est la tarte al djote, une tarte salée au fromage et aux bettes.",tip:"Les restaurants halal Libano's et O'Tacos sont sur cette place."},
- {n:"Parc de la Dodaine",a:"Boulevard de la Dodaine, 1400 Nivelles",w:"Depuis la Grand-Place, descendez vers le sud, environ 8 minutes à pied.",d:"Un grand parc avec un étang, des canards et une plaine de jeux. Parfait pour que votre fille se défoule.",tip:"Il fait nuit vers 16 h 45 : venez avant."}],
- eatAfter:1,
- food:[
- {n:"Libano's",c:"Libanais, buffet",a:"Grand'Place 51, 1400 Nivelles",p:"+3267218003",r:"4,5 (700 avis)",h:"ok"},
- {n:"Damasquino",c:"Syrien",a:"Rue de Bruxelles 7, 1400 Nivelles",p:"+3267780800",r:"4,6 (560 avis)",h:"conf"},
- {n:"Snack Le Delissimo",c:"Snack, frites, marocain et turc",a:"Place Émile de Lalieux 5, 1400 Nivelles",p:"+3267857422",r:"4,0 (550 avis)",h:"ok"},
- {n:"O'Tacos",c:"Tacos français",a:"Grand'Place 29, 1400 Nivelles",p:"",r:"3,8 (760 avis)",h:"ok"}]},
-bruges:{name:"Bruges",cc:"be",station:"Gare de Bruges",
- intro:"Bruges est une ville du Moyen Âge, avec des canaux et des maisons à pignons. Le centre se visite à pied en une demi-journée.",
- go:"Train direct depuis Bruxelles-Midi, Central ou Nord, environ 1 heure. Descendez à la gare de Bruges (Brugge).",
- goTip:"En Flandre, les panneaux sont en néerlandais : Brugge = Bruges, Markt = marché.",
- sights:[
- {n:"Lac d'Amour et béguinage",a:"Minnewater, Brugge",w:"Depuis la gare, environ 10 minutes à pied vers le nord-est.",d:"Un lac calme avec des cygnes, puis le béguinage : des petites maisons blanches autour d'un jardin, où vivaient des femmes pieuses.",tip:"Parlez doucement dans le béguinage : des gens y vivent encore."},
- {n:"Le Markt et le beffroi",a:"Markt, Brugge",w:"Remontez vers le centre en longeant les canaux, environ 15 minutes.",d:"La grande place de Bruges, entourée de maisons colorées, avec le beffroi de 83 mètres. On peut monter ses 366 marches pour la vue.",tip:""},
- {n:"Place du Burg",a:"Burg, Brugge",w:"À 2 minutes à pied du Markt.",d:"La place avec l'hôtel de ville gothique, un des plus anciens de Belgique, et la basilique du Saint-Sang.",tip:""}],
- eatAfter:1,
- food:[
- {n:"The Olive Street Food",c:"Street food méditerranéenne",a:"Wollestraat 12, Brugge",p:"+3250415096",r:"4,6 (1 600 avis)",h:"conf"},
- {n:"Amon",c:"Libanais",a:"Academiestraat 6, Brugge",p:"+32485874376",r:"4,4 (1 400 avis)",h:"ok"},
- {n:"Afghan Lemar",c:"Afghan",a:"Smedenstraat 55, Brugge",p:"+3250320745",r:"4,7 (1 100 avis)",h:"conf"},
- {n:"Palma Burger",c:"Burgers",a:"Vlamingstraat 12, Brugge",p:"+32487345295",r:"4,1 (1 000 avis)",h:"ok"}]},
-gand:{name:"Gand",cc:"be",station:"Gare de Gand-Saint-Pierre",
- intro:"Gand (Gent) est une ville étudiante très vivante, avec un vrai château fort au milieu de la ville et de beaux quais.",
- go:"Train depuis Bruxelles jusqu'à Gand-Saint-Pierre (Gent-Sint-Pieters), environ 35 minutes. Puis tram 1 jusqu'à Korenmarkt, environ 15 minutes.",
- goTip:"Le ticket de tram De Lijn s'achète dans l'appli De Lijn ou par SMS, pas dans le tram.",
- sights:[
- {n:"Graslei et Korenlei",a:"Graslei, Gent",w:"Depuis l'arrêt Korenmarkt, marchez 2 minutes vers la rivière.",d:"Les deux quais les plus célèbres de Gand, avec des maisons de marchands du Moyen Âge qui se reflètent dans l'eau.",tip:""},
- {n:"Château des Comtes",a:"Sint-Veerleplein 11, Gent",w:"Suivez le quai vers le nord, environ 5 minutes.",d:"Un vrai château fort du 12e siècle, avec des tours et des remparts, en plein centre-ville. Les enfants adorent.",tip:"Fermé le 1er janvier."},
- {n:"Cathédrale Saint-Bavon",a:"Sint-Baafsplein, Gent",w:"Environ 8 minutes à pied vers l'est, en passant devant le beffroi.",d:"La cathédrale abrite L'Agneau mystique des frères Van Eyck, un des tableaux les plus célèbres du monde.",tip:""}],
- eatAfter:1,
- food:[
- {n:"Beiruti",c:"Libanais",a:"Voldersstraat 13, Gent",p:"+32477880743",r:"4,6 (6 100 avis)",h:"conf"},
- {n:"Lujain Resto",c:"Syrien, chawarma, grillades",a:"Sleepstraat 23, Gent",p:"+32465595227",r:"4,6 (950 avis)",h:"ok"},
- {n:"Restaurant Ankara",c:"Turc",a:"Oudburg 44, Gent",p:"+3292257818",r:"4,3 (1 100 avis)",h:"conf"},
- {n:"Laila Tandoori",c:"Indien et pakistanais",a:"Koningin Maria Hendrikaplein 66, Gent",p:"+3293772560",r:"4,6 (1 100 avis)",h:"ok"}]},
-anvers:{name:"Anvers",cc:"be",station:"Gare d'Anvers-Central",
- intro:"Anvers (Antwerpen) est la ville du port et du diamant. Sa gare est une des plus belles du monde, et la vieille ville est à 20 minutes à pied.",
- go:"Train depuis Bruxelles jusqu'à Anvers-Central (Antwerpen-Centraal), environ 45 minutes.",
- goTip:"Regardez le grand hall de la gare en arrivant : on dirait un palais.",
- sights:[
- {n:"Gare d'Anvers-Central",a:"Koningin Astridplein 27, Antwerpen",w:"Vous y êtes en descendant du train.",d:"Construite en 1905, avec une grande coupole et des marbres. On l'appelle la cathédrale des chemins de fer.",tip:""},
- {n:"Le Meir",a:"Meir, Antwerpen",w:"Sortez de la gare et suivez la grande rue piétonne vers l'ouest.",d:"La grande rue commerçante d'Anvers, avec de beaux bâtiments anciens et beaucoup de magasins.",tip:"Magasins fermés le 1er janvier."},
- {n:"Grote Markt et cathédrale",a:"Grote Markt, Antwerpen",w:"Au bout du Meir, continuez tout droit, environ 10 minutes.",d:"La place de l'hôtel de ville, avec la fontaine de Brabo, et juste à côté la cathédrale Notre-Dame et sa tour de 123 mètres.",tip:""},
- {n:"Het Steen",a:"Steenplein 1, Antwerpen",w:"Descendez vers le fleuve, 3 minutes.",d:"Le petit château au bord de l'Escaut, le plus vieux bâtiment de la ville. Belle vue sur le fleuve.",tip:""}],
- eatAfter:2,
- food:[
- {n:"Spice Bazaar",c:"Indien",a:"Groenplaats 14, Antwerpen",p:"+32494667568",r:"4,7 (1 700 avis)",h:"ok"},
- {n:"O Mandarin",c:"Libanais, grillades",a:"Statiestraat 18, Antwerpen",p:"+32466414101",r:"3,9 (2 000 avis)",h:"ok"},
- {n:"El Rodizio Zuid",c:"Brésilien, grillades",a:"Kloosterstraat 52, Antwerpen",p:"+3232489676",r:"4,7 (2 800 avis)",h:"ok"},
- {n:"El Warda",c:"Marocain",a:"Draakstraat 4, Antwerpen",p:"+3232393113",r:"4,3 (880 avis)",h:"conf"}]},
-paris:{name:"Paris",cc:"fr",station:"Gare du Nord, Paris",
- intro:"Paris est très grande : choisissez 2 ou 3 lieux par jour. Le métro est le plus rapide pour passer d'un quartier à l'autre.",
- go:"Depuis Bruxelles-Midi, le train Eurostar va à Paris-Gare du Nord en 1 h 25 environ. Il faut réserver à l'avance.",
- goTip:"À Paris, achetez les tickets de métro dans l'appli RATP ou Bonjour RATP, ou aux machines des stations.",
- sights:[
- {n:"Notre-Dame et l'île de la Cité",a:"Parvis Notre-Dame, Paris",w:"Depuis la Gare du Nord, RER B ou D jusqu'à Châtelet, puis 10 minutes à pied. Ou demandez à Google Maps.",d:"La cathédrale, rouverte en décembre 2024 après l'incendie de 2019. L'entrée est gratuite, avec parfois de la file.",tip:""},
- {n:"Le Louvre",a:"Pyramide du Louvre, Paris",w:"Marchez le long de la Seine vers l'ouest, environ 15 minutes.",d:"Le plus grand musée du monde et sa pyramide de verre. Même sans entrer, la cour et le jardin des Tuileries sont superbes.",tip:"Le musée est fermé le 1er janvier et le mardi. Réservation conseillée."},
- {n:"Champs-Élysées et Arc de Triomphe",a:"Arc de Triomphe, Paris",w:"Métro 1 depuis Palais-Royal ou Tuileries jusqu'à Charles de Gaulle-Étoile.",d:"La plus célèbre avenue de Paris, et l'Arc de Triomphe tout en haut.",tip:""},
- {n:"Tour Eiffel",a:"Tour Eiffel, Paris",w:"Métro 6 depuis Charles de Gaulle-Étoile jusqu'à Bir-Hakeim, puis 5 minutes à pied.",d:"Le symbole de Paris. La plus belle vue est depuis le Trocadéro, en face. Le soir, elle scintille 5 minutes au début de chaque heure.",tip:"Pour monter, réservez sur le site officiel."}],
- eatAfter:1,
- food:[
- {n:"Black & White Burger Châtelet",c:"Burgers",a:"31 rue Saint-Denis, Paris",p:"+33142369091",r:"4,3 (10 000 avis)",h:"ok"},
- {n:"PB Poulet Braisé Châtelet",c:"Poulet braisé",a:"12 rue de la Cossonnerie, Paris",p:"+33187044932",r:"4,7 (8 400 avis)",h:"ok"},
- {n:"Los Brothers",c:"Kebab, grillades",a:"73 rue Saint-Denis, Paris",p:"+33153408556",r:"4,4 (9 500 avis)",h:"ok"},
- {n:"GOMU Châtelet",c:"Burgers coréens",a:"76 rue Rambuteau, Paris",p:"",r:"4,4 (5 100 avis)",h:"ok"}]},
-lille:{name:"Lille",cc:"fr",station:"Gare Lille-Flandres",
- intro:"Lille est tout près de la Belgique. Le centre et le Vieux-Lille se visitent à pied en une demi-journée.",
- go:"Depuis Bruxelles-Midi, TGV jusqu'à Lille-Europe en 35 minutes, ou train plus lent jusqu'à Lille-Flandres. Les deux gares sont à 10 minutes du centre.",
- goTip:"Achetez le billet dans l'appli SNCF Connect ou SNCB.",
- sights:[
- {n:"Grand'Place de Lille",a:"Place du Général de Gaulle, Lille",w:"Depuis la gare, environ 8 minutes à pied par la rue Faidherbe.",d:"La grande place de Lille, avec la colonne de la Déesse et de belles façades flamandes.",tip:""},
- {n:"Vieille Bourse",a:"Vieille Bourse, Lille",w:"Juste à côté de la Grand'Place.",d:"Un bâtiment du 17e siècle avec une jolie cour intérieure, où des bouquinistes vendent des livres anciens.",tip:""},
- {n:"Vieux-Lille",a:"Rue de la Monnaie, Lille",w:"Remontez vers le nord, environ 5 minutes.",d:"Des rues pavées, des maisons en briques et de jolies boutiques. Goûtez une gaufre de chez Méert.",tip:""},
- {n:"Zoo et citadelle",a:"Parc zoologique de Lille",w:"Environ 20 minutes à pied vers l'ouest, ou bus.",d:"Un petit zoo dans le parc de la citadelle. Parfait pour votre fille.",tip:"Vérifiez les horaires d'hiver avant d'y aller."}],
- eatAfter:2,
- food:[
- {n:"El Riadh",c:"Marocain, couscous, grillades",a:"4 place des Reignaux, Lille",p:"+33320510337",r:"4,5 (8 000 avis)",h:"ok"},
- {n:"Rodizio Brazil",c:"Brésilien, grillades",a:"47 rue des Tanneurs, Lille",p:"+33758181593",r:"4,7 (7 700 avis)",h:"ok"},
- {n:"Chicken Street",c:"Poulet frit, naan",a:"239 rue des Postes, Lille",p:"+33698223906",r:"4,4 (2 800 avis)",h:"ok"},
- {n:"Chick'n Beef Postes",c:"Burgers",a:"211 rue des Postes, Lille",p:"+33320851843",r:"4,8 (4 200 avis)",h:"conf"}]},
-amsterdam:{name:"Amsterdam",cc:"nl",station:"Amsterdam Centraal",
- intro:"Amsterdam, ce sont les canaux, les vélos et les maisons étroites. Le centre se fait à pied, attention aux vélos !",
- go:"Depuis Bruxelles-Midi, Eurostar jusqu'à Amsterdam Centraal, environ 2 heures. Il faut réserver.",
- goTip:"Dans les trams et trains, payez en passant votre carte bancaire sans contact à l'entrée et à la sortie.",
- sights:[
- {n:"Place du Dam",a:"Dam, Amsterdam",w:"Depuis la gare centrale, suivez la grande rue Damrak, environ 10 minutes.",d:"La place principale, avec le Palais royal et le Monument national.",tip:""},
- {n:"Les canaux et le Jordaan",a:"Jordaan, Amsterdam",w:"Marchez vers l'ouest, environ 10 minutes.",d:"Le plus joli quartier pour se promener le long des canaux. Une croisière d'une heure permet de tout voir assis au chaud.",tip:"Les pistes cyclables sont rouges : ne marchez pas dessus."},
- {n:"Maison d'Anne Frank",a:"Westermarkt 20, Amsterdam",w:"Au bord du canal Prinsengracht, à quelques minutes.",d:"La maison où Anne Frank s'est cachée pendant la guerre. On voit la façade depuis le canal.",tip:"Entrée uniquement avec réservation en ligne, longtemps à l'avance."},
- {n:"Rijksmuseum et Museumplein",a:"Rijksmuseum, Amsterdam",w:"Tram 2 ou 12, ou 25 minutes à pied vers le sud.",d:"Le grand musée national, avec La Ronde de nuit de Rembrandt. Devant, la grande place des musées.",tip:""}],
- eatAfter:2,
- food:[
- {n:"Sefa Grill-Room",c:"Turc, grillades",a:"Westermarkt 25, Amsterdam",p:"+31207739212",r:"4,5 (3 400 avis)",h:"ok"},
- {n:"middleat",c:"Moyen-Orient, grillades",a:"Reguliersdwarsstraat 21, Amsterdam",p:"+31684233442",r:"4,6 (5 100 avis)",h:"ok"},
- {n:"Ali Ocakbaşı",c:"Turc, kebab",a:"Herengracht 558, Amsterdam",p:"+31627522070",r:"4,7 (11 300 avis)",h:"conf"},
- {n:"Dabka",c:"Libanais",a:"Oudezijds Kolk 69, Amsterdam",p:"+31204200111",r:"4,5 (4 500 avis)",h:"conf"}]},
-rotterdam:{name:"Rotterdam",cc:"nl",station:"Rotterdam Centraal",
- intro:"Rotterdam est la ville moderne des Pays-Bas, avec des bâtiments étonnants et un grand port.",
- go:"Depuis Bruxelles, train direct jusqu'à Rotterdam Centraal, environ 1 h 10 en Eurostar ou 2 h en train classique.",
- goTip:"Dans le tram et le métro, payez avec votre carte bancaire sans contact, à l'entrée et à la sortie.",
- sights:[
- {n:"Markthal",a:"Markthal, Rotterdam",w:"Depuis la gare, métro jusqu'à Blaak, ou 20 minutes à pied.",d:"Un immense marché couvert en forme d'arche, avec un plafond peint géant. Beaucoup de stands de nourriture.",tip:""},
- {n:"Maisons cubes",a:"Kubuswoningen, Rotterdam",w:"Juste en face du Markthal.",d:"Des maisons jaunes en forme de cubes penchés. Une est ouverte à la visite.",tip:""},
- {n:"Pont Érasme",a:"Erasmusbrug, Rotterdam",w:"Environ 15 minutes à pied le long de l'eau.",d:"Le grand pont blanc surnommé le Cygne. On peut le traverser à pied pour la vue sur la ville.",tip:"Il y a souvent du vent : habillez bien la petite."}],
- eatAfter:1,
- food:[
- {n:"Hkiki Burger",c:"Burgers",a:"Van Oldenbarneveltplaats 1, Rotterdam",p:"",r:"4,9 (3 500 avis)",h:"ok"},
- {n:"Palace House",c:"Restaurant",a:"Josephlaan 1, Rotterdam",p:"+31103138982",r:"4,6 (1 600 avis)",h:"ok"},
- {n:"Pistache Halab",c:"Syrien",a:"Nieuwe Binnenweg 289A, Rotterdam",p:"+31102104540",r:"4,2 (3 000 avis)",h:"conf"}]}};
+nivelles:{"name":"Nivelles","cc":"be","station":"Gare de Nivelles","intro":"Nivelles, c'est la ville d'Amir. Petite et agréable, elle se visite à pied en 2 à 3 heures, avec sa grande collégiale romane et le parc de la Dodaine pour les enfants.","go":"Depuis Bruxelles, prenez le train à Bruxelles-Midi, Bruxelles-Central ou Bruxelles-Nord, vers Nivelles ou Charleroi par Nivelles. Environ 30 à 40 minutes. Descendez à la gare de Nivelles.","goTip":"Billet SNCB dans l'appli ou au distributeur, avant de monter. La carte sans contact du métro ne marche pas dans le train.","sights":[
+ {"n":"Collégiale Sainte-Gertrude","a":"Grand-Place, 1400 Nivelles","w":"Depuis la gare, marchez tout droit vers le centre-ville en suivant la grande tour. Environ 12 minutes.","d":"Une des plus grandes églises romanes d'Europe, fondée au 7e siècle autour de l'abbaye de sainte Gertrude. Sur la tour, regardez Jean de Nivelles : un petit personnage en métal qui sonne les heures depuis des siècles.","tip":"Le 1er janvier, l'intérieur peut être fermé. L'extérieur vaut déjà le détour."},
+ {"n":"Grand-Place de Nivelles","a":"Grand'Place, 1400 Nivelles","w":"La Grand-Place est juste devant la collégiale.","d":"Le cœur de la ville, avec ses cafés, ses magasins et le perron. La spécialité locale est la tarte al djote, une tarte salée au fromage et aux bettes.","tip":"Les restaurants halal Libano's et O'Tacos sont sur cette place."},
+ {"n":"Parc de la Dodaine","a":"Boulevard de la Dodaine, 1400 Nivelles","w":"Depuis la Grand-Place, descendez vers le sud, environ 8 minutes à pied.","d":"Un grand parc avec un étang, des canards et une plaine de jeux. Parfait pour que votre fille se défoule.","tip":"Il fait nuit vers 16 h 45 : venez avant."},
+ {"n":"Tour Simone","a":"Tour Simone, Nivelles","w":"Depuis le parc, remontez vers le centre, environ 10 minutes.","d":"Une des dernières tours des anciens remparts de Nivelles, du Moyen Âge. Petite visite de 5 minutes, de l'extérieur.","tip":"Sur la tour de la collégiale, cherchez « Jean de Nivelles », le petit personnage qui frappe les heures."}],"eatAfter":1,"food":[
+ {"n":"Libano's","c":"Libanais, buffet","a":"Grand'Place 51, 1400 Nivelles","p":"+3267218003","r":"4,5 (700 avis)","h":"ok"},
+ {"n":"Damasquino","c":"Syrien","a":"Rue de Bruxelles 7, 1400 Nivelles","p":"+3267780800","r":"4,6 (560 avis)","h":"conf"},
+ {"n":"Snack Le Delissimo","c":"Snack, frites, marocain et turc","a":"Place Émile de Lalieux 5, 1400 Nivelles","p":"+3267857422","r":"4,0 (550 avis)","h":"ok"},
+ {"n":"O'Tacos","c":"Tacos français","a":"Grand'Place 29, 1400 Nivelles","p":"","r":"3,8 (760 avis)","h":"ok"}],"ord":[0,1,2,3]},
+bruges:{"name":"Bruges","cc":"be","station":"Gare de Bruges","intro":"Bruges est une ville du Moyen Âge, avec des canaux et des maisons à pignons. Le centre se visite à pied en une demi-journée.","go":"Train direct depuis Bruxelles-Midi, Central ou Nord, environ 1 heure. Descendez à la gare de Bruges (Brugge).","goTip":"En Flandre, les panneaux sont en néerlandais : Brugge = Bruges, Markt = marché.","sights":[
+ {"n":"Lac d'Amour et béguinage","a":"Minnewater, Brugge","w":"Depuis la gare, environ 10 minutes à pied vers le nord-est.","d":"Un lac calme avec des cygnes, puis le béguinage : des petites maisons blanches autour d'un jardin, où vivaient des femmes pieuses.","tip":"Parlez doucement dans le béguinage : des gens y vivent encore."},
+ {"n":"Le Markt et le beffroi","a":"Markt, Brugge","w":"Par la Breidelstraat, 2 minutes vers l'ouest.","d":"La grande place de Bruges, entourée de maisons colorées, avec le beffroi de 83 mètres. On peut monter ses 366 marches pour la vue.","tip":""},
+ {"n":"Place du Burg","a":"Burg, Brugge","w":"Remontez par la petite rue sous l'arche (Blinde-Ezelstraat), 3 minutes.","d":"La place avec l'hôtel de ville gothique, un des plus anciens de Belgique, et la basilique du Saint-Sang.","tip":""},
+ {"n":"Église Notre-Dame","a":"Mariastraat, Brugge","w":"Juste en face de l'hôpital Saint-Jean, de l'autre côté de la Mariastraat.","d":"Une grande église en briques avec la plus haute tour de Bruges. À l'intérieur, une Vierge à l'Enfant en marbre de Michel-Ange.","tip":"Entrée de l'église gratuite ; la partie musée (Michel-Ange) est payante.","ws":"Depuis la gare, environ 12 minutes à pied vers le nord-est."},
+ {"n":"Hôpital Saint-Jean","a":"Mariastraat 38, Brugge","w":"Depuis le béguinage, remontez la Katelijnestraat puis la Mariastraat, environ 8 minutes.","d":"Un des plus vieux hôpitaux d'Europe, devenu musée, avec les tableaux du peintre Hans Memling.","tip":"Musée payant, fermé le lundi. On peut voir la cour et les bâtiments gratuitement.","ws":"Depuis la gare, environ 12 minutes à pied vers le nord-est."},
+ {"n":"Quai du Rosaire (Rozenhoedkaai)","a":"Rozenhoedkaai, Brugge","w":"Suivez le canal (le Dijver) vers le nord, environ 5 minutes.","d":"La plus belle vue de Bruges : le canal, les vieilles maisons et le beffroi derrière. C'est d'ici que partent les promenades en bateau.","tip":"Le bateau (environ 30 minutes) est très agréable avec un enfant ; en hiver, il y a moins de départs et il fait froid sur l'eau."},
+ {"n":"Choco-Story, musée du chocolat","a":"Wijnzakstraat 2, Brugge","w":"Depuis le Markt, environ 4 minutes à pied vers l'est.","d":"Le musée du chocolat : son histoire, une démonstration et une dégustation à la fin. Les enfants adorent.","tip":"Payant, ouvert tous les jours ; vérifiez les horaires du 1er janvier."},
+ {"n":"Place Jan van Eyck et canal Spiegelrei","a":"Jan van Eyckplein, Brugge","w":"Environ 5 minutes vers le nord.","d":"Un quartier calme au bord de l'eau, avec la statue du peintre Jan van Eyck et de belles maisons de marchands. Moins de monde qu'au centre.","tip":""},
+ {"n":"Les moulins des remparts","a":"Kruisvest, Brugge","w":"Suivez les canaux vers l'est jusqu'aux remparts, environ 15 minutes.","d":"Quatre moulins à vent sur l'ancien rempart, au milieu de l'herbe : une balade au calme, avec de l'espace pour la petite.","tip":"Gratuit de l'extérieur ; un des moulins se visite en saison."}],"eatAfter":1,"food":[
+ {"n":"The Olive Street Food","c":"Street food méditerranéenne","a":"Wollestraat 12, Brugge","p":"+3250415096","r":"4,6 (1 600 avis)","h":"conf"},
+ {"n":"Amon","c":"Libanais","a":"Academiestraat 6, Brugge","p":"+32485874376","r":"4,4 (1 400 avis)","h":"ok"},
+ {"n":"Afghan Lemar","c":"Afghan","a":"Smedenstraat 55, Brugge","p":"+3250320745","r":"4,7 (1 100 avis)","h":"conf"},
+ {"n":"Palma Burger","c":"Burgers","a":"Vlamingstraat 12, Brugge","p":"+32487345295","r":"4,1 (1 000 avis)","h":"ok"}],"ord":[0,4,3,5,2,1,6,7,8]},
+gand:{"name":"Gand","cc":"be","station":"Gare de Gand-Saint-Pierre","intro":"Gand (Gent) est une ville étudiante très vivante, avec un vrai château fort au milieu de la ville et de beaux quais.","go":"Train depuis Bruxelles jusqu'à Gand-Saint-Pierre (Gent-Sint-Pieters), environ 35 minutes. Puis tram 1 jusqu'à Korenmarkt, environ 15 minutes.","goTip":"Le ticket de tram De Lijn s'achète dans l'appli De Lijn ou par SMS, pas dans le tram.","sights":[
+ {"n":"Graslei et Korenlei","a":"Graslei, Gent","w":"Descendez du pont vers le quai, vous y êtes.","d":"Les deux quais les plus célèbres de Gand, avec des maisons de marchands du Moyen Âge qui se reflètent dans l'eau.","tip":"","ws":"Depuis l'arrêt Korenmarkt, marchez 2 minutes vers la rivière."},
+ {"n":"Château des Comtes","a":"Sint-Veerleplein 11, Gent","w":"Suivez le quai vers le nord, environ 5 minutes.","d":"Un vrai château fort du 12e siècle, avec des tours et des remparts, en plein centre-ville. Les enfants adorent.","tip":"Fermé le 1er janvier."},
+ {"n":"Cathédrale Saint-Bavon","a":"Sint-Baafsplein, Gent","w":"Juste derrière le beffroi, 1 minute.","d":"La cathédrale abrite L'Agneau mystique des frères Van Eyck, un des tableaux les plus célèbres du monde.","tip":""},
+ {"n":"Beffroi de Gand","a":"Sint-Baafsplein, Gent","w":"2 minutes à pied, sur la place à côté.","d":"La grande tour de la ville (91 mètres), avec un dragon doré au sommet. Un ascenseur monte presque en haut pour la vue.","tip":"Payant ; ascenseur pratique avec une poussette."},
+ {"n":"Le Patershol","a":"Kraanlei, Gent","w":"Traversez le petit pont derrière le château, 2 minutes.","d":"Le plus vieux quartier de Gand : des ruelles pavées, des maisons anciennes et beaucoup de petits restaurants.","tip":""},
+ {"n":"Vrijdagmarkt","a":"Vrijdagmarkt, Gent","w":"Environ 5 minutes vers l'est, par la Kraanlei.","d":"Une grande place entourée de maisons colorées, avec la statue de Jacob van Artevelde au milieu.","tip":"Marché le vendredi matin."},
+ {"n":"Rue des graffitis (Werregarenstraat)","a":"Werregarenstraat, Gent","w":"Environ 7 minutes vers le sud, par la Langemunt puis la Hoogpoort.","d":"Une petite rue où les graffitis sont autorisés : les murs changent tout le temps. Très colorée, amusante pour les enfants.","tip":""},
+ {"n":"Pont Saint-Michel","a":"Sint-Michielsbrug, Gent","w":"Depuis la gare Saint-Pierre, prenez le tram 1 jusqu'à l'arrêt Korenmarkt (environ 10 minutes), puis 1 minute à pied.","d":"Le pont avec la plus belle vue de Gand : les trois tours d'un côté, les quais Graslei et Korenlei en dessous.","tip":""},
+ {"n":"Parc de la Citadelle","a":"Citadelpark, Gent","w":"Tram 1 depuis Korenmarkt (direction gare) jusqu'à l'arrêt près du parc, ou environ 25 minutes à pied vers le sud.","d":"Un grand parc avec des étangs, une grotte et une cascade, à côté de deux musées d'art (MSK et S.M.A.K.). Parfait pour finir la journée près de la gare.","tip":"","ws":"À 10 minutes à pied de la gare Saint-Pierre."}],"eatAfter":1,"food":[
+ {"n":"Beiruti","c":"Libanais","a":"Voldersstraat 13, Gent","p":"+32477880743","r":"4,6 (6 100 avis)","h":"conf"},
+ {"n":"Lujain Resto","c":"Syrien, chawarma, grillades","a":"Sleepstraat 23, Gent","p":"+32465595227","r":"4,6 (950 avis)","h":"ok"},
+ {"n":"Restaurant Ankara","c":"Turc","a":"Oudburg 44, Gent","p":"+3292257818","r":"4,3 (1 100 avis)","h":"conf"},
+ {"n":"Laila Tandoori","c":"Indien et pakistanais","a":"Koningin Maria Hendrikaplein 66, Gent","p":"+3293772560","r":"4,6 (1 100 avis)","h":"ok"}],"ord":[7,0,1,4,5,6,3,2,8]},
+anvers:{"name":"Anvers","cc":"be","station":"Gare d'Anvers-Central","intro":"Anvers (Antwerpen) est la ville du port et du diamant. Sa gare est une des plus belles du monde, et la vieille ville est à 20 minutes à pied.","go":"Train depuis Bruxelles jusqu'à Anvers-Central (Antwerpen-Centraal), environ 45 minutes.","goTip":"Regardez le grand hall de la gare en arrivant : on dirait un palais.","sights":[
+ {"n":"Gare d'Anvers-Central","a":"Koningin Astridplein 27, Antwerpen","w":"Vous y êtes en descendant du train.","d":"Construite en 1905, avec une grande coupole et des marbres. On l'appelle la cathédrale des chemins de fer.","tip":""},
+ {"n":"Le Meir","a":"Meir, Antwerpen","w":"Revenez devant la gare et prenez la grande rue piétonne (De Keyserlei puis le Meir), vers l'ouest.","d":"La grande rue commerçante d'Anvers, avec de beaux bâtiments anciens et beaucoup de magasins.","tip":"Magasins fermés le 1er janvier."},
+ {"n":"Grote Markt et cathédrale","a":"Grote Markt, Antwerpen","w":"La cathédrale est à 2 minutes ; la Grote Markt est juste derrière.","d":"La place de l'hôtel de ville, avec la fontaine de Brabo, et juste à côté la cathédrale Notre-Dame et sa tour de 123 mètres.","tip":"","ws":"Depuis la gare, suivez le Meir tout droit, environ 20 minutes."},
+ {"n":"Het Steen","a":"Steenplein 1, Antwerpen","w":"Descendez vers le fleuve, 3 minutes.","d":"Le petit château au bord de l'Escaut, le plus vieux bâtiment de la ville. Belle vue sur le fleuve.","tip":""},
+ {"n":"Zoo d'Anvers","a":"Koningin Astridplein 20, Antwerpen","w":"Juste à côté de la gare : en sortant, l'entrée est sur la droite.","d":"Un des plus vieux zoos du monde, en pleine ville : éléphants, girafes, pingouins, aquarium. Idéal avec un petit enfant.","tip":"Payant ; prévoyez 2 à 3 heures. Vérifiez les horaires d'hiver (ferme tôt)."},
+ {"n":"Maison de Rubens","a":"Wapper 9-11, Antwerpen","w":"Au milieu du Meir, tournez à gauche dans la Wapper, 1 minute.","d":"La maison et l'atelier du grand peintre Rubens, avec un joli jardin.","tip":"Musée payant, en partie en travaux : vérifiez sur le site ce qui est ouvert. Fermé le lundi."},
+ {"n":"Vlaeykensgang","a":"Oude Koornmarkt 16, Antwerpen","w":"Continuez vers la cathédrale, environ 10 minutes ; l'entrée est une petite porte au numéro 16 de la Oude Koornmarkt.","d":"Une ruelle cachée du 16e siècle, très calme, à deux pas de la cathédrale. On a l'impression de remonter le temps.","tip":"Gratuit. Parlez doucement : des gens habitent ici."},
+ {"n":"MAS, musée et vue sur la ville","a":"Hanzestedenplaats 1, Antwerpen","w":"Suivez le fleuve vers le nord, environ 15 minutes.","d":"Une tour en pierre rouge au bord du port. Les escalators montent jusqu'au toit : la vue sur Anvers est gratuite.","tip":"Toit gratuit pendant les heures d'ouverture ; les salles du musée sont payantes. Fermé le lundi."}],"eatAfter":2,"food":[
+ {"n":"Spice Bazaar","c":"Indien","a":"Groenplaats 14, Antwerpen","p":"+32494667568","r":"4,7 (1 700 avis)","h":"ok"},
+ {"n":"O Mandarin","c":"Libanais, grillades","a":"Statiestraat 18, Antwerpen","p":"+32466414101","r":"3,9 (2 000 avis)","h":"ok"},
+ {"n":"El Rodizio Zuid","c":"Brésilien, grillades","a":"Kloosterstraat 52, Antwerpen","p":"+3232489676","r":"4,7 (2 800 avis)","h":"ok"},
+ {"n":"El Warda","c":"Marocain","a":"Draakstraat 4, Antwerpen","p":"+3232393113","r":"4,3 (880 avis)","h":"conf"}],"ord":[0,4,1,5,6,2,3,7]},
+paris:{"name":"Paris","cc":"fr","station":"Gare du Nord, Paris","intro":"Paris est très grande : choisissez 2 ou 3 lieux par jour. Le métro est le plus rapide pour passer d'un quartier à l'autre.","go":"Depuis Bruxelles-Midi, le train Eurostar va à Paris-Gare du Nord en 1 h 25 environ. Il faut réserver à l'avance.","goTip":"À Paris, achetez les tickets de métro dans l'appli RATP ou Bonjour RATP, ou aux machines des stations.","sights":[
+ {"n":"Notre-Dame et l'île de la Cité","a":"Parvis Notre-Dame, Paris","w":"Redescendez à la station Anvers (métro 2), changez à Barbès-Rochechouart pour le métro 4 jusqu'à Cité.","d":"La cathédrale, rouverte en décembre 2024 après l'incendie de 2019. L'entrée est gratuite, avec parfois de la file.","tip":"","ws":"Depuis la Gare du Nord, RER B ou D jusqu'à Châtelet, puis 10 minutes à pied. Ou demandez à Google Maps."},
+ {"n":"Le Louvre","a":"Pyramide du Louvre, Paris","w":"Traversez le Pont Neuf puis longez la Seine vers l'ouest, environ 12 minutes.","d":"Le plus grand musée du monde et sa pyramide de verre. Même sans entrer, la cour et le jardin des Tuileries sont superbes.","tip":"Le musée est fermé le 1er janvier et le mardi. Réservation conseillée."},
+ {"n":"Champs-Élysées et Arc de Triomphe","a":"Arc de Triomphe, Paris","w":"Remontez les Champs-Élysées à pied (environ 30 minutes) ou métro 1 de Concorde jusqu'à Charles de Gaulle-Étoile.","d":"La plus célèbre avenue de Paris, et l'Arc de Triomphe tout en haut.","tip":""},
+ {"n":"Tour Eiffel","a":"Tour Eiffel, Paris","w":"Descendez les jardins du Trocadéro et traversez le pont d'Iéna, environ 10 minutes.","d":"Le symbole de Paris. La plus belle vue est depuis le Trocadéro, en face. Le soir, elle scintille 5 minutes au début de chaque heure.","tip":"Pour monter, réservez sur le site officiel."},
+ {"n":"Sainte-Chapelle","a":"8 Boulevard du Palais, Paris","w":"Environ 5 minutes à pied à l'ouest, boulevard du Palais.","d":"Une chapelle aux murs presque entièrement en vitraux : par beau temps, c'est magnifique.","tip":"Payant, contrôle de sécurité à l'entrée. Réservez en ligne pour moins attendre."},
+ {"n":"Jardin des Tuileries","a":"Jardin des Tuileries, Paris","w":"Juste à côté du Louvre : passez sous le petit arc du Carrousel.","d":"Le grand jardin entre le Louvre et la Concorde, avec des bassins et des chaises. Gratuit, idéal pour une pause avec la petite.","tip":""},
+ {"n":"Place de la Concorde","a":"Place de la Concorde, Paris","w":"Au bout du jardin, environ 10 minutes.","d":"La plus grande place de Paris, avec l'obélisque égyptien et ses fontaines. Vue sur les Champs-Élysées.","tip":""},
+ {"n":"Trocadéro","a":"Place du Trocadéro, Paris","w":"De l'Arc de Triomphe, environ 15 minutes à pied par l'avenue Kléber, ou métro 6 jusqu'à Trocadéro.","d":"La plus belle vue sur la tour Eiffel, depuis l'esplanade en hauteur. C'est l'endroit des photos.","tip":""},
+ {"n":"Montmartre et le Sacré-Cœur","a":"35 Rue du Chevalier de la Barre, Paris","w":"Depuis la Gare du Nord, environ 20 minutes à pied, ou métro 2 jusqu'à Anvers ; puis le funiculaire pour monter.","d":"La basilique blanche en haut de la colline de Montmartre, avec une vue sur tout Paris. Juste à côté, la place du Tertre et ses peintres.","tip":"Le funiculaire marche avec un ticket de métro : pratique avec la poussette."}],"eatAfter":1,"food":[
+ {"n":"Black & White Burger Châtelet","c":"Burgers","a":"31 rue Saint-Denis, Paris","p":"+33142369091","r":"4,3 (10 000 avis)","h":"ok"},
+ {"n":"PB Poulet Braisé Châtelet","c":"Poulet braisé","a":"12 rue de la Cossonnerie, Paris","p":"+33187044932","r":"4,7 (8 400 avis)","h":"ok"},
+ {"n":"Los Brothers","c":"Kebab, grillades","a":"73 rue Saint-Denis, Paris","p":"+33153408556","r":"4,4 (9 500 avis)","h":"ok"},
+ {"n":"GOMU Châtelet","c":"Burgers coréens","a":"76 rue Rambuteau, Paris","p":"","r":"4,4 (5 100 avis)","h":"ok"}],"ord":[8,0,4,1,5,6,2,7,3]},
+lille:{"name":"Lille","cc":"fr","station":"Gare Lille-Flandres","intro":"Lille est tout près de la Belgique. Le centre et le Vieux-Lille se visitent à pied en une demi-journée.","go":"Depuis Bruxelles-Midi, TGV jusqu'à Lille-Europe en 35 minutes, ou train plus lent jusqu'à Lille-Flandres. Les deux gares sont à 10 minutes du centre.","goTip":"Achetez le billet dans l'appli SNCF Connect ou SNCB.","sights":[
+ {"n":"Grand'Place de Lille","a":"Place du Général de Gaulle, Lille","w":"Environ 10 minutes à pied vers le nord.","d":"La grande place de Lille, avec la colonne de la Déesse et de belles façades flamandes.","tip":"","ws":"Depuis la gare, environ 8 minutes à pied par la rue Faidherbe."},
+ {"n":"Vieille Bourse","a":"Vieille Bourse, Lille","w":"Juste à côté de la Grand'Place.","d":"Un bâtiment du 17e siècle avec une jolie cour intérieure, où des bouquinistes vendent des livres anciens.","tip":""},
+ {"n":"Vieux-Lille","a":"Rue de la Monnaie, Lille","w":"Remontez vers le nord, environ 5 minutes.","d":"Des rues pavées, des maisons en briques et de jolies boutiques. Goûtez une gaufre de chez Méert.","tip":""},
+ {"n":"Zoo et citadelle","a":"Parc zoologique de Lille","w":"Environ 20 minutes à pied vers l'ouest, ou bus.","d":"Un petit zoo dans le parc de la citadelle. Parfait pour votre fille.","tip":"Vérifiez les horaires d'hiver avant d'y aller."},
+ {"n":"Cathédrale Notre-Dame-de-la-Treille","a":"Place Gilleson, Lille","w":"2 minutes à l'ouest, place Gilleson.","d":"La cathédrale du Vieux-Lille, avec une façade moderne en marbre très fin, presque transparent.","tip":"Entrée gratuite."},
+ {"n":"Hospice Comtesse","a":"32 Rue de la Monnaie, Lille","w":"Dans la rue de la Monnaie, au numéro 32.","d":"Un ancien hôpital du Moyen Âge devenu musée, avec une belle cour et une grande salle en bois.","tip":"Payant, fermé le mardi."},
+ {"n":"Palais des Beaux-Arts","a":"Place de la République, Lille","w":"Depuis la gare Lille-Flandres, environ 12 minutes à pied vers le sud-ouest, ou métro 1 jusqu'à République-Beaux-Arts.","d":"Un des plus grands musées de France, dans un palais : peintures, sculptures et grandes maquettes de villes.","tip":"Payant, fermé le mardi. Gratuit le 1er dimanche du mois."},
+ {"n":"Méert, les gaufres de Lille","a":"27 Rue Esquermoise, Lille","w":"Revenez sur la Grand'Place et prenez la rue Esquermoise, 2 minutes.","d":"Une pâtisserie très ancienne (1761), célèbre pour ses gaufres fourrées à la vanille. Un vrai goûter lillois.","tip":"Il y a souvent la queue : c'est rapide."}],"eatAfter":2,"food":[
+ {"n":"El Riadh","c":"Marocain, couscous, grillades","a":"4 place des Reignaux, Lille","p":"+33320510337","r":"4,5 (8 000 avis)","h":"ok"},
+ {"n":"Rodizio Brazil","c":"Brésilien, grillades","a":"47 rue des Tanneurs, Lille","p":"+33758181593","r":"4,7 (7 700 avis)","h":"ok"},
+ {"n":"Chicken Street","c":"Poulet frit, naan","a":"239 rue des Postes, Lille","p":"+33698223906","r":"4,4 (2 800 avis)","h":"ok"},
+ {"n":"Chick'n Beef Postes","c":"Burgers","a":"211 rue des Postes, Lille","p":"+33320851843","r":"4,8 (4 200 avis)","h":"conf"}],"ord":[6,0,1,7,2,5,4,3]},
+amsterdam:{"name":"Amsterdam","cc":"nl","station":"Amsterdam Centraal","intro":"Amsterdam, ce sont les canaux, les vélos et les maisons étroites. Le centre se fait à pied, attention aux vélos !","go":"Depuis Bruxelles-Midi, Eurostar jusqu'à Amsterdam Centraal, environ 2 heures. Il faut réserver.","goTip":"Dans les trams et trains, payez en passant votre carte bancaire sans contact à l'entrée et à la sortie.","sights":[
+ {"n":"Place du Dam","a":"Dam, Amsterdam","w":"Revenez vers la gare et suivez la grande rue Damrak, environ 20 minutes.","d":"La place principale, avec le Palais royal et le Monument national.","tip":"","ws":"Depuis la gare centrale, suivez la grande rue Damrak, environ 10 minutes."},
+ {"n":"Les canaux et le Jordaan","a":"Jordaan, Amsterdam","w":"Marchez vers l'ouest, environ 10 minutes.","d":"Le plus joli quartier pour se promener le long des canaux. Une croisière d'une heure permet de tout voir assis au chaud.","tip":"Les pistes cyclables sont rouges : ne marchez pas dessus."},
+ {"n":"Maison d'Anne Frank","a":"Westermarkt 20, Amsterdam","w":"Au bord du canal Prinsengracht, à quelques minutes.","d":"La maison où Anne Frank s'est cachée pendant la guerre. On voit la façade depuis le canal.","tip":"Entrée uniquement avec réservation en ligne, longtemps à l'avance."},
+ {"n":"Rijksmuseum et Museumplein","a":"Rijksmuseum, Amsterdam","w":"Environ 15 minutes à pied vers le sud, ou en tram (suivez la carte).","d":"Le grand musée national, avec La Ronde de nuit de Rembrandt. Devant, la grande place des musées.","tip":""},
+ {"n":"Le Begijnhof","a":"Begijnhof, Amsterdam","w":"Environ 15 minutes vers le sud ; l'entrée est une petite porte sur la place Spui.","d":"Une cour cachée et silencieuse avec de vieilles maisons, dont la plus ancienne maison en bois d'Amsterdam.","tip":"Gratuit. Parlez doucement : des gens y habitent."},
+ {"n":"Marché aux fleurs (Bloemenmarkt)","a":"Singel, Amsterdam","w":"5 minutes à pied vers le sud-est, le long du canal Singel.","d":"Le marché aux fleurs flottant, sur des bateaux le long du canal : tulipes, bulbes et souvenirs.","tip":""},
+ {"n":"Vondelpark","a":"Vondelpark, Amsterdam","w":"À 5 minutes à l'ouest du Rijksmuseum.","d":"Le grand parc d'Amsterdam, avec des étangs, des ponts et des aires de jeux pour enfants.","tip":"Gratuit."},
+ {"n":"NEMO, musée des sciences","a":"Oosterdok 2, Amsterdam","w":"Depuis la gare centrale, environ 10 minutes à pied vers l'est, le long de l'eau.","d":"Un musée des sciences où les enfants touchent et essaient tout. Le bâtiment vert ressemble à un bateau ; son toit en escalier offre une belle vue.","tip":"Payant ; réservez en ligne pendant les vacances."}],"eatAfter":2,"food":[
+ {"n":"Sefa Grill-Room","c":"Turc, grillades","a":"Westermarkt 25, Amsterdam","p":"+31207739212","r":"4,5 (3 400 avis)","h":"ok"},
+ {"n":"middleat","c":"Moyen-Orient, grillades","a":"Reguliersdwarsstraat 21, Amsterdam","p":"+31684233442","r":"4,6 (5 100 avis)","h":"ok"},
+ {"n":"Ali Ocakbaşı","c":"Turc, kebab","a":"Herengracht 558, Amsterdam","p":"+31627522070","r":"4,7 (11 300 avis)","h":"conf"},
+ {"n":"Dabka","c":"Libanais","a":"Oudezijds Kolk 69, Amsterdam","p":"+31204200111","r":"4,5 (4 500 avis)","h":"conf"}],"ord":[7,0,1,2,4,5,3,6]},
+rotterdam:{"name":"Rotterdam","cc":"nl","station":"Rotterdam Centraal","intro":"Rotterdam est la ville moderne des Pays-Bas, avec des bâtiments étonnants et un grand port.","go":"Depuis Bruxelles, train direct jusqu'à Rotterdam Centraal, environ 1 h 10 en Eurostar ou 2 h en train classique.","goTip":"Dans le tram et le métro, payez avec votre carte bancaire sans contact, à l'entrée et à la sortie.","sights":[
+ {"n":"Markthal","a":"Markthal, Rotterdam","w":"Depuis la gare, métro jusqu'à Blaak, ou 20 minutes à pied.","d":"Un immense marché couvert en forme d'arche, avec un plafond peint géant. Beaucoup de stands de nourriture.","tip":""},
+ {"n":"Maisons cubes","a":"Kubuswoningen, Rotterdam","w":"Juste en face du Markthal.","d":"Des maisons jaunes en forme de cubes penchés. Une est ouverte à la visite.","tip":""},
+ {"n":"Pont Érasme","a":"Erasmusbrug, Rotterdam","w":"Environ 20 minutes à pied le long de la Meuse (la Maas), vers l'est.","d":"Le grand pont blanc surnommé le Cygne. On peut le traverser à pied pour la vue sur la ville.","tip":"Il y a souvent du vent : habillez bien la petite."},
+ {"n":"Euromast","a":"Parkhaven 20, Rotterdam","w":"Environ 10 minutes à pied, à travers le parc (Het Park).","d":"Une tour de 185 mètres avec une vue sur toute la ville et le port.","tip":"Payant."},
+ {"n":"Le vieux port (Oude Haven)","a":"Oude Haven, Rotterdam","w":"Juste au pied des maisons cubes.","d":"Le plus vieux port de Rotterdam, avec de vieux bateaux, entouré de cafés et de grands immeubles modernes.","tip":""},
+ {"n":"Hotel New York et Kop van Zuid","a":"Koninginnenhoofd 1, Rotterdam","w":"Traversez le pont Érasme puis suivez le quai, environ 10 minutes.","d":"L'ancien bâtiment de la compagnie des bateaux vers l'Amérique, au bout d'une presqu'île, avec la vue sur les gratte-ciel.","tip":""},
+ {"n":"Depot Boijmans","a":"Museumpark 24, Rotterdam","w":"Environ 25 minutes à pied vers l'ouest, ou en tram (suivez la carte).","d":"Un bâtiment rond couvert de miroirs, où l'on voit les réserves d'un grand musée. Le toit avec des arbres offre une belle vue.","tip":"Payant ; vérifiez les horaires."},
+ {"n":"Zoo de Rotterdam (Blijdorp)","a":"Blijdorplaan 8, Rotterdam","w":"Revenez à la gare Rotterdam Centraal (en métro ou en tram), puis environ 15 minutes à pied vers le nord.","d":"Un grand zoo avec un aquarium (Oceanium) : idéal pour la petite.","tip":"Payant ; prévoyez au moins 3 heures.","ws":"Depuis la gare Rotterdam Centraal, environ 15 minutes à pied vers le nord."},
+ {"n":"Église Saint-Laurent (Laurenskerk)","a":"Grotekerkplein 27, Rotterdam","w":"Juste derrière le Markthal, 2 minutes.","d":"La seule grande église médiévale qui a survécu au bombardement de 1940. Un symbole de la ville.","tip":""}],"eatAfter":1,"food":[
+ {"n":"Hkiki Burger","c":"Burgers","a":"Van Oldenbarneveltplaats 1, Rotterdam","p":"","r":"4,9 (3 500 avis)","h":"ok"},
+ {"n":"Palace House","c":"Restaurant","a":"Josephlaan 1, Rotterdam","p":"+31103138982","r":"4,6 (1 600 avis)","h":"ok"},
+ {"n":"Pistache Halab","c":"Syrien","a":"Nieuwe Binnenweg 289A, Rotterdam","p":"+31102104540","r":"4,2 (3 000 avis)","h":"conf"}],"ord":[0,8,1,4,6,3,2,5,7]}};
 let CPK={};try{CPK=JSON.parse(localStorage.getItem('bxl-cpick')||'{}')}catch(e){}
 const cpSave=()=>{try{localStorage.setItem('bxl-cpick',JSON.stringify(CPK))}catch(e){}};
-const cpSel=cid=>(CPK[cid]||[]).filter(i=>CITY[cid]&&CITY[cid].sights[i]).sort((a,b)=>a-b);
-function buildCity(cid){const C=CITY[cid];if(!C)return null;const st=[{k:"metro",t:"Aller à "+C.name,s:C.go,tip:C.goTip,map:here(C.station,"transit")}];let prev=C.station,pi=-1;
- const sel=cpSel(cid),use=sel.length?sel:C.sights.map((_,i)=>i),eatAt=sel.length?(sel.length>1?use[Math.floor((use.length-1)/2)]:-1):C.eatAfter;
- use.forEach(i=>{const x=C.sights[i];st.push({k:"walk",t:"Vers : "+x.n,s:i===pi+1?x.w:`Prochaine étape : ${x.n}. Suivez la carte et le chemin écrit rue par rue ci-dessous.`,tip:"",map:dir(prev,x.a,"walking")},{k:"visit",t:x.n,s:x.d,tip:x.tip,map:find(x.a),vid:"c-"+cid+"-"+i});prev=x.a;pi=i;
+const cO=C=>C.ord||C.sights.map((_,i)=>i);
+const cpSel=cid=>{const C=CITY[cid];if(!C)return[];const a=CPK[cid]||[];return cO(C).filter(i=>a.includes(i))};
+function buildCity(cid){const C=CITY[cid];if(!C)return null;const st=[{k:"metro",t:"Aller à "+C.name,s:C.go,tip:C.goTip,map:here(C.station,"transit")}];let prev=C.station,pi=-1;const O=cO(C),PL=(typeof CLL!=='undefined'&&CLL[cid])||null;let pll=PL?PL.st:null;
+ const sel=cpSel(cid),use=sel.length?sel:O,eatAt=sel.length?(sel.length>1?use[Math.floor((use.length-1)/2)]:-1):C.eatAfter;
+ use.forEach(i=>{const x=C.sights[i];const xl=PL?PL.s[i]:null;st.push({k:"walk",ll:xl,from:pll,t:"Vers : "+x.n,s:O.indexOf(i)===O.indexOf(pi)+1?x.w:pi<0&&x.ws?x.ws:`Prochaine étape : ${x.n}. Suivez la carte et le chemin écrit rue par rue ci-dessous.`,tip:"",map:dir(prev,x.a,"walking")},{k:"visit",ll:xl,t:x.n,s:x.d,tip:x.tip,map:find(x.a),vid:"c-"+cid+"-"+i});prev=x.a;pi=i;pll=xl;
   if(i===eatAt){const f=C.food.filter(o=>o.h==="ok").slice(0,3);st.push({k:"food",t:"Pause repas halal",s:"Près d'ici : "+f.map(o=>`${o.n} (${o.c}), ${o.a}`).join(" ; ")+". Tous les détails sont dans la page, rubrique Manger halal.",tip:"Le 1er janvier, appelez avant : les horaires changent.",map:find(f[0].n+", "+f[0].a)})}});
  st.push({k:"home",t:"Retour",city:cid});
  return{id:"city:"+cid,n:"",name:(sel.length?"Ma visite de ":"Visite de ")+C.name,steps:st}}
@@ -1287,15 +1276,15 @@ function cityRet(s,r){const C=CITY[s.city],home=r.id==="home";
 let cityId="bxl";
 function drawCity(cid){const C=CITY[cid];g('cgT').textContent="Visiter "+C.name;g('cgIntro').textContent=C.intro;g('cgGo').textContent=C.go;
  g('cgTrain').href=here(C.station,"transit");g('cgTrain').textContent="Trajet jusqu'à "+C.name+" depuis ma position";
- {const sg=C.sights.slice(0,9),u=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(C.station)}&destination=${encodeURIComponent(sg[sg.length-1].a)}&waypoints=${encodeURIComponent(sg.slice(0,-1).map(x=>x.a).join('|'))}&travelmode=walking`;let a=g('cgMap');if(!a){a=document.createElement('a');a.id='cgMap';a.className='btn yel';a.target='_blank';a.rel='noopener';g('cgSights').before(a)}a.href=u;a.textContent='🗺️ Voir la carte de toute la visite ('+C.name+')'}
- g('cgSights').innerHTML=C.sights.map((x,i)=>`<div class="resto"><b>${i+1}. ${x.n}</b><span>${x.d}</span>${x.tip?`<span class="meta">${x.tip}</span>`:''}<span class="meta">${x.a}</span>
+ {const sg=(cpSel(cid).length?cpSel(cid):cO(C)).slice(0,9).map(i=>C.sights[i]),u=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(C.station)}&destination=${encodeURIComponent(sg[sg.length-1].a)}&waypoints=${encodeURIComponent(sg.slice(0,-1).map(x=>x.a).join('|'))}&travelmode=walking`;let a=g('cgMap');if(!a){a=document.createElement('a');a.id='cgMap';a.className='btn yel';a.target='_blank';a.rel='noopener';g('cgSights').before(a)}a.href=u;a.textContent='🗺️ Voir la carte de toute la visite ('+C.name+')'}
+ g('cgSights').innerHTML=cO(C).map((i,k)=>[C.sights[i],i,k]).map(([x,i,k])=>`<div class="resto"><b>${k+1}. ${x.n}</b><span>${x.d}</span>${x.tip?`<span class="meta">${x.tip}</span>`:''}<span class="meta">${x.a}</span>
  <div class="acts"><button class="${cpSel(cid).includes(i)?'yel':'ghost'}" data-cpick="${i}" aria-pressed="${cpSel(cid).includes(i)}" type="button">${cpSel(cid).includes(i)?'✓ Dans ma visite':'＋ Ajouter à ma visite'}</button><a class="btn ghost" href="${here(x.a,"transit")}" target="_blank" rel="noopener">Itinéraire</a><button class="ghost" data-csay="${i}">Écouter</button></div><span class="seen" data-seen="c-${cid}-${i}"></span></div>`).join('');
  {const n=cpSel(cid).length;g('cgStart').textContent=n?`Démarrer ma visite (${n} lieu${n>1?'x':''})`:'Démarrer le guidage (tous les lieux)';g('cgPickMsg').innerHTML=n?`<b>${n} lieu${n>1?'x':''} choisi${n>1?'s':''}</b> : ${cpSel(cid).map(i=>esc(C.sights[i].n)).join(' → ')}. <button class="ghost sm" data-cpclear type="button">Tout retirer</button>`:"Touchez « ＋ Ajouter à ma visite » sur les lieux qui vous plaisent : le guidage passera seulement par eux, dans le bon ordre. Sans choix, il passe par tous les lieux."}
  g('cgFood').innerHTML=C.food.map(f=>`<div class="resto"><b>${f.n}</b><span class="meta">${f.c} · ★ ${f.r}</span><span class="${f.h==='ok'?'ok':'conf'}">${f.h==='ok'?'Affiché halal':'Halal à confirmer'}</span><span>${f.a}</span>
  <div class="acts"><a class="btn ghost" href="${find(f.n+', '+f.a)}" target="_blank" rel="noopener">Itinéraire</a>${f.p?`<a class="btn ghost" href="tel:${f.p}">Appeler ${f.p}</a>`:''}</div></div>`).join('');
  try{drawSeen()}catch(e){}}
 g('cgStart').onclick=()=>openGuide("city:"+cityId,0);
-g('cgSay').onclick=()=>{const C=CITY[cityId];speak(`${C.intro} Pour y aller : ${C.go} Les lieux, dans l'ordre : ${C.sights.map(x=>x.n).join(', ')}. Appuyez sur Démarrer le guidage.`)};
+g('cgSay').onclick=()=>{const C=CITY[cityId];speak(`${C.intro} Pour y aller : ${C.go} Les lieux, dans l'ordre : ${cO(C).map(i=>C.sights[i].n).join(', ')}. Appuyez sur Démarrer le guidage.`)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cpick],[data-cpclear]');if(!b)return;const a=CPK[cityId]||[];
  if(b.dataset.cpclear!=null){CPK[cityId]=[];cpSave();drawCity(cityId);toast('Choix retirés : le guidage passera par tous les lieux.');return}
  const i=+b.dataset.cpick,on=a.includes(i);CPK[cityId]=on?a.filter(x=>x!==i):[...a,i];cpSave();const n=CPK[cityId].length;drawCity(cityId);toast(on?`Retiré de votre visite (${n} lieu${n>1?'x':''})`:`Ajouté à votre visite (${n} lieu${n>1?'x':''})`)});
@@ -1312,14 +1301,14 @@ g('city').onchange=e=>{setCity(e.target.value);const C=CITY[cityId];toast(C?`${C
 setCountry("be","bxl");
 
 const CLL={
-nivelles:{st:[50.5985,4.3283],s:[[50.59752,4.32486],[50.59723,4.32431],[50.59424,4.32158]],f:[[50.59726,4.32248],[50.59877,4.32485],[50.59889,4.32759],[50.59692,4.32381]]},
-bruges:{st:[51.1972,3.2165],s:[[51.19953,3.22398],[51.20871,3.2244],[51.20842,3.22679]],f:[[51.20754,3.22596],[51.21123,3.2246],[51.20494,3.21403],[51.20976,3.2249]]},
-gand:{st:[51.0359,3.7106],s:[[51.05481,3.72077],[51.05718,3.72077],[51.05333,3.72606]],f:[[51.05211,3.72264],[51.06053,3.7251],[51.05829,3.72443],[51.03719,3.71002]]},
-anvers:{st:[51.2172,4.4211],s:[[51.21602,4.42105],[51.21847,4.40521],[51.22117,4.40035],[51.22277,4.39742]],f:[[51.21977,4.40088],[51.19747,4.42366],[51.1772,4.35636],[51.20651,4.43051]]},
-paris:{st:[48.87957,2.35721],s:[[48.85324,2.3484],[48.86099,2.33584],[48.87378,2.29504],[48.85826,2.2945]],f:[[48.85989,2.34809],[48.8616,2.34846],[48.86162,2.34901],[48.86227,2.34926]]},
-lille:{st:[50.63638,3.07053],s:[[50.63689,3.06474],[50.63705,3.06402],[50.64162,3.06185],[50.63794,3.04611]],f:[[50.63718,3.06804],[50.63419,3.06593],[50.62004,3.05155],[50.6208,3.05217]]},
-amsterdam:{st:[52.3789,4.90058],s:[[52.37312,4.89235],[52.37542,4.8811],[52.37494,4.88432],[52.35984,4.88504]],f:[[52.37388,4.88381],[52.36664,4.88999],[52.36488,4.89776],[52.37587,4.90091]]},
-rotterdam:{st:[51.92506,4.46923],s:[[51.91977,4.48626],[51.92039,4.49013],[51.90961,4.48546]],f:[[51.92012,4.47944],[51.91994,4.46704],[51.91305,4.45873]]}};
+nivelles:{"st":[50.5985,4.3283],"s":[[50.59752,4.32486],[50.59723,4.32431],[50.59424,4.32158],[50.59675,4.31965]],"f":[[50.59726,4.32248],[50.59877,4.32485],[50.59889,4.32759],[50.59692,4.32381]]},
+bruges:{"st":[51.1972,3.2165],"s":[[51.19953,3.22398],[51.20871,3.2244],[51.20842,3.22679],[51.20463,3.22448],[51.204,3.22397],[51.20698,3.22704],[51.21081,3.22628],[51.21159,3.22585],[51.21548,3.23811]],"f":[[51.20754,3.22596],[51.21123,3.2246],[51.20494,3.21403],[51.20976,3.2249]]},
+gand:{"st":[51.0359,3.7106],"s":[[51.05481,3.72077],[51.05718,3.72077],[51.05333,3.72606],[51.05366,3.72479],[51.05792,3.72263],[51.05679,3.72625],[51.05594,3.72478],[51.05387,3.72056],[51.03813,3.7185]],"f":[[51.05211,3.72264],[51.06053,3.7251],[51.05829,3.72443],[51.03719,3.71002]]},
+anvers:{"st":[51.2172,4.4211],"s":[[51.21602,4.42105],[51.21847,4.40521],[51.22117,4.40035],[51.22277,4.39742],[51.21644,4.42342],[51.21701,4.40964],[51.21988,4.39963],[51.22894,4.40473]],"f":[[51.21977,4.40088],[51.19747,4.42366],[51.1772,4.35636],[51.20651,4.43051]]},
+paris:{"st":[48.87957,2.35721],"s":[[48.85324,2.3484],[48.86099,2.33584],[48.87378,2.29504],[48.85826,2.2945],[48.85539,2.34499],[48.86357,2.32696],[48.86557,2.32122],[48.86195,2.28847],[48.88681,2.34302]],"f":[[48.85989,2.34809],[48.8616,2.34846],[48.86162,2.34901],[48.86227,2.34926]]},
+lille:{"st":[50.63638,3.07053],"s":[[50.63689,3.06474],[50.63705,3.06402],[50.64162,3.06185],[50.63794,3.04611],[50.64018,3.06281],[50.64193,3.06317],[50.63046,3.06281],[50.63778,3.06189]],"f":[[50.63718,3.06804],[50.63419,3.06593],[50.62004,3.05155],[50.6208,3.05217]]},
+amsterdam:{"st":[52.3789,4.90058],"s":[[52.37312,4.89235],[52.37542,4.8811],[52.37494,4.88432],[52.35984,4.88504],[52.3694,4.88996],[52.36693,4.89076],[52.3572,4.86412],[52.37385,4.91211]],"f":[[52.37388,4.88381],[52.36664,4.88999],[52.36488,4.89776],[52.37587,4.90091]]},
+rotterdam:{"st":[51.92506,4.46923],"s":[[51.91977,4.48626],[51.92039,4.49013],[51.90961,4.48546],[51.9054,4.4666],[51.92085,4.49264],[51.90409,4.48451],[51.9138,4.47122],[51.92669,4.45165],[51.92155,4.48545]],"f":[[51.92012,4.47944],[51.91994,4.46704],[51.91305,4.45873]]}};
 var cmap=null;
 function drawPlaces(){const el=g('placeMap');if(!el)return;if(g('tourSec'))g('tourSec').hidden=cityId!=='bxl';if(g('nowSec'))g('nowSec').hidden=cityId!=='bxl'||new Date()>new Date('2027-01-03T23:59');if(cmap){try{cmap.remove()}catch(x){}cmap=null}
  if(typeof L==='undefined'){el.innerHTML='<p class="tmeta" style="padding:12px">La carte a besoin d\'Internet. Elle s\'affichera dès que le réseau revient.</p>';return}
@@ -1336,7 +1325,7 @@ function drawPlaces(){const el=g('placeMap');if(!el)return;if(g('tourSec'))g('to
   SHOPS.forEach((o,i)=>add(o.ll,'🛍','m',`<b>${esc(o.n)}</b><br>${esc(o.c)}`+btn('s'+i)+go(o.ll)));
  }else{const C=CITY[cityId],P=CLL[cityId];if(!P)return;
   add(P.st,'G','s',`<b>${esc(C.station)}</b><br>Arrivée en train`);
-  C.sights.forEach((x,i)=>add(P.s[i],i+1,'',`<b>${i+1}. ${esc(x.n)}</b><br>${esc(x.d||'')}`+go(P.s[i])));
+  cO(C).forEach((i,k)=>{const x=C.sights[i];add(P.s[i],k+1,'',`<b>${k+1}. ${esc(x.n)}</b><br>${esc(x.d||'')}`+go(P.s[i]))});
   C.food.forEach((o,i)=>add(P.f[i],'🍽','f',`<b>${esc(o.n)}</b><br>${esc(o.a)}`+go(P.f[i])));}
  if(lastLL&&Date.now()-lastAt<600000){L.circleMarker(lastLL,{radius:9,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1}).addTo(cmap).bindPopup('Vous êtes ici');}
  cmap.fitBounds(L.latLngBounds(pts).pad(0.1));}
@@ -1375,6 +1364,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["22","27 décembre 2026","35 nouveaux lieux dans les autres villes (Bruges 9, Gand 9, Anvers 8, Paris 9, Lille 8, Amsterdam 8, Rotterdam 9, Nivelles 4), dans l'ordre de la balade, avec le chemin à pied, les conseils (gratuit ou payant, jours de fermeture) et les lieux pour enfants (zoos, parcs, musée des sciences)."],
 ["21","26 décembre 2026","Autres villes (Bruges, Gand, Anvers, Nivelles, France, Pays-Bas) : bouton « ＋ Ajouter à ma visite » sur chaque lieu. Le guidage passe seulement par les lieux choisis, dans l'ordre de la balade ; « Tout retirer » pour revenir à la visite complète."],
 ["20","26 décembre 2026","Inspiré des sites officiels (visit.brussels, parcoursbd.brussels, plaisirsdhiver.be) : « En ce moment : Plaisirs d'Hiver » avec ses 8 lieux, 12 fresques BD du Parcours BD, bons plans officiels, 5 applis de visite en plus. Guidage plus détaillé : chaque étape d'un trajet montre une liste « À faire, dans l'ordre », avec des photos réelles (hall de la gare de l'aéroport, escalators vers les quais, quai, distributeur, tableau des départs). Dans l'éditeur d'Amir : une phrase par ligne devient une action numérotée."],
 ["19","26 décembre 2026","Les trajets préparés par Amir arrivent tout seuls dans l'app d'Alaa (onglet Parcours), sans lien à ouvrir. Lien court de secours : …/balade-alaa/#trajet=nom. Plus de lien trop long coupé par WhatsApp."],
