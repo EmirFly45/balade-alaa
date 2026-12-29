@@ -31,6 +31,7 @@ header .ghost{color:#fff;border-color:#6f86c9}
 .voicebar select{max-width:240px;min-height:40px;border-radius:8px;padding:4px 8px}
 section{padding:36px 0}
 .lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.amirhome{margin-top:22px;padding:16px;border:2px solid var(--line,#e3e6ee);border-radius:14px}.amirhome h3{margin:0 0 6px}.amirhome .lead{margin:0 0 10px;color:inherit}.amsteps{margin:0 0 12px;padding-left:22px}.amsteps li{margin:0 0 8px}.amirhome .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 /* metro line diagram */
@@ -256,6 +257,17 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
   <h2>Contacter Amir</h2>
   <p class="lead">Un souci, une question, ou pour dire où vous êtes : appelez ou écrivez à Amir.</p>
   <div id="callBox"></div>
+  <div class="amirhome">
+   <h3>🏠 Aller chez Amir</h3>
+   <p class="lead"><b>Allée du Franc Étau 9, 1400 Nivelles</b> (Belgique)</p>
+   <ol class="amsteps">
+    <li><b>Prenez le train jusqu'à la gare de Nivelles.</b> Depuis Bruxelles-Midi ou Bruxelles-Central, environ 30 à 40 minutes, direction Charleroi ou Nivelles. Billet dans l'appli SNCB ou au distributeur, avant de monter.</li>
+    <li><b>De la gare à chez Amir : environ 1,2 km, 15 à 20 minutes à pied</b>, vers l'est. Le chemin finit par un petit escalier : avec la poussette, prévenez Amir. Touchez « 🚶 Depuis la gare de Nivelles » pour voir le chemin rue par rue.</li>
+    <li>Prévenez Amir de votre heure d'arrivée : il peut venir vous chercher à la gare.</li>
+   </ol>
+   <div class="acts"><button class="yel" data-goto="amir" type="button">▶ Me guider jusqu'à chez Amir</button><a class="btn ghost" id="amirG" target="_blank" rel="noopener">🧭 Google Maps</a></div>
+   <div class="acts"><button class="ghost" data-gofull="x:Gare%20de%20Nivelles%7C%7C50.5985%7C4.3283>amir" type="button">🚶 Depuis la gare de Nivelles</button><button class="ghost" id="amirCopy" type="button">📋 Copier l'adresse</button></div>
+  </div>
  </div>
 </section>
 
@@ -804,7 +816,7 @@ const KIND={metro:"Métro et transports",metro6:"Métro 6",walk:"À pied",visit:
 function openGuide(id,i){G.z=id;g('guide').classList.add('on');document.body.style.overflow='hidden';show(i)}
 /* ---------- carte + instructions écrites de chaque étape ---------- */
 let GEO={};try{GEO=JSON.parse(localStorage.getItem('bxl-geo')||'{}')}catch(e){}
-GEO[CONFIG.home]=[50.59821,4.34051];
+const HOME_LL=[50.59821,4.34051];GEO[CONFIG.home]=HOME_LL;
 function geocode(q){if(!q)return Promise.resolve(null);const m=String(q).match(/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/);if(m)return Promise.resolve([+m[1],+m[2]]);
  if(GEO[q])return Promise.resolve(GEO[q]);if(!navigator.onLine)return Promise.resolve(null);
  return fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lang=fr&limit=1&lat=50.846&lon=4.352`).then(r=>r.json()).then(d=>{const f=d.features&&d.features[0];if(!f)return null;const ll=[+f.geometry.coordinates[1].toFixed(5),+f.geometry.coordinates[0].toFixed(5)];GEO[q]=ll;try{localStorage.setItem('bxl-geo',JSON.stringify(GEO))}catch(e){}return ll}).catch(()=>null)}
@@ -995,7 +1007,7 @@ function placeGroups(){return[
  ["À voir",TOUR.map((o,i)=>["i:t"+i,o.n,o.n+", "+o.a,o.ll,TC[o.c].e])],
  ["Restaurants",FOOD.map((o,i)=>{const it=item("f"+i);return it?["i:f"+i,o.n,it.beg,it.pt,"🍽"]:null}).filter(Boolean)],
  ["Magasins",SHOPS.map((o,i)=>{const it=item("s"+i);return it?["i:s"+i,o.n,it.beg,it.pt,"🛍"]:null}).filter(Boolean)]]}
-function placeBy(k){if(k==="here")return{k,n:"votre position",here:true};if(k.startsWith("x:")){const t=decodeURIComponent(k.slice(2)),q=t.split("|");if(q.length>=4)return{k,n:q[0],a:q[1]?q[0]+", "+q[1]:q[0],ll:[+q[2],+q[3]]};return{k,n:t,a:t,ll:null}}
+function placeBy(k){if(k==="here")return{k,n:"votre position",here:true};if(k==="amir")return{k,n:"chez Amir",a:CONFIG.home,ll:HOME_LL,note:"Allée du Franc Étau 9, à Nivelles."};if(k.startsWith("x:")){const t=decodeURIComponent(k.slice(2)),q=t.split("|");if(q.length>=4)return{k,n:q[0],a:q[1]?q[0]+", "+q[1]:q[0],ll:[+q[2],+q[3]]};return{k,n:t,a:t,ll:null}}
  for(const[,L]of placeGroups())for(const p of L)if(p[0]===k){const it=k.startsWith("i:")?item(k.slice(2)):null;return{k,n:p[1],a:p[2],ll:p[3],note:it&&it.o&&it.o.note||""}}return null}
 function buildGo(s){const[a,b]=s.split(">"),A=placeBy(a),B=placeBy(b);if(!A||!B)return null;
  if(B.k==="st:midi"&&(A.k==="p:zav"||A.k==="p:crl"))return AIR[A.k.slice(2)];
@@ -1040,7 +1052,9 @@ document.addEventListener('sbpick',e=>{const id=e.detail.id;if(id==='goFrom'||id
   const c=["custom","📌 "+p.n,p.ll,p.a],i=STARTS.findIndex(s=>s[0]==="custom");if(i<0)STARTS.push(c);else STARTS[i]=c;start="custom";
   try{localStorage.setItem('bxl-startc',JSON.stringify(c));localStorage.setItem('bxl-start2','custom')}catch(x){}
   g('startSel').innerHTML=STARTS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');g('startSel').value="custom";drawTrip();toast('Départ : '+p.n+'. Parcours recalculé.')}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tf],[data-goto],#goBtn,#goSwap');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tf],[data-goto],[data-gofull],#goBtn,#goSwap,#amirCopy');if(!b)return;
+ if(b.dataset.gofull){openGuide('go:'+b.dataset.gofull,0);return}
+ if(b.id==='amirCopy'){const t='Allée du Franc Étau 9, 1400 Nivelles, Belgique';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Adresse copiée.'),()=>toast(t));return}
  if(b.dataset.tf){tz=b.dataset.tf;drawTour();if(b.dataset.jump)g(b.dataset.jump).scrollIntoView({behavior:'smooth'});return}
  if(b.dataset.goto){openGuide('go:here>'+b.dataset.goto,0);return}
  if(b.id==='goSwap'){const a=SB.goFrom||{},z=SB.goTo||{},av=g('goFrom').querySelector('.sbin').value,zv=g('goTo').querySelector('.sbin').value;
@@ -1049,6 +1063,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tf],[data-
  if(a===z){toast("Le départ et l'arrivée sont le même endroit.");return}
  openGuide('go:'+a+'>'+z,0)});
 setTimeout(()=>{try{drawTour();sbSet('goFrom','here','📍 Ma position');goUpd()}catch(x){console.error(x)}},0);
+g('amirG').href=here(CONFIG.home,'transit');
 const AT_TPL={id:"tpl-zav-midi-nl",n:"✈️ Zaventem → Gare du Midi → Pays-Bas",s:[
  {k:"walk",t:"Aller à la gare de l'aéroport",d:{n:"Gare de Brussels Airport",a:"Gare de Brussels Airport-Zaventem",ll:[50.89646,4.48208]},s:"La gare est sous l'aéroport, au niveau -1. Comptez 5 à 10 minutes à pied.",l:[
   "Après les bagages, passez la porte de sortie : vous êtes dans le hall des arrivées.",
@@ -1380,6 +1395,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["25","29 décembre 2026","Onglet Amir : nouveau bloc « 🏠 Aller chez Amir » avec l'adresse (Allée du Franc Étau 9, Nivelles), le train jusqu'à la gare de Nivelles, le chemin à pied depuis la gare (1,2 km, environ 16 min), le guidage depuis sa position, Google Maps et un bouton pour copier l'adresse."],
 ["24","29 décembre 2026","Adresse d'Amir corrigée : Allée du Franc Étau 9, 1400 Nivelles (et non 98). Sa position exacte est enregistrée dans l'app : plus besoin de la chercher sur Internet pour le retour."],
 ["23","28 décembre 2026","Nouvelle ville aux Pays-Bas : La Haye (Den Haag), avec 9 lieux dans l'ordre de la balade (Mauritshuis, Binnenhof, palais, musée Escher, Palais de la Paix, Madurodam, plage de Scheveningen), le train depuis Bruxelles, Amsterdam ou Rotterdam, et 4 restaurants halal."],
 ["22","27 décembre 2026","35 nouveaux lieux dans les autres villes (Bruges 9, Gand 9, Anvers 8, Paris 9, Lille 8, Amsterdam 8, Rotterdam 9, Nivelles 4), dans l'ordre de la balade, avec le chemin à pied, les conseils (gratuit ou payant, jours de fermeture) et les lieux pour enfants (zoos, parcs, musée des sciences)."],
