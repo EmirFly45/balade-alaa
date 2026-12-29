@@ -513,7 +513,7 @@ footer{padding:24px 0 90px;color:var(--mute);font-size:14px}
 <script>
 {
 /* ===== À REMPLIR : ton numéro au format international, ex. "+32470123456" ===== */
-const CONFIG={name:"Alaa",phone:"+32493657390",whatsapp:"+32493657390",home:"Allée du Franc-Etau 98, 1400 Nivelles, Belgique"};
+const CONFIG={name:"Alaa",phone:"+32493657390",whatsapp:"+32493657390",home:"Allée du Franc Étau 9, 1400 Nivelles, Belgique"};
 
 const ALMA="Station de métro Alma, Woluwe-Saint-Lambert";
 const dir=(o,d,m)=>`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o)}&destination=${encodeURIComponent(d)}&travelmode=${m}`;
@@ -804,6 +804,7 @@ const KIND={metro:"Métro et transports",metro6:"Métro 6",walk:"À pied",visit:
 function openGuide(id,i){G.z=id;g('guide').classList.add('on');document.body.style.overflow='hidden';show(i)}
 /* ---------- carte + instructions écrites de chaque étape ---------- */
 let GEO={};try{GEO=JSON.parse(localStorage.getItem('bxl-geo')||'{}')}catch(e){}
+GEO[CONFIG.home]=[50.59821,4.34051];
 function geocode(q){if(!q)return Promise.resolve(null);const m=String(q).match(/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/);if(m)return Promise.resolve([+m[1],+m[2]]);
  if(GEO[q])return Promise.resolve(GEO[q]);if(!navigator.onLine)return Promise.resolve(null);
  return fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lang=fr&limit=1&lat=50.846&lon=4.352`).then(r=>r.json()).then(d=>{const f=d.features&&d.features[0];if(!f)return null;const ll=[+f.geometry.coordinates[1].toFixed(5),+f.geometry.coordinates[0].toFixed(5)];GEO[q]=ll;try{localStorage.setItem('bxl-geo',JSON.stringify(GEO))}catch(e){}return ll}).catch(()=>null)}
@@ -1379,6 +1380,7 @@ g('trayGo').onclick=()=>openGuide('trip',0);
 setTab('visiter');setTimeout(()=>{try{drawPlaces()}catch(e){console.error('carte',e)}},0);window.addEventListener('load',()=>{if(!cmap)try{drawPlaces()}catch(e){console.error('carte',e)}});
 /* ---------- version ---------- */
 const VERSIONS=[
+["24","29 décembre 2026","Adresse d'Amir corrigée : Allée du Franc Étau 9, 1400 Nivelles (et non 98). Sa position exacte est enregistrée dans l'app : plus besoin de la chercher sur Internet pour le retour."],
 ["23","28 décembre 2026","Nouvelle ville aux Pays-Bas : La Haye (Den Haag), avec 9 lieux dans l'ordre de la balade (Mauritshuis, Binnenhof, palais, musée Escher, Palais de la Paix, Madurodam, plage de Scheveningen), le train depuis Bruxelles, Amsterdam ou Rotterdam, et 4 restaurants halal."],
 ["22","27 décembre 2026","35 nouveaux lieux dans les autres villes (Bruges 9, Gand 9, Anvers 8, Paris 9, Lille 8, Amsterdam 8, Rotterdam 9, Nivelles 4), dans l'ordre de la balade, avec le chemin à pied, les conseils (gratuit ou payant, jours de fermeture) et les lieux pour enfants (zoos, parcs, musée des sciences)."],
 ["21","26 décembre 2026","Autres villes (Bruges, Gand, Anvers, Nivelles, France, Pays-Bas) : bouton « ＋ Ajouter à ma visite » sur chaque lieu. Le guidage passe seulement par les lieux choisis, dans l'ordre de la balade ; « Tout retirer » pour revenir à la visite complète."],
