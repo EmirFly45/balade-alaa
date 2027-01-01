@@ -4,11 +4,37 @@
   {
    "id": "amir-lahaye-0101",
    "n": "🚆 La Haye → Bruxelles → chez Amir (1er janvier)",
-   "v": 26,
+   "v": 27,
    "s": [
     {
      "k": "train",
-     "t": "Changement à Rotterdam : train pour Bruxelles",
+     "t": "La Haye HS → Breda",
+     "d": {
+      "n": "Gare de Breda",
+      "a": "Station Breda",
+      "ll": [
+       51.5956,
+       4.7797
+      ]
+     },
+     "tr": {
+      "no": "IC 3535",
+      "dep": "09:54",
+      "voie": "4",
+      "arr": "10:37",
+      "dir": "Breda"
+     },
+     "s": "Nouveau train, après celui de 08:30 raté : départ de La Haye HS à 09:54, voie 4. Arrivée à Breda à 10:37, voie 4.",
+     "l": [
+      "À la gare La Haye HS (« Den Haag HS »), allez à la voie 4 (« spoor 4 »).",
+      "Sur l'écran du quai, vérifiez : 09:54, Intercity, et « Breda » dans la liste des arrêts.",
+      "Montez et rangez les valises. Le trajet dure environ 43 minutes.",
+      "Descendez à Breda, vers 10:37. Préparez-vous un arrêt avant : le changement est court."
+     ]
+    },
+    {
+     "k": "train",
+     "t": "Changement à Breda : train pour Bruxelles",
      "d": {
       "n": "Gare de Bruxelles-Central",
       "a": "Gare de Bruxelles-Central",
@@ -18,18 +44,18 @@
       ]
      },
      "tr": {
-      "no": "EuroCity Direct",
-      "dep": "09:10",
-      "arr": "11:12",
+      "no": "EuroCity 9226",
+      "dep": "10:42",
+      "voie": "5",
+      "arr": "12:12",
       "dir": "Brussel-Zuid / Bruxelles-Midi"
      },
-     "s": "Le premier train (La Haye HS 08:30) arrive à Rotterdam Centraal à 08:48. Vous avez 22 minutes pour changer. Le train pour Bruxelles part à 09:10 et arrive à Bruxelles-Central à 11:12.",
+     "s": "Seulement 5 minutes pour changer à Breda : arrivée voie 4, départ voie 5 à 10:42. Arrivée à Bruxelles-Central à 12:12, voie 4.",
      "l": [
-      "Descendez à Rotterdam Centraal. Regardez les écrans jaunes et bleus des départs (« Vertrek »).",
-      "Cherchez le train de 09:10 vers « Brussel-Zuid » (Bruxelles-Midi), c'est un EuroCity Direct. La voie (« spoor ») est écrite à côté.",
-      "Avec la poussette, prenez l'ascenseur vers le quai. Sur le quai, l'écran confirme l'heure et « Brussel ».",
-      "Montez, gardez le billet sur le téléphone : le contrôleur peut le demander.",
-      "Le train s'arrête entre autres à Breda et Anvers. À Bruxelles, le premier arrêt est Bruxelles-Nord : descendez à l'arrêt suivant : Bruxelles-Central (« Brussel-Centraal »), vers 11:12. Ne restez pas jusqu'à Bruxelles-Midi.",
+      "En descendant à Breda, regardez tout de suite les panneaux : allez à la voie 5 (« spoor 5 »). Ne traînez pas, le train part 5 minutes après.",
+      "Sur l'écran de la voie 5, vérifiez : 10:42, EuroCity, « Brussel ».",
+      "Si vous le ratez, appelez Amir : on cherchera le train suivant ensemble.",
+      "Le train s'arrête entre autres à Anvers. À Bruxelles, le premier arrêt est Bruxelles-Nord : descendez à l'arrêt suivant, Bruxelles-Central (« Brussel-Centraal »), vers 12:12. Ne restez pas jusqu'à Bruxelles-Midi.",
       "En arrivant, touchez « 📤 Ma position à Amir » pour me prévenir."
      ]
     },
@@ -45,13 +71,13 @@
       ]
      },
      "tr": {
-      "no": "IC 3332",
-      "dep": "11:29",
+      "no": "IC 3333",
+      "dep": "12:29",
       "voie": "6",
-      "arr": "12:02",
+      "arr": "13:02",
       "dir": "Charleroi-Central"
      },
-     "s": "Le billet des Pays-Bas s'arrête à Bruxelles-Central : il faut un billet SNCB Bruxelles-Central → Nivelles. Train direct à 11:29, voie 6, arrivée à Nivelles à 12:02. Si vous le ratez : 11:59 (arrivée 12:32), puis toutes les 30 minutes (h29 et h59).",
+     "s": "Le billet des Pays-Bas s'arrête à Bruxelles-Central : il faut un billet SNCB Bruxelles-Central → Nivelles. Train direct à 12:29, voie 6, arrivée à Nivelles à 13:02. Si vous le ratez : 12:59 (arrivée 13:32), puis toutes les 30 minutes (h29 et h59).",
      "l": [
       [
        "Achetez le billet dans l'appli SNCB ou au distributeur bleu SNCB, dans le hall : destination « Nivelles », 2e classe, aller simple. Les enfants de moins de 12 ans voyagent gratuitement avec un adulte.",
