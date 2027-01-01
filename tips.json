@@ -2,6 +2,89 @@
  "tips": [],
  "trajets": [
   {
+   "id": "amir-lahaye-0101",
+   "n": "🚆 La Haye → Bruxelles → chez Amir (1er janvier)",
+   "v": 26,
+   "s": [
+    {
+     "k": "train",
+     "t": "Changement à Rotterdam : train pour Bruxelles",
+     "d": {
+      "n": "Gare de Bruxelles-Central",
+      "a": "Gare de Bruxelles-Central",
+      "ll": [
+       50.84551,
+       4.357
+      ]
+     },
+     "tr": {
+      "no": "EuroCity Direct",
+      "dep": "09:10",
+      "arr": "11:12",
+      "dir": "Brussel-Zuid / Bruxelles-Midi"
+     },
+     "s": "Le premier train (La Haye HS 08:30) arrive à Rotterdam Centraal à 08:48. Vous avez 22 minutes pour changer. Le train pour Bruxelles part à 09:10 et arrive à Bruxelles-Central à 11:12.",
+     "l": [
+      "Descendez à Rotterdam Centraal. Regardez les écrans jaunes et bleus des départs (« Vertrek »).",
+      "Cherchez le train de 09:10 vers « Brussel-Zuid » (Bruxelles-Midi), c'est un EuroCity Direct. La voie (« spoor ») est écrite à côté.",
+      "Avec la poussette, prenez l'ascenseur vers le quai. Sur le quai, l'écran confirme l'heure et « Brussel ».",
+      "Montez, gardez le billet sur le téléphone : le contrôleur peut le demander.",
+      "Le train s'arrête entre autres à Breda et Anvers. À Bruxelles, le premier arrêt est Bruxelles-Nord : descendez à l'arrêt suivant : Bruxelles-Central (« Brussel-Centraal »), vers 11:12. Ne restez pas jusqu'à Bruxelles-Midi.",
+      "En arrivant, touchez « 📤 Ma position à Amir » pour me prévenir."
+     ]
+    },
+    {
+     "k": "train",
+     "t": "Train Bruxelles-Central → Nivelles",
+     "d": {
+      "n": "Gare de Nivelles",
+      "a": "Gare de Nivelles",
+      "ll": [
+       50.5985,
+       4.3283
+      ]
+     },
+     "tr": {
+      "no": "IC 3332",
+      "dep": "11:29",
+      "voie": "6",
+      "arr": "12:02",
+      "dir": "Charleroi-Central"
+     },
+     "s": "Le billet des Pays-Bas s'arrête à Bruxelles-Central : il faut un billet SNCB Bruxelles-Central → Nivelles. Train direct à 11:29, voie 6, arrivée à Nivelles à 12:02. Si vous le ratez : 11:59 (arrivée 12:32), puis toutes les 30 minutes (h29 et h59).",
+     "l": [
+      [
+       "Achetez le billet dans l'appli SNCB ou au distributeur bleu SNCB, dans le hall : destination « Nivelles », 2e classe, aller simple. Les enfants de moins de 12 ans voyagent gratuitement avec un adulte.",
+       "ticket"
+      ],
+      "Regardez l'écran des départs : train vers « Charleroi-Central » qui passe par Nivelles. Aujourd'hui, la voie est la 6.",
+      "Montez au quai de la voie 6 (ascenseur pour la poussette). Vérifiez sur l'écran du quai : « Charleroi-Central » et l'heure.",
+      "Le trajet dure environ 33 minutes. Descendez à « Nivelles » (l'annonce peut dire « Nijvel »). Le train continue vers Charleroi : ne restez pas dedans.",
+      "Touchez « 📤 Ma position à Amir » : je viens vous chercher à la gare ou je vous attends à la maison."
+     ]
+    },
+    {
+     "k": "walk",
+     "t": "De la gare de Nivelles à chez Amir",
+     "d": {
+      "n": "chez Amir",
+      "a": "Allée du Franc Étau 9, 1400 Nivelles, Belgique",
+      "ll": [
+       50.59821,
+       4.34051
+      ]
+     },
+     "s": "Environ 1,2 km, 15 à 20 minutes à pied, vers l'est. Le chemin finit par un petit escalier : avec la poussette, appelez Amir, il vient vous aider.",
+     "l": [
+      "Sortez de la gare de Nivelles par l'entrée principale.",
+      "Suivez la carte et les directions de cette étape, rue par rue.",
+      "Adresse : Allée du Franc Étau 9, 1400 Nivelles.",
+      "Un souci ? Appelez Amir : +32 493 65 73 90."
+     ]
+    }
+   ]
+  },
+  {
    "id": "amir-zav-nl-2612",
    "n": "✈️ Zaventem → Gare du Midi → Pays-Bas",
    "s": [
