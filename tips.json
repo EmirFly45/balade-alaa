@@ -3,8 +3,8 @@
  "trajets": [
   {
    "id": "amir-lahaye-0101",
-   "n": "🚆 La Haye → Bruxelles → chez Amir (1er janvier)",
-   "v": 27,
+   "n": "🚆 La Haye → Bruxelles-Central, Amir vous attend (1er janvier)",
+   "v": 28,
    "s": [
     {
      "k": "train",
@@ -56,56 +56,82 @@
       "Sur l'écran de la voie 5, vérifiez : 10:42, EuroCity, « Brussel ».",
       "Si vous le ratez, appelez Amir : on cherchera le train suivant ensemble.",
       "Le train s'arrête entre autres à Anvers. À Bruxelles, le premier arrêt est Bruxelles-Nord : descendez à l'arrêt suivant, Bruxelles-Central (« Brussel-Centraal »), vers 12:12. Ne restez pas jusqu'à Bruxelles-Midi.",
-      "En arrivant, touchez « 📤 Ma position à Amir » pour me prévenir."
+      "En arrivant, touchez « 📤 Ma position à Amir » : Amir vous attend à Bruxelles-Central."
      ]
     },
     {
-     "k": "train",
-     "t": "Train Bruxelles-Central → Nivelles",
+     "k": "place",
+     "t": "Retrouver Amir à Bruxelles-Central",
      "d": {
-      "n": "Gare de Nivelles",
-      "a": "Gare de Nivelles",
+      "n": "Gare de Bruxelles-Central",
+      "a": "Gare de Bruxelles-Central",
       "ll": [
-       50.5985,
-       4.3283
+       50.84551,
+       4.357
       ]
      },
-     "tr": {
-      "no": "IC 3333",
-      "dep": "12:29",
-      "voie": "6",
-      "arr": "13:02",
-      "dir": "Charleroi-Central"
-     },
-     "s": "Le billet des Pays-Bas s'arrête à Bruxelles-Central : il faut un billet SNCB Bruxelles-Central → Nivelles. Train direct à 12:29, voie 6, arrivée à Nivelles à 13:02. Si vous le ratez : 12:59 (arrivée 13:32), puis toutes les 30 minutes (h29 et h59).",
+     "s": "Amir vous attend à la gare vers 12:12. Il prend les bagages. Soit il va seul à Alma, soit vous l'accompagnez : décidez ensemble.",
      "l": [
-      [
-       "Achetez le billet dans l'appli SNCB ou au distributeur bleu SNCB, dans le hall : destination « Nivelles », 2e classe, aller simple. Les enfants de moins de 12 ans voyagent gratuitement avec un adulte.",
-       "ticket"
-      ],
-      "Regardez l'écran des départs : train vers « Charleroi-Central » qui passe par Nivelles. Aujourd'hui, la voie est la 6.",
-      "Montez au quai de la voie 6 (ascenseur pour la poussette). Vérifiez sur l'écran du quai : « Charleroi-Central » et l'heure.",
-      "Le trajet dure environ 33 minutes. Descendez à « Nivelles » (l'annonce peut dire « Nijvel »). Le train continue vers Charleroi : ne restez pas dedans.",
-      "Touchez « 📤 Ma position à Amir » : je viens vous chercher à la gare ou je vous attends à la maison."
+      "Descendez du train avec les bagages et suivez « Sortie / Uitgang » vers le grand hall.",
+      "Restez dans le hall principal, près des écrans des départs. Appelez Amir si vous ne le voyez pas : +32 493 65 73 90.",
+      "Si Amir part seul avec les bagages : supprimez les 2 étapes suivantes (Alma) et passez directement à la balade.",
+      "Si vous l'accompagnez : passez à l'étape suivante, le métro vers Alma."
      ]
     },
     {
-     "k": "walk",
-     "t": "De la gare de Nivelles à chez Amir",
+     "k": "metro",
+     "t": "Métro 1 vers Alma, avec Amir",
      "d": {
-      "n": "chez Amir",
-      "a": "Allée du Franc Étau 9, 1400 Nivelles, Belgique",
+      "n": "Station de métro Alma",
+      "a": "Station Alma, Woluwe-Saint-Lambert",
       "ll": [
-       50.59821,
-       4.34051
+       50.8497,
+       4.4518
       ]
      },
-     "s": "Environ 1,2 km, 15 à 20 minutes à pied, vers l'est. Le chemin finit par un petit escalier : avec la poussette, appelez Amir, il vient vous aider.",
+     "s": "De la station de métro Gare Centrale, ligne 1 direction Stockel, jusqu'à Alma. Environ 20 minutes.",
      "l": [
-      "Sortez de la gare de Nivelles par l'entrée principale.",
-      "Suivez la carte et les directions de cette étape, rue par rue.",
-      "Adresse : Allée du Franc Étau 9, 1400 Nivelles.",
-      "Un souci ? Appelez Amir : +32 493 65 73 90."
+      "Dans la gare, suivez le grand « M » blanc sur fond rouge : le métro est relié à la gare, sans sortir.",
+      "Aux portiques STIB, payez en passant la carte bancaire sans contact (chaque adulte sa carte ou son téléphone). Les enfants de moins de 6 ans voyagent gratuitement.",
+      "Prenez le quai « direction Stockel » (ligne 1). Attention : pas direction Gare de l'Ouest.",
+      "Descendez à Alma, après Vandervelde. Amir connaît le chemin jusqu'à la voiture."
+     ]
+    },
+    {
+     "k": "place",
+     "t": "À Alma : Amir repart en voiture avec les bagages",
+     "d": {
+      "n": "Station de métro Alma",
+      "a": "Station Alma, Woluwe-Saint-Lambert",
+      "ll": [
+       50.8497,
+       4.4518
+      ]
+     },
+     "s": "Amir met les bagages dans la voiture et rentre à Nivelles. Vous, vous repartez en métro pour la balade, sans valises.",
+     "l": [
+      "Gardez avec vous le sac du jour : eau, couches, goûter, chargeur, papiers.",
+      "Retournez sur le quai du métro, côté « direction Gare de l'Ouest » cette fois.",
+      "Repassez la même carte sans contact aux portiques, comme à l'aller."
+     ]
+    },
+    {
+     "k": "metro",
+     "t": "Métro 1 retour vers le centre, puis la balade",
+     "d": {
+      "n": "Gare Centrale (métro)",
+      "a": "Gare de Bruxelles-Central",
+      "ll": [
+       50.8455,
+       4.3571
+      ]
+     },
+     "s": "Ligne 1 direction Gare de l'Ouest, jusqu'à Gare Centrale (environ 20 minutes). De là, la Grand-Place est à 5 minutes à pied.",
+     "l": [
+      "Descendez à Gare Centrale (après Arts-Loi et Parc).",
+      "Ouvrez l'onglet « Visiter » : choisissez les lieux qui vous plaisent et touchez « Démarrer ma visite ». L'app vous guide.",
+      "Idée simple : Grand-Place, Galeries Saint-Hubert, Manneken-Pis, et le marché de Noël (Plaisirs d'Hiver, ouvert de 12 h à 22 h jusqu'au 3 janvier).",
+      "Pour rentrer chez Amir le soir : onglet « Amir », « Aller chez Amir » (train vers Nivelles depuis Bruxelles-Central ou Midi)."
      ]
     }
    ]
