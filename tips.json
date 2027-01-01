@@ -3,8 +3,8 @@
  "trajets": [
   {
    "id": "amir-lahaye-0101",
-   "n": "🚆 La Haye → Bruxelles-Central, Amir vous attend (1er janvier)",
-   "v": 28,
+   "n": "🚆 La Haye → Bruxelles, balade, et le soir chez Amir (1er janvier)",
+   "v": 29,
    "s": [
     {
      "k": "train",
@@ -131,7 +131,55 @@
       "Descendez à Gare Centrale (après Arts-Loi et Parc).",
       "Ouvrez l'onglet « Visiter » : choisissez les lieux qui vous plaisent et touchez « Démarrer ma visite ». L'app vous guide.",
       "Idée simple : Grand-Place, Galeries Saint-Hubert, Manneken-Pis, et le marché de Noël (Plaisirs d'Hiver, ouvert de 12 h à 22 h jusqu'au 3 janvier).",
-      "Pour rentrer chez Amir le soir : onglet « Amir », « Aller chez Amir » (train vers Nivelles depuis Bruxelles-Central ou Midi)."
+      "Le soir, quand vous voulez rentrer : touchez « Étape suivante », le train pour Nivelles part de Bruxelles-Central."
+     ]
+    },
+    {
+     "k": "train",
+     "t": "Le soir : train Bruxelles-Central → Nivelles",
+     "d": {
+      "n": "Gare de Nivelles",
+      "a": "Gare de Nivelles",
+      "ll": [
+       50.5985,
+       4.3283
+      ]
+     },
+     "tr": {
+      "no": "IC",
+      "dep": "18:29",
+      "voie": "6",
+      "arr": "19:02",
+      "dir": "Charleroi-Central"
+     },
+     "s": "Les trains directs rapides partent de Bruxelles-Central à h29 et h59, voie 6, et arrivent à Nivelles 33 minutes après (ex. 18:29 → 19:02, 19:59 → 20:32). Il y a aussi un train plus lent à h07 (environ 50 minutes). Dernier train rapide : 22:58.",
+     "l": [
+      "Prévenez Amir avant de partir : envoyez « 📤 Ma position à Amir » et l'heure du train. Il vient vous chercher à la gare de Nivelles.",
+      [
+       "Achetez le billet dans l'appli SNCB ou au distributeur bleu SNCB du hall : destination « Nivelles », 2e classe, aller simple. Les enfants de moins de 12 ans voyagent gratuitement avec un adulte.",
+       "ticket"
+      ],
+      "Regardez l'écran des départs : train vers « Charleroi-Central » (ou « Nivelles ») qui passe par Nivelles. D'habitude voie 6 : vérifiez sur l'écran.",
+      "Montez au quai (ascenseur pour la poussette) et vérifiez l'écran du quai : l'heure et la destination.",
+      "Descendez à « Nivelles » (l'annonce peut dire « Nijvel »). Le train rapide continue vers Charleroi : ne restez pas dedans."
+     ]
+    },
+    {
+     "k": "walk",
+     "t": "Arrivée à Nivelles : chez Amir",
+     "d": {
+      "n": "chez Amir",
+      "a": "Allée du Franc Étau 9, 1400 Nivelles, Belgique",
+      "ll": [
+       50.59821,
+       4.34051
+      ]
+     },
+     "s": "Amir vient normalement vous chercher à la gare en voiture. Sinon : environ 1,2 km à pied, 15 à 20 minutes, vers l'est. Le chemin finit par un petit escalier.",
+     "l": [
+      "Sortez par l'entrée principale de la gare de Nivelles et appelez Amir : +32 493 65 73 90.",
+      "Si vous marchez : suivez la carte et les directions de cette étape, rue par rue.",
+      "Adresse : Allée du Franc Étau 9, 1400 Nivelles."
      ]
     }
    ]
